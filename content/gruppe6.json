@@ -1,0 +1,170 @@
+{
+  "nummer": 6,
+  "kurztitel": "Zweiter Weltkrieg",
+  "tafeljahr": "1988",
+  "titel": "Der Zweite Weltkrieg",
+  "untertitel": "Nicht zurückgekehrte Soldaten im Zweiten Weltkrieg",
+  "kurztext": "Die Gedenktafel in der Christkirche Rendsburg erinnert an Soldaten aus der Gemeinde, die aus dem Zweiten Weltkrieg (1939–1945) nicht in die Heimat zurückkehrten. Sie wurde im November 1988, etwa 40 Jahre nach Kriegsende, feierlich aufgehängt. Die bronzene Tafel zeigt ein großes Kreuz, in das viele kleine Kreuze eingearbeitet sind, sowie ein Eisernes Kreuz. Der Bibelvers „Er ist unser Friede“ verbindet das Gedenken mit einer christlichen Friedensbotschaft. Die Tafel erinnert gezielt an gefallene und vermisste Soldaten, lässt jedoch andere Opfergruppen des weltweiten Krieges wie Zivilisten oder Verfolgte unerwähnt.",
+  "mehrWissen": [
+    "Der Zweite Weltkrieg begann am 1. September 1939 mit dem deutschen Überfall auf Polen und weitete sich zu einem globalen Konflikt aus. Das nationalsozialistische Deutschland führte einen rassenideologischen Eroberungs- und Vernichtungskrieg. Weltweit verloren rund 60 Millionen Menschen ihr Leben, darunter Soldaten, aber in extrem hohem Maße auch Zivilistinnen und Zivilisten, Opfer des Holocausts, Zwangsarbeiter und Vertriebene. Der Krieg endete im Mai 1945 mit der bedingungslosen Kapitulation der Wehrmacht und der Zerstörung großer Teile Europas.",
+    "Rund 40 Jahre nach Kriegsende beschloss der Kirchenvorstand der Christkirche im Mai 1987 einstimmig, eine Gedenktafel anfertigen zu lassen. Der Grund dafür war vor allem die historische Rolle der Christkirche als traditionelle Garnisonskirche, die für die Soldaten am Standort eine seelsorgerische Heimat gewesen war. Die Planung berücksichtigte zudem den Zuzug von Heimatvertriebenen und Flüchtlingen, weshalb auf die Auflistung einzelner Namen verzichtet wurde. Nach Entwürfen und Überarbeitungen wurde die patinierte Bronzetafel schließlich am 13. November 1988 (Volkstrauertag) während eines Gottesdienstes in der Kirche aufgehängt. In der lokalen Presse fand die Enthüllung damals allerdings kaum öffentliche Beachtung.",
+    "Die Inschrift und die Symbole verknüpfen militärisches Gedenken mit christlicher Religion. Während das große Kreuz und der Bibelvers „Er ist unser Friede“ Trost und die Hoffnung auf Versöhnung ausdrücken sollen, setzt das eingefügte Eiserne Kreuz eine direkte Verbindung zum Militär. Kritisch ist anzumerken, dass die Tafel ausschließlich den Soldaten gedenkt und andere Opfergruppen (wie Zivilopfer, Frauen, Verfolgte oder Deserteure) komplett ausblendet. Sie spiegelt damit die Erinnerungskultur der späten 1980er-Jahre wider, die stark auf die gefallenen Soldaten fokussiert war."
+  ],
+  "details": [
+    {
+      "name": "Bibelvers",
+      "lage": "Oben, über dem Kreuz",
+      "erklaerung": "Der ganze Vers (Epheser 2,14) heißt wie folgt: „Denn er ist unser Friede, der aus beiden eins gemacht hat und hat den Zaun abgebrochen, der dazwischen war, indem er durch sein Fleisch die Feindschaft wegnahm.“",
+      "x": 50,
+      "y": 17
+    },
+    {
+      "name": "Kreuz",
+      "lage": "In der Mitte, unter dem Bibelvers",
+      "erklaerung": "Der Rand des großen Kreuzes hat eine leicht goldene Farbe. Das große Kreuz ist im Inneren durch viele kleine Kreuze ausgefüllt. Das Kreuz ist ein religiöses Symbol und steht für die Erlösung der Menschheit von Leib und Tod, der durch grausames Leiden geprägt wurde.",
+      "x": 49.8,
+      "y": 30.4
+    },
+    {
+      "name": "Eisernes Kreuz",
+      "lage": "Unten, unter dem Kreuz",
+      "erklaerung": "Das Eiserne Kreuz war eine ursprünglich preußische, später deutsche Kriegsauszeichnung und heutzutage als Symbol für die Bundeswehr. Steht auch zwischen Jahreszahlen, zum einen als Zeitraum-Markierung, zum anderen als Ehrensymbol für die Gefallenen.",
+      "x": 49.4,
+      "y": 76.2
+    }
+  ],
+  "zeitstrahl": [
+    {
+      "datum": "1. September 1939",
+      "von": 1939.67,
+      "bis": null,
+      "titel": "",
+      "text": "Beginn des Zweiten Weltkriegs durch den deutschen Überfall auf Polen."
+    },
+    {
+      "datum": "23. August 1942 bis 2. Februar 1943",
+      "von": 1942.64,
+      "bis": 1943.09,
+      "titel": "",
+      "text": "Krieg um die Kontrolle über Stalingrad, die strategisch wichtige Industriestadt an der Wolga (Sicherung des Zugangs zu den kaukasischen Ölfeldern)."
+    },
+    {
+      "datum": "6. Juni 1944",
+      "von": 1944.43,
+      "bis": null,
+      "titel": "",
+      "text": "D-Day eröffnete eine große Westfront und leitete die Befreiung Westeuropas von der deutschen Besatzung ein."
+    },
+    {
+      "datum": "8. Mai 1945",
+      "von": 1945.35,
+      "bis": null,
+      "titel": "",
+      "text": "Bedingungslose Kapitulation der deutschen Wehrmacht, Ende des Zweiten Weltkriegs in Europa."
+    },
+    {
+      "datum": "13. November 1988",
+      "von": 1988.87,
+      "bis": null,
+      "titel": "",
+      "text": "Die fertige Bronzetafel wird am Volkstrauertag während eines Gottesdienstes in der Christkirche aufgehängt."
+    }
+  ],
+  "karte": [
+    {
+      "ort": "Polen (Warschau u. a.)",
+      "datum": "1939",
+      "text": "Beginn des Zweiten Weltkriegs durch den deutschen Angriff.",
+      "breite": 52.23,
+      "laenge": 21.01,
+      "ansicht": "welt",
+      "schild": "Warschau"
+    },
+    {
+      "ort": "Osteuropa (z. B. Sowjetunion)",
+      "datum": "1941–1945",
+      "text": "Schauplatz des extrem brutalen deutschen Vernichtungskrieges mit Millionen Toten.",
+      "breite": 52,
+      "laenge": 36,
+      "ansicht": "welt",
+      "flaeche": true,
+      "schild": "Osteuropa"
+    },
+    {
+      "ort": "Stalingrad (heute Wolgograd)",
+      "datum": "1942–1943",
+      "text": "Krieg um die Kontrolle über Stalingrad, die strategisch wichtige Industriestadt an der Wolga (Sicherung des Zugangs zu den kaukasischen Ölfeldern).",
+      "breite": 48.7,
+      "laenge": 44.483,
+      "ansicht": "welt",
+      "herkunft": "Text der Gruppe 6"
+    },
+    {
+      "ort": "Normandie",
+      "datum": "6. Juni 1944",
+      "text": "D-Day eröffnete eine große Westfront und leitete die Befreiung Westeuropas von der deutschen Besatzung ein.",
+      "breite": 49.37,
+      "laenge": -0.88,
+      "ansicht": "welt",
+      "herkunft": "Text der Gruppe 6"
+    },
+    {
+      "ort": "Rendsburg-Neuwerk",
+      "datum": "1988",
+      "text": "Die Christkirche, in der die Gedenktafel für die nicht zurückgekehrten Soldaten angebracht wird.",
+      "breite": 54.302,
+      "laenge": 9.666,
+      "ansicht": "beide"
+    }
+  ],
+  "frage": [
+    "Welche Rolle sollte die Kirche heute bei der Erinnerung an Krieg und Frieden spielen?"
+  ],
+  "wasFehlt": "Die Gedenktafel in der Christkirche erinnert ausschließlich an Soldaten, die nicht in die Heimat zurückkehrten. Zahlreiche andere Opfer des Zweiten Weltkriegs tauchen auf der Tafel jedoch nicht auf. Weder die zivile Bevölkerung noch durch den Krieg Vertriebene, politische oder rassistisch Verfolgte, im Nationalsozialismus ermordete Menschen oder Zwangsarbeiter werden namentlich oder als Gruppe erwähnt. Auch Frauen, Menschen der gegnerischen Nationen oder Soldaten, die sich als Deserteure dem Kriegsdienst entzogen hatten, fehlen komplett. Die Tafel zeigt damit nur einen sehr ausgewählten Ausschnitt der historischen Realität.",
+  "bilder": [
+    {
+      "datei": "tafel-1988.webp",
+      "rolle": "tafel",
+      "freigabe": true,
+      "unterschrift": "Gedenktafel für die Gefallenen und Vermissten des Zweiten Weltkriegs (1939–1945), Christkirche Rendsburg-Neuwerk.",
+      "nachweis": "Eigenes Foto. Gruppe 6, Geschichtskurs der Einführungsphase, Gymnasium Kronwerk Rendsburg, 01.12.2026.",
+      "freigestellt": "tafel-1988-frei.webp"
+    },
+    {
+      "datei": "bibelvers-6.webp",
+      "rolle": "galerie",
+      "freigabe": false,
+      "unterschrift": "[FEHLT: Bildunterschrift]",
+      "nachweis": "[FEHLT: Bildnachweis]"
+    },
+    {
+      "datei": "kreuz-6.webp",
+      "rolle": "galerie",
+      "freigabe": false,
+      "unterschrift": "[FEHLT: Bildunterschrift]",
+      "nachweis": "[FEHLT: Bildnachweis]"
+    },
+    {
+      "datei": "eisernes-kreuz-6.webp",
+      "rolle": "galerie",
+      "freigabe": false,
+      "unterschrift": "[FEHLT: Bildunterschrift]",
+      "nachweis": "[FEHLT: Bildnachweis]"
+    }
+  ],
+  "quellen": [
+    "Gehl-Marzinzik, Gesine: Die Gedenktafeln für gefallene Soldaten in der Rendsburger Christkirche, S. 195–197.",
+    "Bundeszentrale für politische Bildung (bpb): Der Zweite Weltkrieg – Eine historische Zäsur (Online-Dossier). (08.12.2026)",
+    "Bohn, Robert / Westphal, Martin (Hrsg.): Garnisonsgeschichte der Stadt Rendsburg, Bielefeld 2017. (08.12.2026)",
+    "https://www.bpb.de/themen/nationalsozialismus-zweiter-weltkrieg/der-zweite-weltkrieg/199392/der-zweite-weltkrieg-eine-historische-zaesur/ (26.12.2026)",
+    "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/schlacht-um-stalingrad-194243 (08.12.2026)",
+    "Zum Bibelvers: https://www.bibleserver.com/LUT/Epheser2",
+    "Zum Kreuz: https://www.vivat.de/magazin/christliches-leben/symbole-devotionalien/kreuz-bedeutung/",
+    "Zum Kreuz: https://www.herder.de/el/hefte/archiv/2021/3-2021/das-kreuz-symbole-tiefer-verstehen/",
+    "Zum Eisernen Kreuz: https://www.bmvg.de/resource/blob/5225564/c3e447a6d4b0cde152ea85d253a87d0e/download-erklaerstueck-zmsbw-eisernes-kreuz-data.pdf (Seite 2)"
+  ],
+  "hoerfassung": {
+    "datei": "",
+    "freigabe": false
+  }
+}

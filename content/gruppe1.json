@@ -1,0 +1,108 @@
+{
+  "nummer": 1,
+  "kurztitel": "Schleswig-Holsteinische Erhebung 1848–1851",
+  "tafeljahr": "1865",
+  "titel": "[FEHLT: Titel der Tafelseite]",
+  "untertitel": "",
+  "kurztext": "[FEHLT: Kurztext]",
+  "mehrWissen": [
+    "[FEHLT: Mehr wissen]"
+  ],
+  "details": [],
+  "zeitstrahl": [],
+  "karte": [
+    {
+      "ort": "Bau (heute Bov)",
+      "datum": "9. April 1848",
+      "text": "Ein Soldat der Tafel wurde hier verwundet und starb drei Tage später in Flensburg.",
+      "breite": 54.833,
+      "laenge": 9.367,
+      "ansicht": "region",
+      "herkunft": "Abgelesen von der Tafel"
+    },
+    {
+      "ort": "Eckernförde",
+      "datum": "5. April 1849",
+      "text": "Ein Soldat der Tafel fiel hier.",
+      "breite": 54.473,
+      "laenge": 9.832,
+      "ansicht": "region",
+      "herkunft": "Abgelesen von der Tafel"
+    },
+    {
+      "ort": "Kolding",
+      "datum": "23. April 1849",
+      "text": "Zwei Soldaten der Tafel: Einer fiel, einer wurde verwundet und starb vier Tage später.",
+      "breite": 55.49,
+      "laenge": 9.47,
+      "ansicht": "region",
+      "herkunft": "Abgelesen von der Tafel"
+    },
+    {
+      "ort": "Fredericia",
+      "datum": "6. Juli 1849",
+      "text": "Sechs Soldaten der Tafel: Vier fielen, zwei wurden verwundet und starben Wochen später.",
+      "breite": 55.565,
+      "laenge": 9.76,
+      "ansicht": "region",
+      "herkunft": "Abgelesen von der Tafel"
+    },
+    {
+      "ort": "Idstedt",
+      "datum": "25. Juli 1850",
+      "text": "Sieben Soldaten der Tafel: Fünf fielen, zwei wurden verwundet und starben später.",
+      "breite": 54.586,
+      "laenge": 9.511,
+      "ansicht": "region",
+      "herkunft": "Abgelesen von der Tafel"
+    },
+    {
+      "ort": "Süderstapel",
+      "datum": "8. September 1850",
+      "text": "Ein Soldat der Tafel fiel hier.",
+      "breite": 54.35,
+      "laenge": 9.218,
+      "ansicht": "region",
+      "herkunft": "Abgelesen von der Tafel"
+    },
+    {
+      "ort": "Missunde",
+      "datum": "12. September 1850",
+      "text": "Ein Soldat der Tafel wurde hier verwundet und starb im Oktober in Rendsburg.",
+      "breite": 54.526,
+      "laenge": 9.718,
+      "ansicht": "region",
+      "herkunft": "Abgelesen von der Tafel"
+    },
+    {
+      "ort": "Friedrichstadt",
+      "datum": "4. Oktober 1850",
+      "text": "Ein Soldat der Tafel fiel hier.",
+      "breite": 54.376,
+      "laenge": 9.088,
+      "ansicht": "region",
+      "herkunft": "Abgelesen von der Tafel"
+    }
+  ],
+  "frage": [
+    "[FEHLT: Frage an die Besucher]"
+  ],
+  "wasFehlt": "",
+  "bilder": [
+    {
+      "datei": "tafel-1865.webp",
+      "rolle": "tafel",
+      "freigabe": true,
+      "unterschrift": "Gedenktafel für die Gefallenen der Schleswig-Holsteinischen Erhebung 1848–1851, Gusseisen, 1865, Christkirche Rendsburg.",
+      "nachweis": "Eigenes Foto. Gruppe 7, Geschichtskurs der Einführungsphase, Gymnasium Kronwerk Rendsburg, 01.12.2026.",
+      "freigestellt": "tafel-1865-frei.webp"
+    }
+  ],
+  "quellen": [
+    "[FEHLT: Quellen und Literatur]"
+  ],
+  "hoerfassung": {
+    "datei": "",
+    "freigabe": false
+  }
+}

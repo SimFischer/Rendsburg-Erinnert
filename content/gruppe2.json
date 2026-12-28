@@ -1,0 +1,34 @@
+{
+  "nummer": 2,
+  "kurztitel": "Deutsch-Französischer Krieg 1870/71",
+  "tafeljahr": "ab 1874",
+  "titel": "[FEHLT: Titel der Tafelseite]",
+  "untertitel": "",
+  "kurztext": "[FEHLT: Kurztext]",
+  "mehrWissen": [
+    "[FEHLT: Mehr wissen]"
+  ],
+  "details": [],
+  "zeitstrahl": [],
+  "karte": [],
+  "frage": [
+    "[FEHLT: Frage an die Besucher]"
+  ],
+  "wasFehlt": "",
+  "bilder": [
+    {
+      "datei": "",
+      "rolle": "tafel",
+      "freigabe": false,
+      "unterschrift": "[FEHLT: Foto der Tafeln]",
+      "nachweis": "[FEHLT: Bildnachweis]"
+    }
+  ],
+  "quellen": [
+    "[FEHLT: Quellen und Literatur]"
+  ],
+  "hoerfassung": {
+    "datei": "",
+    "freigabe": false
+  }
+}

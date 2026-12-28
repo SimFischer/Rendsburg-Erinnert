@@ -1,0 +1,234 @@
+{
+  "titel": "Rendsburg erinnert",
+  "untertitel": "Nie wieder ist jetzt – Namen, die bleiben",
+  "einleitung": "[FEHLT: Einleitung, wird von der Lehrkraft ergänzt]",
+  "ruecksprungSekunden": 120,
+  "kriege": [
+    {
+      "tafel": 1,
+      "name": "Schleswig-Holsteinische Erhebung",
+      "von": 1848,
+      "bis": 1851,
+      "zeilen": [
+        "Schleswig-",
+        "Holsteinische",
+        "Erhebung"
+      ],
+      "tiefe": 1,
+      "richtung": "rechts"
+    },
+    {
+      "tafel": 2,
+      "name": "Deutsch-Französischer Krieg",
+      "von": 1870,
+      "bis": 1871,
+      "zeilen": [
+        "Deutsch-Französischer",
+        "Krieg"
+      ],
+      "tiefe": 2,
+      "richtung": "rechts"
+    },
+    {
+      "tafel": 3,
+      "name": "Boxerkrieg in China",
+      "von": 1900,
+      "bis": 1901,
+      "zeilen": [
+        "Boxerkrieg",
+        "in China"
+      ],
+      "tiefe": 1,
+      "richtung": "links"
+    },
+    {
+      "tafel": 3,
+      "name": "Krieg gegen die Herero und Nama",
+      "von": 1904,
+      "bis": 1908,
+      "zeilen": [
+        "Krieg gegen die",
+        "Herero und Nama"
+      ],
+      "tiefe": 2,
+      "richtung": "rechts"
+    },
+    {
+      "tafel": 4,
+      "name": "Erster Weltkrieg",
+      "von": 1914,
+      "bis": 1918,
+      "zeilen": [
+        "Erster",
+        "Weltkrieg"
+      ],
+      "tiefe": 1,
+      "richtung": "rechts"
+    },
+    {
+      "tafel": 5,
+      "name": "Erster Weltkrieg",
+      "von": 1914,
+      "bis": 1918,
+      "zeilen": [
+        "Erster",
+        "Weltkrieg"
+      ],
+      "tiefe": 1,
+      "richtung": "rechts"
+    },
+    {
+      "tafel": 6,
+      "name": "Zweiter Weltkrieg",
+      "von": 1939,
+      "bis": 1945,
+      "zeilen": [
+        "Zweiter",
+        "Weltkrieg"
+      ],
+      "tiefe": 1,
+      "richtung": "rechts"
+    }
+  ],
+  "tafeln": [
+    {
+      "tafel": 1,
+      "jahr": 1865,
+      "ebene": 1,
+      "richtung": "links"
+    },
+    {
+      "tafel": 2,
+      "jahr": 1874,
+      "ebene": 2,
+      "richtung": "mitte"
+    },
+    {
+      "tafel": 3,
+      "jahr": 1910,
+      "ebene": 1,
+      "richtung": "links"
+    },
+    {
+      "tafel": 4,
+      "jahr": 1921,
+      "ebene": 2,
+      "richtung": "mitte"
+    },
+    {
+      "tafel": 5,
+      "jahr": 1925,
+      "ebene": 1,
+      "richtung": "rechts"
+    },
+    {
+      "tafel": 6,
+      "jahr": 1988,
+      "ebene": 1,
+      "richtung": "mitte"
+    }
+  ],
+  "inschriften": [
+    {
+      "tafel": 1,
+      "text": "„Für Schleswig-Holstein fanden den Heldentod 1848–1851 aus der Gemeinde Rendsburg-Neuwerk.“",
+      "uebersetzung": "",
+      "herkunft": "Abgelesen vom Foto der Gruppe 7"
+    },
+    {
+      "tafel": 2,
+      "text": "[FEHLT: Inschrift der Tafeln von 1870/71]",
+      "uebersetzung": "",
+      "herkunft": ""
+    },
+    {
+      "tafel": 3,
+      "text": "„Aus der Garnison Rendsburg starben für Kaiser und Reich […] Ehre ihrem Andenken“",
+      "uebersetzung": "",
+      "herkunft": "Gruppe 3"
+    },
+    {
+      "tafel": 4,
+      "text": "„Zum Gedächtnis unserer im Kriege 1914–1918 gefallenen Brüder“",
+      "uebersetzung": "",
+      "herkunft": "Gruppe 4"
+    },
+    {
+      "tafel": 5,
+      "text": "„Pro gloria et patria“",
+      "uebersetzung": "„Für Ruhm und Vaterland“",
+      "herkunft": "Projekttext der Lehrkraft; Abgabe der Gruppe 5 steht aus"
+    },
+    {
+      "tafel": 6,
+      "text": "„Er ist unser Friede“ (Epheser 2,14)",
+      "uebersetzung": "",
+      "herkunft": "Gruppe 6"
+    }
+  ],
+  "impressum": {
+    "verantwortlich": "[FEHLT: verantwortliche Person und Anschrift]",
+    "projekt": "Die Inhalte dieser App stammen aus den Arbeiten von sieben Gruppen des Geschichtskurses der Einführungsphase am Gymnasium Kronwerk Rendsburg.",
+    "technik": [
+      "Kartengrundlage: Natural Earth, gemeinfrei.",
+      "Schriften: Vollkorn, Pirata One, UnifrakturCook und UnifrakturMaguntia, SIL Open Font License 1.1."
+    ],
+    "gestaltungsbilder": "Hintergründe (Kalkwand, Stein, Holz, leere Stelle an der Wand): mit KI erzeugt (Gemini). Sie zeigen nicht die Christkirche. Tafeln ohne Foto sind Platzhalter. Schrift und Material sind nicht originalgetreu."
+  },
+  "gestaltung": {
+    "wand": "wand.webp",
+    "leerstelle": "fehlstelle.webp",
+    "tafel2": "tafel2.webp",
+    "tafel3": "tafel3.webp",
+    "tafel4": "tafel4.webp",
+    "tafel5": "tafel5.webp",
+    "inschriften": "inschriften.webp"
+  },
+  "vergleich": {
+    "frage": "Was hat sich verändert? Was ist gleich geblieben?",
+    "tafeln": {
+      "1": {
+        "namen": "20 Soldaten, mit Dienstgrad, Geburtsort und Todesort",
+        "zeichen": "Kreuz, Wappen, Waffen und Eisernes Kreuz",
+        "herkunft": "Vom Foto der Tafel abgelesen"
+      },
+      "2": {
+        "namen": "[FEHLT: Wen nennen die Tafeln?]",
+        "zeichen": "[FEHLT: Zeichen auf den Tafeln]",
+        "herkunft": ""
+      },
+      "3": {
+        "namen": "13 Soldaten, mit Dienstgrad, Einheit und Todesdatum",
+        "zeichen": "Reichswappen mit Lorbeerkranz",
+        "herkunft": "Gruppe 3"
+      },
+      "4": {
+        "namen": "547 Soldaten, nach Orten geordnet",
+        "zeichen": "Eisernes Kreuz, Palm- und Lorbeerkranz",
+        "herkunft": "Gruppe 4"
+      },
+      "5": {
+        "namen": "[FEHLT: Wen nennt die Tafel?]",
+        "zeichen": "Heilige Barbara",
+        "herkunft": "Gruppe 7"
+      },
+      "6": {
+        "namen": "Keine Namen",
+        "zeichen": "Großes Kreuz aus vielen kleinen Kreuzen, Eisernes Kreuz",
+        "herkunft": "Gruppe 6"
+      }
+    }
+  },
+  "rundgang": {
+    "ruecksprungSekunden": 300,
+    "wege": {
+      "1": "",
+      "2": "",
+      "3": "",
+      "4": "",
+      "5": "",
+      "6": "",
+      "7": ""
+    }
+  }
+}

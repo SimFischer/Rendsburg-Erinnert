@@ -1,0 +1,100 @@
+{
+  "nummer": 3,
+  "kurztitel": "Kolonialkriege in China und Namibia",
+  "tafeljahr": "um 1910",
+  "titel": "Gedenktafel für die Gefallenen in den Kolonialkriegen Anfang des 20. Jahrhunderts",
+  "untertitel": "",
+  "kurztext": "Die Gedenktafel in der Christkirche erinnert an Soldaten der Garnison Rendsburg, die während deutscher Militäreinsätze in China und Afrika ums Leben kamen. Unter dem Wappen des Deutschen Kaiserreichs sind ihre Namen aufgeführt. Zwei Soldaten starben im Zusammenhang mit dem Einsatz in China während des Boxeraufstands um 1900. Elf weitere Soldaten kamen in Afrika ums Leben, als das Gebiet Deutsch-Südwestafrika eine deutsche Kolonie war. Neben den Namen nennt die Tafel auch militärische Dienstgrade, Einheit und Todesdaten. Die Inschrift „Aus der Garnison Rendsburg starben für Kaiser und Reich“ fasst zusammen, wem die Tafel gewidmet ist. Sie wurde als Zeichen des Gedenkens aufgestellt.",
+  "mehrWissen": [
+    "Anfang des 1900 Jahrhunderts entstand in China ein Widerstand gegen den wachsenden Einfluss der ausländischen Mächte. Diese hatten sich wirtschaftliche und politische Rechte gesichert. Die Personen, die in dem Aufstand verwickelt waren, wurden von Ausländern als „Boxer“ bezeichnet. Sie kämpften gegen den fremden Einfluss. Viele Chinesen empfanden diese Rechte als Bedrohung ihrer Selbstbestimmung. Die Bewegung entstand auch aus dieser Unzufriedenheit und aus sozialen Spannungen im Land. Daraufhin bildeten acht Staaten, darunter das Deutsche Kaiserreich, ein Militärbündnis. Die Truppen schlugen den Aufstand 1900/1901 nieder. Auch deutsche Soldaten waren beteiligt. Auf der Rendsburger Tafel werden zwei Soldaten genannt, die im Zusammenhang mit dem Einsatz in China starben. Kaiser Wilhelm II. verabschiedete 1900 deutsche Soldaten mit einer Rede, die als „Hunnenrede“ bekannt wurde.",
+    "Das heutige Namibia war von 1884 bis 1915 eine deutsche Kolonie und hieß Deutsch-Südwestafrika. Die Kolonialherrschaft führte zu Landverlust und Unterdrückung der einheimischen Bevölkerung. 1904 erhoben sich die Herero gegen die deutsche Herrschaft. Später schlossen sich auch die Nama dem Widerstand an. Die deutsche Schutztruppe bekämpfte beide Gruppen unter General Lothar von Trotha. Nach der Schlacht am Waterberg wurden viele Herero in die Omaheke-Wüste gedrängt. Viele Menschen starben durch Gewalt, Hunger und Durst. Zehntausende Herero und Nama kamen ums Leben. Die Verbrechen werden heute als Völkermord an den Herero und Nama bezeichnet. Auf der Rendsburger Tafel stehen elf Namen von Soldaten, die in Afrika starben. Die Tafel belegt jedoch nicht, dass jeder von ihnen direkt im Krieg gegen Herero und Nama ums Leben kam."
+  ],
+  "details": [
+    {
+      "name": "Reichswappen mit Lorbeerkranz",
+      "lage": "Im oberen Feld",
+      "erklaerung": "Das Wappen symbolisiert das Deutsche Kaiserreich unter Kaiser Wilhelm II. und steht für dessen Macht und Autorität. Der Lorbeerkranz ist ein Zeichen für Ehre, Anerkennung und militärischen Ruhm. Durch seine Platzierung ganz oben wird die Bedeutung des Kaiserreichs besonders hervorgehoben. Zusammen mit der Aufschrift „Für Kaiser und Reich“ zeigt es, dass die gefallenen Soldaten vor allem im Sinne des Kaiserreichs geehrt werden.",
+      "x": 50.4,
+      "y": 9.5
+    }
+  ],
+  "zeitstrahl": [
+    {
+      "datum": "1900–1901",
+      "von": 1900,
+      "bis": 1901.99,
+      "titel": "Boxerkrieg in China",
+      "text": "Die sogenannte Boxerbewegung wehrte sich gegen den Einfluss ausländischer Mächte in China. Deutschland beteiligte sich zusammen mit sieben weiteren Mächten an der militärischen Niederschlagung des Aufstands."
+    },
+    {
+      "datum": "12. Januar 1904",
+      "von": 1904.03,
+      "bis": null,
+      "titel": "Aufstand der Herero",
+      "text": "Die Herero erhoben sich gegen die deutsche Kolonialherrschaft in Deutsch-Südwestafrika (heute Namibia). Sie wehrten sich gegen Unterdrückung und die Bedrohung ihrer Lebensgrundlagen."
+    },
+    {
+      "datum": "1904–1908",
+      "von": 1904.04,
+      "bis": 1908.99,
+      "titel": "Krieg gegen die Herero und Nama",
+      "text": "Die deutsche Kolonialmacht führte einen brutalen Vernichtungskrieg. Viele Herero starben, nachdem sie in die Wüste getrieben worden waren. Der Krieg gegen die Nama dauerte bis 1908."
+    },
+    {
+      "datum": "Mai 1910",
+      "von": 1910.37,
+      "bis": null,
+      "titel": "Gefecht bei Groß-Hensis",
+      "text": "Auf der Gedenktafel wird ein Gefecht bei Groß-Hensis in Deutsch-Südwestafrika erwähnt. Der genaue Hintergrund dieses Gefechts konnte jedoch nicht geklärt werden."
+    }
+  ],
+  "karte": [
+    {
+      "ort": "Tientsin (heute Tianjin)",
+      "datum": "19. November 1900",
+      "text": "Ein Soldat der Tafel starb hier im Lazarett.",
+      "breite": 39.133,
+      "laenge": 117.183,
+      "ansicht": "welt",
+      "herkunft": "Abgelesen von der Tafel"
+    },
+    {
+      "ort": "Deutsch-Südwestafrika (heute Namibia)",
+      "datum": "1904–1908",
+      "text": "Die deutsche Kolonialmacht führte einen brutalen Vernichtungskrieg. Viele Herero starben, nachdem sie in die Wüste getrieben worden waren. Der Krieg gegen die Nama dauerte bis 1908.",
+      "breite": -22,
+      "laenge": 17,
+      "ansicht": "welt",
+      "herkunft": "Text der Gruppe 3",
+      "schild": "Namibia",
+      "flaeche": true
+    }
+  ],
+  "frage": [
+    "Findet ihr, dass eine Gedenktafel nur an die eigenen Soldaten erinnern sollte, oder sollten alle Betroffenen berücksichtigt werden?"
+  ],
+  "wasFehlt": "Die Gedenktafel erinnert ausschließlich an die deutschen Soldaten. Es fehlen die Perspektiven der chinesischen Bevölkerung sowie der Herero und Nama, die unter der deutschen Kolonialherrschaft litten. Auch die Ursachen der Konflikte, die Gewalt der deutschen Kolonialtruppen und die Folgen für die betroffenen Menschen werden nicht erwähnt. Besonders der Völkermord an den Herero und Nama bleibt unerwähnt. Eine vollständige Erinnerungskultur muss deshalb auch den Menschen Aufmerksamkeit geben, deren Schicksale auf dieser Tafel nicht vorkommen.",
+  "bilder": [
+    {
+      "datei": "tafel-kolonialkriege.webp",
+      "rolle": "tafel",
+      "freigabe": false,
+      "unterschrift": "[FEHLT: Bildunterschrift]",
+      "nachweis": "[FEHLT: Bildnachweis]"
+    },
+    {
+      "datei": "reichswappen-3.webp",
+      "rolle": "galerie",
+      "freigabe": false,
+      "unterschrift": "[FEHLT: Bildunterschrift]",
+      "nachweis": "[FEHLT: Bildnachweis]"
+    }
+  ],
+  "quellen": [
+    "[FEHLT: Quellen und Literatur]"
+  ],
+  "hoerfassung": {
+    "datei": "",
+    "freigabe": false
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "nummer": 7,
+  "kurztitel": "Leerstellen",
+  "titel": "Gedenktafeln – Verlässliche Quellen oder ein Netz aus Lücken?",
+  "kurztext": "Diese Website beschreibt und erläutert mehrere Gedenktafeln der Rendsburger Christkirche, die die Tode von überwiegend einheimischen Soldaten als Heldentode darstellen. Doch das waren sie keineswegs und es gibt hunderte von Namen, an deren Träger ebenso erinnert werden sollte, die es jedoch nie auf solche Tafeln geschafft haben. Auf fast keiner der Gedenktafeln werden Frauen erwähnt, Mütter, Ehefrauen, Krankenschwestern, die genauso litten wie die vermerkten Soldaten. Es werden generell keine Zivilisten aufgelistet, keine Traumatisierten oder Verwundeten, keine Opfer der Gegenseite, die in Gefangenschaft starben, und keine Verfolgten, Deserteure oder koloniale Opfer wie Herero und Nama. Doch auch sie litten unter den Grausamkeiten der Kriege und auch an sie sollte erinnert werden, weswegen sich diese Seite ausschließlich den Leerstellen von Gedenktafeln der Rendsburger Christkirche und im Allgemeinen widmet.",
+  "mehrWissenTitel": "Warum fehlen diese Menschen? – Beispiel Tafel 1865",
+  "mehrWissen": [
+    "Die Gedenktafel von 1865 wurde nicht von der Kirche oder der Stadt für alle Opfer in Auftrag gegeben, sondern von der Kampfgenossenschaft 1848/50, sprich einem Veteranenverband ehemaliger Soldaten, und dem Schleswig-Holstein Verein. Beschlossen wurde dieser Auftrag am 10. Mai 1865, aufgebaut wurde die Gedenktafel selber am 17. August desselben Jahres. Ziel war es, die Toten als Helden der Verbände zu ehren, ihr Ableben als Heldentode und nicht etwa als sinnlos darzustellen. Frauen, Zivilisten, Dänen oder Deserteure passten nicht in das damalige Heldenbild. Sie galten nicht als erinnerungswürdig."
+  ],
+  "details": [
+    {
+      "name": "Herero und Nama",
+      "lage": "Leerstelle auf der Tafel",
+      "erklaerung": "Während der Kolonialkriege überlebten von 70.000 Herero nur etwa 16.000, die Nama verloren die Hälfte ihres Volkes. An keine der Opfer wird erinnert.",
+      "x": 26,
+      "y": 35
+    },
+    {
+      "name": "Frauen",
+      "lage": "Leerstelle auf der Tafel",
+      "erklaerung": "Auf dieser Gedenktafel befindet sich kein einziger Frauenname, etwa von gestorbenen Krankenschwestern, Lazarettmitarbeiterinnen oder einfach Zivilisten, die ihre Leben verloren.",
+      "x": 72,
+      "y": 33
+    },
+    {
+      "name": "Deserteure & Traumatisierte",
+      "lage": "Leerstelle auf der Tafel",
+      "erklaerung": "Es werden nirgendwo die Soldaten erwähnt, die ein weniger heldenhaftes Ableben oder Schicksal erfuhren, weder jene, die den Krieg nicht mehr mitmachen wollten, oder aufgrund von Verletzungen nicht mehr konnten, noch jene, die bleibende Schäden im Austausch für ihr Überleben erlitten.",
+      "x": 28,
+      "y": 77
+    }
+  ],
+  "frage": [
+    "Finden Sie auf irgendeiner Gedenktafel einen weiblichen Namen oder den eines Gefallenen der Gegenseite?",
+    "Wer hat die Gedenktafeln mit welcher Absicht in Auftrag gegeben? Warum fehlen diese Menschen?"
+  ],
+  "wasFehltJeTafel": {
+    "1": "Auf dieser stehen die Namen von 20 Soldaten aus Rendsburg-Neuwerk, die bei Fredericia und Idstedt fielen. Was hier fehlt, sind die Frauen, die ihre Söhne, Männer und Brüder verloren, die Höfe allein weiterführen und Verwundete pflegen mussten. Auch stehen hier nicht die Zivilisten, die unter dem Krieg litten, die dänischen Soldaten, die auf der anderen Seite starben, und die, die desertierten, weil sie nicht mehr kämpfen wollten. Diese Tafel erinnert an Helden und längst nicht alle anderen, die dieser Krieg getroffen hat.",
+    "2": "Auch hier stehen nur Namen gefallener Soldaten während des Krieges gegen Frankreich. Und wieder werden die Opfer mit Heldentum assoziiert. Es fehlen erneut französische Gefallene der Gegenseite, ebenso wie die Frauen in Lazaretten und Fabriken, die Verwundeten und die Familien zu Hause. Die Tafeln standen unter staatlicher Kontrolle, wo hinzukam, dass der preußische König zeitgleich die Posten des Bischofs und Befehlshabers besaß. Die Gedenktafel auf diese Art und Weise anzufertigen, entsprach gewissermaßen also auch Propaganda.",
+    "3": "Diese Tafel zeigt die Namen 13 deutscher Soldaten, jedoch nicht die zehntausenden anderen Opfer, die aufgrund dieses Krieges starben. Von 60.000 bis 80.000 Herero überlebten nur etwa 16.000. Die Nama verloren die Hälfte ihres Volkes. Frauen, Kinder und ältere Menschen verdursteten in der Wüste. Heute wird dies von Historikern Völkermord genannt. Auch die chinesischen Opfer des Boxerkrieges fehlen. Diese Gedenktafel erinnert nur an die Täter-Seite.",
+    "4": "Die Tafeln sind den 547 „gefallenen Brüdern“ und dem Regiment 45 mit der Heiligen Barbara gewidmet; die einzige hier abgebildete Frau ist eine Schutzpatronin aus Stein. Reale Frauen fehlen, wie bei vielen anderen Gedenktafeln, kein einziger Name einer etwaigen Krankenschwester, Mutter oder Witwe. Auch Verwundete, Traumatisierte, Tote der Gegenseite oder Kriegsgefangene fehlen. Die Tafel wurde im Jahr 1925 in einer Feier als „Ehrentafel“ enthüllt, geprägt von Glorifizierung und vermeintlichem Heldentum, nicht etwa dem Leid oder der Trauer um die Opfer.",
+    "5": "Die Tafeln sind den 547 „gefallenen Brüdern“ und dem Regiment 45 mit der Heiligen Barbara gewidmet; die einzige hier abgebildete Frau ist eine Schutzpatronin aus Stein. Reale Frauen fehlen, wie bei vielen anderen Gedenktafeln, kein einziger Name einer etwaigen Krankenschwester, Mutter oder Witwe. Auch Verwundete, Traumatisierte, Tote der Gegenseite oder Kriegsgefangene fehlen. Die Tafel wurde im Jahr 1925 in einer Feier als „Ehrentafel“ enthüllt, geprägt von Glorifizierung und vermeintlichem Heldentum, nicht etwa dem Leid oder der Trauer um die Opfer.",
+    "6": "„Er ist unser Friede“ steht über einem goldenen lateinischen Kreuz mit vielen kleinen Kreuzen für die Soldatenfriedhöfe. Diese Gedenktafel zeigt gar keine Namen, es fehlen die Opfer von Kriegs- und Gewaltherrschaft, über welche im Jahr 1986 noch diskutiert wurde: Juden aus Rendsburg, Zwangsarbeiter, Widerstandskämpfer, Zivilisten, Flüchtlinge und Vertriebene. Erst 1988 bekam der 2. Weltkrieg eine Tafel, und wieder nur für Soldaten."
+  },
+  "zeitstrahl": [],
+  "karte": [],
+  "bilder": [
+    {
+      "datei": "tafel-1865.webp",
+      "rolle": "tafel",
+      "freigabe": true,
+      "unterschrift": "Gedenktafel für die Gefallenen der Schleswig-Holsteinischen Erhebung 1848–1851, Gusseisen, 1865, Christkirche Rendsburg.",
+      "nachweis": "Eigenes Foto. Gruppe 7, Geschichtskurs der Einführungsphase, Gymnasium Kronwerk Rendsburg, 01.12.2026.",
+      "freigestellt": "tafel-1865-frei.webp"
+    }
+  ],
+  "quellen": [
+    "Gehl-Marzinzik, Gesine: Die Gedenktafeln für gefallene Soldaten in der Rendsburger Christkirche. Rendsburg, Christkirche 2018, S. 177–202."
+  ],
+  "hoerfassung": {
+    "datei": "",
+    "freigabe": false
+  }
+}

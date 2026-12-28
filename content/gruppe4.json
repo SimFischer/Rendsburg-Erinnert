@@ -1,0 +1,94 @@
+{
+  "nummer": 4,
+  "kurztitel": "Erster Weltkrieg: Gedenkwand an der Nordseite",
+  "tafeljahr": "1921",
+  "titel": "Erinnerung an die Gefallenen im Ersten Weltkrieg",
+  "untertitel": "",
+  "kurztext": "Die Gedenktafeln in der Christkirche erinnern an die gefallenen und vermissten Soldaten des Ersten Weltkrieges. Die Gedenktafel wurde am 4. Dezember 1921 eingeweiht und enthält 547 Namen. Die Gedenktafel wurde 1921 aus Spenden der Gemeindemitglieder finanziert. Die Namen der Soldaten stehen auf 4 Tafeln neben einer Tür, auf den Tafeln gibt es jeweils einen oder mehrere Ortsnamen und dort drunter die dazugehörigen Namen.",
+  "mehrWissen": [
+    "Der Erste Weltkrieg war von 1914–1918 und trug sehr viele militärische, aber auch physische Opfer. Denn auch die Gemeinde Rendsburg-Neuwerk verlor eine Menge Soldaten. Die Gedenkwand wurde 1921 hergestellt und durch Spenden der Gemeindemitglieder finanziert. Der Entwurf der Tafel stammt wahrscheinlich vom Architekten Ernst Prinz, der Gemeinden behilflich war bei der Gestaltung von Kriegerehrungen.",
+    "Am 4. Dezember 1921 wurde die Tafel in einem Gottesdienst eingeweiht. Auf den Tafeln rechts und links von der Tür im Zentrum stehen 547 Namen der damals gefallenen Soldaten auf schwarzem Hintergrund in goldener Schrift. Neben den Namen sind auch das Toten- oder Vermisstendatum und das Gebiet ihres Todes angegeben. Zu der damaligen Kirchengemeinde gehörten folgende: Rendsburg-Neuwerk, Fockbek, Nübbel, Alt-Duvenstedt, Rickert und Büdelsdorf.",
+    "Die Inschrift bezieht sich auf einen Bibelvers aus dem Johannesevangelium. Damit wurde versucht, dem massenhaften Sterben eine Art religiösen Sinn zu geben. Der Tod der Soldaten wurde als Opfer als Liebe und Freundschaft dargestellt."
+  ],
+  "details": [
+    {
+      "name": "Das Eiserne Kreuz",
+      "lage": "Oberhalb des Türbogens in der Mitte der Gedenkwand",
+      "erklaerung": "Dies ist ein militärisches Symbol und steht für Tapferkeit und Ehrlichkeit.",
+      "x": 49,
+      "y": 28.5
+    },
+    {
+      "name": "Palm- und Lorbeerkranz",
+      "lage": "Der Kranz umrahmt die ovale Inschrift",
+      "erklaerung": "Lorbeer steht für Ruhm und Ehre, Palmzweige können für Frieden und Hoffnung stehen.",
+      "x": 37.6,
+      "y": 14
+    },
+    {
+      "name": "Die Inschrift",
+      "lage": "Unter der Überschrift der Gedenktafel",
+      "erklaerung": "„Zum Gedächtnis unserer im Kriege 1914–1918 gefallenen Brüder“: Die Inschrift soll zeigen, dass die Soldaten aus Liebe zu ihren Kameraden gestorben sind. Ihr Tod wird geehrt.",
+      "x": 52,
+      "y": 13
+    }
+  ],
+  "zeitstrahl": [
+    {
+      "datum": "1914",
+      "von": 1914,
+      "bis": null,
+      "titel": "Beginn des Ersten Weltkrieges",
+      "text": ""
+    },
+    {
+      "datum": "1918",
+      "von": 1918,
+      "bis": null,
+      "titel": "Ende des Ersten Weltkrieges",
+      "text": ""
+    },
+    {
+      "datum": "1920",
+      "von": 1920,
+      "bis": null,
+      "titel": "Beratung zur Gestaltung der Gedenkwand",
+      "text": ""
+    },
+    {
+      "datum": "1921",
+      "von": 1921,
+      "bis": null,
+      "titel": "Herstellung der Gedenkwand",
+      "text": ""
+    },
+    {
+      "datum": "4. Dezember 1921",
+      "von": 1921.93,
+      "bis": null,
+      "titel": "Einweihung im Gottesdienst",
+      "text": ""
+    }
+  ],
+  "karte": [],
+  "frage": [
+    "[FEHLT: Frage an die Besucher]"
+  ],
+  "wasFehlt": "Die Gedenkwand erinnert hauptsächlich an die gefallenen und vermissten Soldaten! Zivilisten, Frauen, Kinder und Soldaten anderer Länder werden nicht erwähnt. Es entsteht ein einseitiges Bild der Erinnerung. Der Fokus liegt hier auf den deutschen Opfern.",
+  "bilder": [
+    {
+      "datei": "gedenkwand-4.webp",
+      "rolle": "tafel",
+      "freigabe": false,
+      "unterschrift": "Die Gedenktafeln für die Gefallenen des Ersten Weltkrieges",
+      "nachweis": "[FEHLT: Bildnachweis]"
+    }
+  ],
+  "quellen": [
+    "Gesine Gehl-Marzinzik: Text über die Gedenktafeln in der Christkirche Rendsburg. Arbeitsmaterialien zum Projekt Erinnerungskultur. Die Gedenktafeln für die Gefallenen des 1. Weltkrieges (1914 bis 1918)."
+  ],
+  "hoerfassung": {
+    "datei": "",
+    "freigabe": false
+  }
+}

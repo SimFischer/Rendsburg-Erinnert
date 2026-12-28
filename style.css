@@ -1,0 +1,231 @@
+/* Schriften: Vollkorn für alles, was heute gesagt wird. Die übrigen nur für Worte, die auf den Tafeln stehen. */
+@font-face{font-family:Vollkorn;src:url(fonts/vollkorn.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Vollkorn;src:url(fonts/vollkorn-kursiv.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Tafel1865;src:url(fonts/pirata.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Tafel1910;src:url(fonts/unifraktur-cook.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Tafel1921;src:url(fonts/unifraktur-maguntia.woff2) format("woff2");font-display:swap}
+:root{--sepia:#2B2118;--nacht:#1C150F;--creme:#F4EDDC;--rot:#8B2E24;--leise:#5C4D3F;--stufe:1;--r:calc(1rem/var(--stufe));
+--strich:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.2C30 2.6 62 3 96 3.9c36 .9 70 .3 103-1.6' fill='none' stroke='%238B2E24' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+/* Alles richtet sich nach dem iPad im Querformat (1180 x 820) und wächst oder schrumpft als Ganzes */
+html{font-size:calc(max(14.4px,min(1.3559vw,1.9512vh))*var(--stufe));-webkit-text-size-adjust:100%;touch-action:pan-x pan-y;background:var(--nacht)}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:auto minmax(0,1fr);overflow:hidden;color:var(--sepia);background:var(--creme);font:400 1.3rem/1.48 Vollkorn,Georgia,serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;overflow-wrap:break-word}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:2.7rem}.langertitel h1{font-size:2.3rem}h2{font-size:1.75rem}h3{font-size:1.3rem;margin:1.4rem 0 .2rem}
+h1 .haupt,h2 .haupt,h1 .zusatz,h2 .zusatz{display:block}h1 .zusatz,h2 .zusatz{font-weight:400;font-size:.68em;line-height:1.2;margin-top:.25em}
+p{margin:0 0 .8em;text-wrap:pretty}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;touch-action:manipulation;cursor:pointer}
+img{display:block;max-width:100%;-webkit-user-drag:none}ol,ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--rot);outline-offset:3px}main:focus,[tabindex="-1"]:focus{outline:none}
+main{min-height:0;min-width:0;height:100dvh}main>*{height:100%}
+.von{font-style:italic;font-size:1.125rem;color:var(--leise)}
+.platzhalter{font:italic 400 1.125rem/1.4 Vollkorn,Georgia,serif;color:var(--rot)}
+.flaeche{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Rotstift */
+.stift{background:var(--strich) 0 100%/100% .42em no-repeat;padding-bottom:.24em}
+.verweis{display:inline-flex;align-items:center;min-height:max(48px,3rem);min-width:48px}
+.verweise{display:flex;flex-wrap:wrap;gap:0 2.2rem;margin:0}
+.knopf{display:inline-flex;align-items:center;min-height:max(48px,3.1rem);padding:.3rem 1.2rem;background:#E5DAC1;line-height:1.25}
+.knopf:active,.knopf[aria-pressed=true]{background:var(--sepia);color:var(--creme)}
+
+/* Worte der Tafeln */
+.schrift{display:block;text-wrap:balance}
+.s1{font-family:Tafel1865,Vollkorn,serif}.s3{font-family:Tafel1910,Vollkorn,serif}.s4{font-family:Tafel1921,Vollkorn,serif}
+.s6{text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+
+/* Zifferntafel links, wie die Liedertafel in der Kirche */
+.kopf{position:relative;z-index:3;width:calc(9.4*var(--r));display:flex;flex-direction:column;background:var(--nacht);color:var(--creme);font-size:calc(1.2*var(--r));padding:env(safe-area-inset-top) 0 calc(.6*var(--r)) env(safe-area-inset-left);box-shadow:.2rem 0 1rem rgb(28 21 15/.4)}
+.marke{display:flex;align-items:center;min-height:calc(5.2*var(--r));padding:0 calc(1.1*var(--r));font-weight:600;font-size:calc(1.35*var(--r));line-height:1.08}
+#navigation{flex:1;display:flex;flex-direction:column;min-height:0}
+#navigation a{display:flex;align-items:center;min-height:max(48px,calc(3*var(--r)));padding:0 calc(1.1*var(--r))}
+.ziffern{margin-bottom:auto;padding:0 calc(.75*var(--r))}
+#navigation .ziffern a{justify-content:center;min-height:max(48px,calc(3.2*var(--r)));padding:0;margin-bottom:calc(.3*var(--r));font-size:calc(2*var(--r));font-weight:600;line-height:1;letter-spacing:.04em;font-feature-settings:"lnum","tnum";background:#2A2018;box-shadow:inset 0 2px 3px rgb(0 0 0/.55)}
+#navigation .ziffern a[aria-current]{background:var(--creme);color:var(--sepia);box-shadow:0 2px 3px rgb(0 0 0/.6)}
+#navigation .ziffern .frei{font-size:calc(1.12*var(--r));font-weight:400;font-style:italic;letter-spacing:0;background:#120D08;color:#D9CCB2}
+#navigation>a[aria-current]{background:var(--creme);color:var(--sepia)}
+#schrift{min-height:max(48px,calc(3*var(--r)));padding:0 calc(1.1*var(--r));display:flex;align-items:center;gap:.15em;font-size:calc(1.1*var(--r));line-height:1}
+#schrift .gross{font-size:calc(1.85*var(--r));margin-top:calc(-.45*var(--r))}.kopf :focus-visible{outline-color:var(--creme);outline-offset:-4px}
+/* Auf der Startseite hängen die Tafeln selbst an der Wand, die Zifferntafel entfällt */
+[data-seite=start]{display:block}
+[data-seite=start] .kopf{position:absolute;right:0;top:0;width:auto;flex-direction:row;background:none;color:var(--sepia);box-shadow:none;padding:calc(1.1*var(--r)) calc(1.6*var(--r)) 0 0}
+[data-seite=start] .marke,[data-seite=start] .ziffern{display:none}[data-seite=start] #navigation{flex-direction:row}
+[data-seite=start] .kopf :focus-visible{outline-color:var(--rot)}
+
+/* Start: die Kirchenwand */
+.start{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.auftakt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3.4rem;align-items:end;padding:2.1rem 2.4rem 0}
+.auftakt h1{font-size:4.7rem;line-height:.92;font-weight:700;width:min-content;letter-spacing:-.01em}
+.einleitung{padding:3.4rem 0 .1rem;max-width:38rem}.einleitung p{margin:0}.einleitung .unter{font-size:1.7rem;line-height:1.2;margin-bottom:.35rem}.einleitung .unter span{display:block}
+.wand{position:relative;display:grid;grid-template-columns:1.95fr .95fr 1.18fr 1.18fr 1.04fr 1.4fr 1.08fr;gap:1.35rem;padding:0 2.2rem 1.2rem;min-height:0}
+.wand li{min-height:0;min-width:0}.wand a{height:100%;display:grid;grid-template-rows:minmax(0,1fr) 9.2rem;gap:1.1rem}
+.platz{position:relative;display:grid;place-items:end center;min-height:0}
+.tafelfoto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(.25rem .4rem .35rem rgb(43 33 24/.5))}
+.w7 .flaeche{inset:auto;position:relative;object-fit:contain;max-height:78%;width:auto;height:auto}
+.schild{line-height:1.22;font-size:1.125rem;overflow-wrap:normal}.schild strong{display:block;font-size:1.75rem;line-height:1.1;font-weight:600;font-feature-settings:"lnum";white-space:nowrap}
+.grosseschrift .schild{font-size:calc(1.2*var(--r))}.grosseschrift .schild strong{font-size:min(1.75rem,2.1vw)}
+.brett{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:var(--form,.62);max-height:100%;container-type:inline-size;text-align:center;background:#D9CDB3;border:.45rem solid #1d1812;box-shadow:.3rem .5rem .6rem rgb(43 33 24/.45)}
+.brett .flaeche{filter:brightness(1.12)}.brett .schrift{position:relative;font-size:12cqw;line-height:1.2;padding:0 7cqw}
+.b2{--form:.66}.b2 .flaeche{object-position:100% 50%}
+.b3{--form:.62;border-color:#6A3524}.b3 .flaeche{object-position:0 50%}.b3 .schrift{font-size:11.5cqw;align-self:start;margin-top:14cqw}.b3 .schrift+.schrift{align-self:end;margin:0 0 9cqw;font-size:9.5cqw}
+.b4{--form:.74;border-color:#54483A;color:#E2CC95}.b4 .flaeche{transform:scale(1.35);transform-origin:0 50%}.b4 .schrift{font-size:11.5cqw}
+.b5{--form:.6;border-color:#2A1B12;color:#E9DDC3}.b5 .flaeche{object-position:50% 100%;transform:scale(1.6);transform-origin:50% 100%}.b5 .schrift{font-size:15cqw;font-style:italic}
+
+/* Tafelseite */
+.tafelseite{display:grid;grid-template-columns:46fr 54fr}
+.tafelseite.quer{grid-template-columns:56fr 44fr}
+.buehne{position:relative;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:1.6rem 1.8rem 1rem}
+.foto{position:relative;min-height:0;max-height:100%;transition:transform .7s cubic-bezier(.3,.05,.2,1)}
+.foto img{max-width:100%;max-height:calc(100dvh - 8.6rem);width:auto;height:auto;filter:drop-shadow(.35rem .6rem .5rem rgb(43 33 24/.5))}
+.nah .foto{cursor:zoom-out}
+.nachweis{position:relative;margin:.8rem 0 0;font-size:1.02rem;line-height:1.3;font-style:italic;align-self:end;justify-self:stretch;transition:opacity .3s}
+.nah .nachweis{opacity:0}
+.punkt{position:absolute;width:max(56px,4.1rem);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;transition:opacity .3s}
+.kreis{width:100%;overflow:visible;fill:none;stroke-linecap:round;stroke:#C8321F;stroke-width:4.5}.kreis .unterlage{stroke:rgb(244 237 220/.5);stroke-width:6.5}
+.nah .punkt{opacity:0;pointer-events:none}.punkt.ziehbar{touch-action:none;cursor:move}
+.ohnefoto{position:relative;grid-row:1/-1;width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:1rem;text-align:center}
+.ohnefoto p{margin:0}.ohnefoto .brett{width:auto;height:100%;max-width:100%;border-width:.8rem}.ohnefoto .b2,.ohnefoto .b5{max-height:36rem}
+.namen{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.8rem}.namen button{min-height:max(50px,3.2rem);font-size:1.35rem}
+.blatt{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--creme)}
+.lesetext{flex:1;min-height:0;overflow-y:auto;padding:2.6rem 3.2rem 5.5rem 3rem;overscroll-behavior:contain;scrollbar-width:none}
+.lesetext header{margin-bottom:1.3rem}.lesetext p{max-width:33em}
+.unter{font-size:1.5rem;line-height:1.25;margin:.5rem 0 0}
+.lesetext section{margin-top:2.6rem}.lesetext section>h2{margin-bottom:.7rem}
+.lesetext .von{margin:-.3rem 0 1.4rem}
+.frage{position:relative;padding-left:1.7rem}
+.frage::before{content:"";position:absolute;left:0;top:.2rem;bottom:.2rem;width:.6rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 200' preserveAspectRatio='none'%3E%3Cpath d='M5 2C2.8 40 3.4 78 4.2 112c.6 30-.4 58-1.6 86' fill='none' stroke='%238B2E24' stroke-width='3.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.lesetext .frage h2{font:italic 400 1.25rem/1.2 Vollkorn,Georgia,serif;color:var(--rot);margin-bottom:.3rem}
+.frage p{font-size:1.65rem;line-height:1.25;font-weight:500;margin:0 0 .4em;text-wrap:balance}.frage p:last-child{margin:0}
+.weiter{position:absolute;left:0;right:0;bottom:0;padding:2.6rem 3rem .7rem;min-height:5.6rem;display:flex;align-items:end;background:linear-gradient(rgb(244 237 220/0),var(--creme) 48%);transition:opacity .3s}
+.weiter.ende{opacity:0;pointer-events:none}
+.quellen li{overflow-wrap:anywhere;font-size:1.125rem;line-height:1.4;margin-bottom:.6rem}.lesetext .quellen+.von{margin-top:1.2rem}
+.detail{flex:1;display:flex;flex-direction:column;justify-content:safe center;min-height:0;overflow-y:auto;padding:2rem 3.2rem 1rem 3rem}.detail>*{flex:none}
+.detail h1{font-size:3.2rem}.detail .lage{font-style:italic;margin:.4rem 0 1.4rem;color:var(--leise)}.detail p:not(.lage){font-size:1.6rem;line-height:1.4;max-width:25em}
+.blaettern{display:flex;justify-content:space-between;gap:1.5rem;padding:0 3.2rem 1rem 3rem}.blaettern button{min-height:max(52px,3.4rem)}
+.bearbeiten{margin-top:1.6rem}.bearbeiten textarea{width:100%;font:15px/1.5 monospace;-webkit-user-select:text;user-select:text;margin-bottom:.6rem}
+figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-top:.5rem}
+
+/* Zeitstrahl: Schwarz ist Krieg, Rot die Zeit bis zur Erinnerung */
+.zeitseite{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.zeitseite>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.5rem;padding:1.7rem 2.4rem .6rem}.rechts{margin-left:auto;display:flex;gap:2rem}.zeitseite .unter{margin:0}
+.kriegszeit,.kriegsname,.dazwischen,.marke2,.spaeter,.zeitpunkt{position:absolute;white-space:nowrap}
+.kriegszeit{background:var(--sepia);min-width:4px;transform-origin:0 50%}
+.dazwischen{background:var(--strich) 0 50%/100% .6rem no-repeat;height:.6rem}
+.marke2{background:var(--rot);width:.62rem;height:1.5rem}
+.spaeter{color:var(--rot);font-style:italic}
+@keyframes wachsen{from{clip-path:inset(-1rem 100% -1rem 0)}to{clip-path:inset(-1rem -1rem -1rem 0)}}
+@keyframes fallen{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2px 0)}}
+@keyframes kommen{from{opacity:0}to{opacity:1}}
+.zeilenbild{position:relative;margin:0 2.4rem 1rem;padding-bottom:2.2rem;min-height:0}
+.raster{position:absolute;inset:0 0 0 8.4rem}.raster span{position:absolute;top:0;bottom:0;display:flex;align-items:end;transform:translateX(-50%);font-size:1.125rem;line-height:1.6;font-feature-settings:"lnum"}
+.raster span::before{content:"";position:absolute;left:50%;top:0;bottom:2.2rem;width:2px;margin-left:-1px;background:#E6DBC3}.raster .heute{transform:translateX(-100%);font-style:italic}.raster .heute::before{left:100%}
+.zeilenbild ol{position:relative;height:100%;display:grid;grid-template-rows:repeat(6,minmax(3.6rem,1fr))}
+.zeilenbild li a{height:100%;display:grid;grid-template-columns:8.4rem minmax(0,1fr);align-items:center}
+.zeilenbild strong{font-size:1.85rem;line-height:1;font-weight:600;font-feature-settings:"lnum"}
+.bahn{position:relative;height:3.6rem}.bahn .kriegszeit{top:.5rem;height:1.1rem;animation:wachsen .5s calc(var(--i)*.28s) both}
+.bahn .kriegsname{top:1.85rem;font-size:1.125rem;line-height:1.3;animation:kommen .5s calc(var(--i)*.28s + .2s) both}
+.bahn .kriegsname.links{top:.05rem;padding-right:.5rem;text-align:right}.links span{display:block}
+.bahn .dazwischen{top:.76rem;animation:wachsen .8s calc(var(--i)*.28s + .45s) both}
+.bahn .marke2{top:.3rem;margin-left:-.31rem;animation:kommen .3s calc(var(--i)*.28s + 1.15s) both}
+.bahn .spaeter{top:.22rem;margin-left:.8rem;font-size:1.3rem;line-height:1.3;animation:kommen .5s calc(var(--i)*.28s + 1.2s) both}
+.nahbild{min-height:0;overflow:auto hidden;padding:0 2.4rem;scrollbar-width:none}.nahbreite{height:100%;min-width:calc(var(--n)*9rem);display:grid;grid-template-rows:9.4rem 5rem minmax(0,1fr)}
+.nahachse{position:relative}.nahachse .kriegszeit{top:7.2rem;height:1.3rem;animation:wachsen .7s both}.nahachse .kriegsname{top:3.6rem;white-space:normal;font-size:1.2rem;line-height:1.2;font-weight:600;height:3.2rem;display:flex;flex-direction:column;justify-content:end;animation:kommen .5s .2s both}.nahachse .kriegsname span{font-weight:400}
+.nahachse .dazwischen{top:7.55rem;animation:wachsen .9s .6s both}.nahachse .spaeter{top:5.3rem;text-align:center;font-size:1.35rem;animation:kommen .5s 1.2s both}
+.nahachse .marke2{left:97%;top:6.7rem;height:2.3rem;width:1rem;animation:kommen .4s 1.4s both}.nahachse strong{position:absolute;right:0;top:2.7rem;font-size:2rem;line-height:1;font-feature-settings:"lnum";animation:kommen .4s 1.4s both}
+.zeitpunkt{top:7.85rem;width:1.1rem;height:1.1rem;margin:-.55rem 0 0 -.55rem;border-radius:50%;background:var(--creme);border:3px solid var(--sepia);animation:kommen .3s calc(.7s + var(--i)*.22s) both}
+.zeitpunkt.aktiv{background:var(--rot);border-color:var(--creme);box-shadow:0 0 0 3px var(--rot)}
+.faeden{width:100%;height:100%;overflow:visible;margin-top:-.85rem;fill:none;stroke:var(--sepia);stroke-width:1.6}.faeden path{animation:fallen .5s calc(.75s + var(--i)*.22s) both}.faeden .aktiv{stroke:var(--rot);stroke-width:4}
+.ereignisse{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));min-height:0}
+.ereignisse li{min-height:0;animation:kommen .5s calc(1s + var(--i)*.22s) both}
+.ereignisse button{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;scrollbar-width:none;padding:.2rem .8rem 1rem 0;hyphens:auto;-webkit-hyphens:auto}
+.ereignisse .datum{font-size:1.45rem;line-height:1.15;font-weight:600;font-feature-settings:"lnum";margin-bottom:.3rem}.ereignisse .was{font-style:italic;font-size:1.3rem;line-height:1.22;margin-bottom:.35rem}.ereignisse .worum{font-size:1.125rem;line-height:1.36}
+.ereignisse .aktiv .datum{color:var(--rot)}
+.offen{padding-top:1rem}
+
+/* Karte */
+.kartenseite{position:relative;background:#C9BC9F;overflow:hidden}
+.kartenrahmen{position:absolute;inset:0 23rem 0 0;overflow:hidden}.kartenrahmen>svg{position:absolute;inset:0;width:100%;height:100%}
+.ebene{transform-origin:0 0}.ebene path{vector-effect:non-scaling-stroke}
+.landflaeche{fill:#EFE6D0;stroke:#5C4D3F;stroke-width:1.3;stroke-linejoin:round}.grenze{fill:none;stroke:#A3947A;stroke-width:1}
+.fahrt .ebene{transition:transform .9s cubic-bezier(.4,0,.2,1)}.fahrt .ort{transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1)}.fahrt .ortsname{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .4s}
+.ort{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px}
+.ortspunkt{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sepia);box-shadow:0 0 0 2px #EFE6D0}
+.ortsname{position:absolute;left:50%;top:50%;padding:.05rem .25rem;white-space:nowrap;font-size:1.3rem;line-height:1.25;font-weight:600;text-shadow:0 0 3px #EFE6D0,0 0 3px #EFE6D0,0 0 5px #EFE6D0,0 0 5px #EFE6D0}
+.ort .kreis{position:absolute;inset:0;opacity:0}.ort[aria-pressed=true]{z-index:2}.ort[aria-pressed=true] .kreis{opacity:1}.ort[aria-pressed=true] .ortspunkt{background:var(--rot)}.ort[aria-pressed=true] .ortsname{color:var(--rot)}
+.bezug .ortspunkt{border-radius:0;transform:rotate(45deg);width:13px;height:13px}
+.neben{pointer-events:none}.neben .ortspunkt{width:6px;height:6px;margin:-3px 0 0 -3px;box-shadow:none}.neben .ortsname{font-weight:400;font-style:italic;font-size:1.125rem}
+.gebiet .ortspunkt{width:var(--gebiet);height:calc(var(--gebiet)*.9);margin:calc(var(--gebiet)*-.45) 0 0 calc(var(--gebiet)*-.5);background:repeating-linear-gradient(135deg,rgb(43 33 24/.35) 0 2px,transparent 2px 9px)!important;box-shadow:none}.gebiet .kreis{display:none}.gebiet[aria-pressed=true] .ortspunkt{background:repeating-linear-gradient(135deg,rgb(139 46 36/.6) 0 3px,transparent 3px 9px)!important}
+.verdeckt{opacity:0}
+.kartenblatt{position:absolute;right:0;top:0;bottom:0;width:23rem;background:var(--creme);padding:1.7rem 1.8rem 1rem;display:flex;flex-direction:column}
+.umschalter{display:flex;justify-content:space-between;margin-top:.5rem}.umschalter button{min-height:52px;min-width:48px;font-size:1.2rem;line-height:1.35}
+.auswahl{display:grid;grid-template-columns:repeat(4,1fr);margin:.2rem 0 .6rem}
+.auswahl a{display:flex;align-items:center;min-height:48px;font-size:1.25rem;line-height:1;white-space:nowrap;font-feature-settings:"lnum"}
+.orte{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.orte li{margin-bottom:1rem}.orte li p{margin:0}
+.orte button{display:grid;width:100%;min-height:48px}.orte .was{font-size:1.45rem;font-weight:600;line-height:1.2}.orte .datum{font-style:italic;margin:0 0 .25rem}.orte .worum{line-height:1.36;font-size:1.2rem}.orte button .von{font-size:1.125rem}
+.orte button[aria-pressed=true] .was{color:var(--rot)}.kartenblatt>.von{margin:.7rem 0 0}
+
+/* Inschriften */
+.inschriftenseite{position:relative;background:var(--nacht);color:var(--creme);overflow:hidden}
+.inschriftenseite>.flaeche{opacity:.85}.rolle{position:relative;height:100%;overflow-y:auto;scrollbar-width:none;padding:2.4rem 3.4rem 4rem}
+.rolle header p{margin:.4rem 0 0;font-size:1.3rem}
+.rolle li a{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 13rem;gap:2rem;align-items:baseline;padding:2.6rem 0 0}
+.rolle .jahr{font-size:1.9rem;font-weight:600;line-height:1;font-feature-settings:"lnum"}
+.worte .schrift{font-size:3rem;line-height:1.16;color:#E6D3A3}.worte .s1{font-size:3.2rem}.worte .s5{font-style:italic}.worte .s6{font-size:2.9rem}
+.lesart{display:block;font-size:1.3rem;line-height:1.35;margin-top:.7rem}
+.rolle .krieg{font-size:1.125rem;line-height:1.3}.rolle .von{display:block;color:#D9CCB2;margin-top:.3rem}
+.inschriftenseite .platzhalter{color:#E9A99B}
+
+/* Damals und heute */
+.einleitung .einladung{font-size:1.5rem;line-height:1.2;font-weight:600}
+.vergleichsseite{overflow-y:auto;scrollbar-width:none;display:grid;grid-template-rows:minmax(20rem,1fr) auto}
+.paar{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);padding:1.5rem 2.4rem .3rem;gap:.8rem 9rem}
+.paar h1{position:absolute;left:50%;top:1.9rem;transform:translateX(-50%);width:min-content;text-align:center;white-space:nowrap}.paar h1 span{display:block}.paar>div{position:relative;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.5rem}
+.paar .brett{width:auto;height:100%;border-width:.5rem}
+.jahrwahl{display:flex;justify-content:space-between}.jahrwahl button{min-width:48px;min-height:50px;font-size:1.3rem;font-feature-settings:"lnum"}.jahrwahl [aria-pressed=true]{font-weight:700}
+.gegenueber{padding:.7rem 2.4rem 1.3rem;text-align:center}.gegenueber section{display:grid;grid-template-columns:1fr 9rem 1fr;align-items:center;margin-bottom:.9rem;line-height:1.3}
+.wert1{order:-1}.gegenueber h2{font:italic 400 1.2rem/1.4 Vollkorn,Georgia,serif;color:var(--rot)}
+.spruch>div{display:grid;align-content:center}.spruch .schrift{font-size:1.75rem;line-height:1.14}.spruch .s5{font-style:italic}.abstand>div{font-weight:600;font-size:1.45rem}
+.schlussfrage{margin:1.1rem 0 0;font-size:1.65rem;line-height:1.25;font-weight:500}
+
+/* Rundgang und Hörfassung */
+.vortitel{margin:0 0 .4rem;font-style:italic;color:var(--rot)}
+.leseraum{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.schritte{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;padding:.6rem 3.2rem 1rem 3rem;font-size:1.35rem}.schritte .verweis:last-child{font-weight:600}.schritte .verweis{flex:none}.grosseschrift .spur{display:none}
+.spur{display:flex;gap:.45rem}.spur i{width:.5rem;height:1.2rem;background:#D9CCB2}.spur .war{background:var(--sepia)}.spur .ist{background:var(--rot)}
+.hoeren{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.2rem;margin-bottom:.6rem}.lesetext .hoeren .von{margin:0}.hoeren button{min-height:max(48px,3rem);font-weight:600}
+.lauf{display:none;width:9rem;height:.3rem;background:linear-gradient(var(--rot) 0 0) 0 0/calc(var(--lauf,0)*100%) 100% no-repeat #D9CCB2}.laeuft .lauf{display:block}
+.aufnahmen li{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem;min-height:48px}
+
+/* Einfache Textseiten */
+.textseite{overflow-y:auto;padding:2.6rem 3.4rem 4rem;scrollbar-width:none}.textseite>*{max-width:46rem}.textseite h1{margin-bottom:1.4rem}.textseite h2{margin:2.2rem 0 .6rem}
+.textseite li{overflow-wrap:anywhere;margin-bottom:.4rem}
+.stationswahl{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+
+.grosseschrift .wand a{grid-template-rows:minmax(0,1fr) calc(9.6*var(--r))}.grosseschrift .einleitung{padding-top:calc(3.9*var(--r))}
+.grosseschrift .worte .schrift{font-size:calc(3.1*var(--r))}.grosseschrift .rolle li a{grid-template-columns:7rem minmax(0,1fr) 11rem;gap:1.4rem}
+
+/* Hochformat: Hinweis. Handys bekommen eine einfache, scrollbare Fassung */
+.drehen{display:none}
+@media (orientation:portrait) and (min-width:600px){
+ .drehen{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:2rem;background:var(--nacht);color:var(--creme);text-align:center;padding:3rem}
+ .drehen p{font-size:36px;line-height:1.2;font-weight:500;max-width:13em;margin:0;text-wrap:balance}
+ .drehen svg{width:240px;fill:none;stroke:var(--creme);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.drehen .alt{opacity:.3}
+ .kopf,main{visibility:hidden}.drehen{visibility:visible}
+}
+@media (max-width:599px),(max-height:500px){
+ html{font-size:calc(15.2px*var(--stufe))}
+ body,[data-seite=start]{height:auto;display:block;overflow:auto}main,main>*{height:auto}
+ .kopf,[data-seite=start] .kopf{position:sticky;top:0;width:auto;flex-flow:row wrap;padding:0 .6rem;z-index:5;background:var(--nacht);color:var(--creme)}
+ .marke,[data-seite=start] .marke{display:flex;min-height:48px;padding:0 .5rem}#schrift{margin-left:auto;padding:0 .5rem}
+ #navigation,[data-seite=start] #navigation{order:3;flex:0 0 100%;flex-direction:row;overflow-x:auto;scrollbar-width:none}.ziffern,[data-seite=start] .ziffern{display:flex;gap:.4rem;margin:0;padding:0 .3rem .5rem}
+ #navigation .ziffern a{padding:0 .7rem;margin:0;font-size:1.4rem}#navigation a{padding:0 .7rem}
+ .auftakt,.tafelseite,.tafelseite.quer{grid-template-columns:1fr}.auftakt{gap:1rem;padding:1.6rem 1.2rem 0}.auftakt h1{font-size:3.6rem}.einleitung,.grosseschrift .einleitung{padding:0}
+ .wand{grid-template-columns:1fr 1fr;gap:1.6rem 1.4rem;padding:1.4rem 1.2rem 2rem}.wand a,.grosseschrift .wand a{height:auto;grid-template-rows:15rem auto}.brett{width:auto;height:100%;max-width:100%}
+ .buehne{padding:1.2rem}.foto img{max-height:70vh}.ohnefoto{height:26rem}.lesetext,.detail{overflow:visible;padding:1.6rem 1.2rem}.weiter{display:none}.blaettern{padding:0 1.2rem 1rem}
+ .zeitseite>header{padding:1.4rem 1.2rem .4rem}.zeilenbild{margin:0 1.2rem 1rem;height:44rem;overflow-x:auto}.zeilenbild ol,.raster{min-width:46rem}.nahbild{padding:0 1.2rem}.nahbreite{height:auto;grid-template-rows:9.4rem 5rem auto}
+ .vergleichsseite{display:block}.paar{height:27rem;grid-template-rows:auto minmax(0,1fr);padding:1.4rem 1rem .3rem;gap:.6rem 1.2rem}.paar h1{position:relative;left:auto;top:auto;transform:none;width:auto;grid-column:1/-1}.paar h1 span{display:inline}.jahrwahl{flex-wrap:wrap;justify-content:center}.gegenueber{padding:.7rem 1.2rem 2rem}.gegenueber section{grid-template-columns:1fr 1fr;gap:0 1.2rem;align-items:start}.gegenueber h2{grid-column:1/-1}.wert1{order:0}.spruch .schrift{font-size:1.3rem}.schritte{padding:.6rem 1.2rem 1.2rem;gap:.8rem}
+ .kartenrahmen{position:relative;inset:auto;height:95vw}.kartenblatt{position:static;width:auto}
+ .rolle{padding:1.6rem 1.2rem 3rem}.rolle li a,.grosseschrift .rolle li a{grid-template-columns:1fr;gap:.6rem}.worte .schrift.schrift{font-size:2.1rem}
+ .textseite{padding:1.6rem 1.2rem 3rem}.stationswahl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

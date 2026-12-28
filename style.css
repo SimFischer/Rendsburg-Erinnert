@@ -92,6 +92,15 @@ main{min-height:0;min-width:0;height:100dvh}main>*{height:100%}
 .blatt{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--creme)}
 .lesetext{flex:1;min-height:0;overflow-y:auto;padding:2.6rem 3.2rem 5.5rem 3rem;overscroll-behavior:contain;scrollbar-width:none}
 .lesetext header{margin-bottom:1.3rem}.lesetext p{max-width:33em}
+/* Reiter und Klappfelder auf den Tafelseiten */
+.reiter{display:flex;gap:.3rem;padding:1.4rem 2rem .2rem 3rem}.reiter button{flex:1 0 auto;min-height:max(48px,3rem);padding:0 .45rem;background:#E5DAC1;font-size:max(18px,1.2rem);line-height:1.2;text-align:center;white-space:nowrap}.reiter [aria-pressed=true]{background:var(--sepia);color:var(--creme);font-weight:600}
+.reiter+.lesetext{padding-top:1.5rem}.reiter+.lesetext>section{margin:0}.lesetext>section>h1{margin-bottom:1.2rem}
+.denkanstoss{font-size:1.5rem;line-height:1.3}
+.klappen{margin:0 0 1.6rem;border-bottom:1px solid #CDBF9F}.klappen>div{border-top:1px solid #CDBF9F}.klappen h3{margin:0;font:inherit}
+.klappen button{width:100%;min-height:max(56px,4.2rem);padding:.7rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left;font-size:1.45rem;font-weight:600;line-height:1.2}.klappen small{display:block;font-size:max(18px,1.15rem);font-weight:400;font-style:italic;color:var(--rot)}
+.klappen svg{flex:none;width:1.9rem;height:1.9rem;fill:none;stroke:var(--rot);stroke-width:2.2;stroke-linecap:round}.klappen .senkrecht{transform-origin:50% 50%;transition:transform .25s}.klappen [aria-expanded=true] .senkrecht{transform:rotate(90deg) scaleX(.01)}
+.klappinhalt{padding:0 0 1.2rem;animation:kommen .4s both}.klappinhalt[hidden]{display:none}.klappinhalt>p:last-child{margin-bottom:0}
+.grosseschrift .reiter{padding-left:calc(1.6*var(--r));padding-right:calc(1.6*var(--r))}.grosseschrift .reiter button{font-size:max(18px,calc(1.24*var(--r)));padding:0 calc(.35*var(--r))}
 .unter{font-size:1.5rem;line-height:1.25;margin:.5rem 0 0}
 .lesetext section{margin-top:2.6rem}.lesetext section>h2{margin-bottom:.7rem}
 .lesetext .von{margin:-.3rem 0 1.4rem}
@@ -227,7 +236,7 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
  #navigation .ziffern a{padding:0 .7rem;margin:0;font-size:1.4rem}#navigation a{padding:0 .7rem}
  .auftakt,.tafelseite,.tafelseite.quer{grid-template-columns:1fr}.auftakt{gap:1rem;padding:1.6rem 1.2rem 0}.auftakt h1{font-size:3.6rem}.einleitung,.grosseschrift .einleitung{padding:0}
  .wand{grid-template-columns:1fr 1fr;gap:1.6rem 1.4rem;padding:1.4rem 1.2rem 2rem}.wand a,.grosseschrift .wand a{height:auto;grid-template-rows:15rem auto}.brett{width:auto;height:100%;max-width:100%}
- .buehne{padding:1.2rem}.foto img{max-height:70vh}.ohnefoto{height:26rem}.lesetext,.detail{overflow:visible;padding:1.6rem 1.2rem}.weiter{display:none}.blaettern{padding:0 1.2rem 1rem}
+ .buehne{padding:1.2rem}.foto img{max-height:70vh}.ohnefoto{height:26rem}.lesetext,.detail{overflow:visible;padding:1.6rem 1.2rem}.weiter{display:none}.reiter{flex-wrap:wrap;padding:1rem 1.2rem 0}.blaettern{padding:0 1.2rem 1rem}
  .zeitseite>header{padding:1.4rem 1.2rem .4rem}.zeilenbild{margin:0 1.2rem 1rem;height:44rem;overflow-x:auto}.zeilenbild ol,.raster{min-width:46rem}.nahbild{padding:0 1.2rem}.nahbreite{height:auto;grid-template-rows:9.4rem 5rem auto}
  .vergleichsseite{display:block}.paar{height:27rem;grid-template-rows:auto minmax(0,1fr);padding:1.4rem 1rem .3rem;gap:.6rem 1.2rem}.paar h1{position:relative;left:auto;top:auto;transform:none;width:auto;grid-column:1/-1}.paar h1 span{display:inline}.paarwahl p{font-size:1.125rem}.pfeil{min-width:48px}.gegenueber{padding:.7rem 1.2rem 2rem}.gegenueber section{grid-template-columns:1fr 1fr;gap:0 1.2rem;align-items:start}.gegenueber h2{grid-column:1/-1}.wert1{order:0}.spruch .schrift{font-size:1.3rem}.schritte{padding:.6rem 1.2rem 1.2rem;gap:.8rem}
  .kartenrahmen{position:relative;inset:auto;height:110vw;touch-action:pan-y}.kartenknoepfe{left:.5rem;bottom:.5rem}.kartenknoepfe button{padding:0 .5rem;font-size:1.125rem}.zeitseite .kriegswahl{flex-wrap:nowrap;overflow-x:auto}.kartenblatt{position:static;width:auto}

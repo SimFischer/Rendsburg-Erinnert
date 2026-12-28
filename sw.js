@@ -1,6 +1,6 @@
 /* Offline-Betrieb: Beim ersten Öffnen wird alles gespeichert. Danach kommt jede Datei
    sofort aus dem Speicher und wird im Hintergrund erneuert, sobald Internet da ist. */
-const SPEICHER = 'rendsburg-erinnert-v6';
+const SPEICHER = 'rendsburg-erinnert-v7';
 const GRUNDDATEIEN = [
   './', 'style.css', 'app.js', 'manifest.webmanifest',
   'fonts/vollkorn.woff2', 'fonts/vollkorn-kursiv.woff2', 'fonts/pirata.woff2', 'fonts/unifraktur-cook.woff2', 'fonts/unifraktur-maguntia.woff2',

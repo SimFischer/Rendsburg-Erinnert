@@ -95,8 +95,23 @@ function hoerknopf(g, probe) {
   return feld;
 }
 
+/* Aufklappen: immer nur ein Abschnitt offen, die Überschriften bleiben als Übersicht stehen */
+function klappen(eintraege) {
+  const teile = eintraege.map(([name, inhalt]) => {
+    const feld = h('div', { class: 'klappinhalt' }, inhalt); feld.hidden = true;
+    const knopf = h('button', { type: 'button', 'aria-expanded': 'false', onclick: () => {
+      const auf = feld.hidden;
+      teile.forEach(t => { t.feld.hidden = true; t.knopf.setAttribute('aria-expanded', 'false'); });
+      if (auf) { feld.hidden = false; knopf.setAttribute('aria-expanded', 'true'); knopf.scrollIntoView({ block: 'nearest' }); }
+      feld.closest('.lesetext')?.dispatchEvent(new Event('scroll'));
+    } }, h('span', null, name), s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: 'M4 12.4C9 11.7 15 12.2 20 11.8' }), s('path', { class: 'senkrecht', d: 'M12.2 4C11.8 9 12.3 15 11.9 20' })));
+    return { feld, knopf };
+  });
+  return h('div', { class: 'klappen' }, teile.map(t => h('div', null, h('h3', null, t.knopf), t.feld)));
+}
+
 /* ---------- Bühne: links die Tafel an der Wand, rechts der Text ---------- */
-function buehnenseite(g, { titel, untertitel, abschnitte, frage, frageTitel, ohneFoto, kurztext = absaetze(g.kurztext), vorTitel, fuss }) {
+function buehnenseite(g, { titel, untertitel, abschnitte, frage, frageTitel, ohneFoto, kurztext = absaetze(g.kurztext), vorTitel, fuss, ersterReiter = 'Die Tafel' }) {
   const bild = tafelbild(g), mitFoto = zeigbar(bild), punkte = [];
   const seite = h('article', { class: 'tafelseite' + (titel.length > 60 && !titel.includes(' – ') ? ' langertitel' : '') });
   const buehne = h('div', { class: 'buehne' }, flaeche('wand'));
@@ -119,19 +134,20 @@ function buehnenseite(g, { titel, untertitel, abschnitte, frage, frageTitel, ohn
       g.details.length > 0 && h('div', { class: 'namen' }, g.details.map((d, i) => h('button', { type: 'button', onclick: () => zeigeDetail(i) }, h('span', { class: 'stift' }, d.name))))));
   }
 
-  let lesestelle = 0;
+  let lesestelle = 0, offen = 0;
+  const namen = [ersterReiter, ...abschnitte.map(a => a[0])];
+  const reiter = () => h('nav', { class: 'reiter', 'aria-label': 'Abschnitte dieser Tafel' }, namen.map((name, i) => h('button', { type: 'button', 'aria-pressed': String(i === offen), onclick: () => { offen = i; lesestelle = 0; zeigeText(false); blatt.querySelectorAll('.reiter button')[i].focus({ preventScroll: true }); } }, name)));
   function zeigeText(fokus = true) {
     seite.classList.remove('nah'); foto.style.transform = ''; tasten = null;
     punkte.forEach(p => { p.classList.remove('aktiv'); p.tabIndex = 0; });
-    const text = h('div', { class: 'lesetext', tabindex: '-1' },
+    const text = h('div', { class: 'lesetext', tabindex: '-1' }, offen ? h('section', null, h('h1', null, zeilen(abschnitte[offen - 1][2] || namen[offen])), abschnitte[offen - 1][1]()) : [
       h('header', null, vorTitel && h('p', { class: 'vortitel' }, vorTitel), h('h1', null, zeilen(titel)), untertitel && h('p', { class: 'unter' }, untertitel)),
       hoerknopf(g), kurztext,
-      BEARBEITEN && mitFoto ? bearbeitungsfeld(g) : h('section', { class: 'frage' }, h('h2', null, frageTitel), absaetze(frage)),
-      abschnitte.map(([name, inhalt]) => h('section', null, h('h2', null, zeilen(name)), inhalt)));
+      BEARBEITEN && mitFoto ? bearbeitungsfeld(g) : h('section', { class: 'frage' }, h('h2', null, frageTitel), absaetze(frage))]);
     const weiter = h('button', { type: 'button', class: 'weiter', onclick: () => text.scrollBy({ top: text.clientHeight * .8, behavior: 'smooth' }) }, h('span', { class: 'stift' }, 'Weiterlesen'));
     const pruefe = () => { lesestelle = text.scrollTop; weiter.classList.toggle('ende', text.scrollTop + text.clientHeight > text.scrollHeight - 30); };
     text.addEventListener('scroll', pruefe, { passive: true });
-    blatt.replaceChildren(...(fuss ? [h('div', { class: 'leseraum' }, text, weiter), fuss()] : [text, weiter]));
+    blatt.replaceChildren(...(fuss ? [h('div', { class: 'leseraum' }, text, weiter), fuss()] : [reiter(), text, weiter]));
     requestAnimationFrame(() => { text.scrollTop = lesestelle; pruefe(); });
     if (fokus) text.focus({ preventScroll: true });
   }
@@ -202,28 +218,27 @@ const verweis = (ziel, text) => h('a', { class: 'verweis', href: ziel }, h('span
 function tafel(n) {
   const g = G[n];
   if (!g) return start();
-  const fremd = G[7].wasFehltJeTafel?.[n], galerie = g.bilder.filter(b => b.rolle !== 'tafel' && zeigbar(b));
+  const fremd = G[7].wasFehltJeTafel?.[n], galerie = g.bilder.filter(b => b.rolle !== 'tafel' && zeigbar(b)), ueberschriften = g.mehrWissenUeberschriften || [];
   return buehnenseite(g, {
     vorTitel: [kriegUndTafel(n), ', ', h('span', { class: 'errichtet' }, tafelVon(n))],
     titel: fehlt(g.titel) ? g.kurztitel : g.titel, untertitel: fehlt(g.titel) ? T(g.titel) : g.untertitel,
     ohneFoto: '[FEHLT: Foto der Tafel mit vollständigem Bildnachweis]',
     frage: g.frage, frageTitel: 'Frage an dich',
     abschnitte: [
-      ['Mehr wissen', [absaetze(g.mehrWissen), h('p', { class: 'verweise' }, verweis(`#/zeitstrahl/${n}`, 'Auf dem Zeitstrahl zeigen'), verweis(`#/karte/${n}`, 'Auf der Karte zeigen'))]],
-      ['Was fehlt hier?', [absaetze(fremd || '[FEHLT: Text der Gruppe 7]'), fremd && h('p', { class: 'von' }, 'Geschrieben von Gruppe 7'), g.wasFehlt && [absaetze(g.wasFehlt), h('p', { class: 'von' }, `Geschrieben von Gruppe ${n}`)]]],
-      ...(galerie.length ? [['Bilder', galerie.map(b => h('figure', null, h('img', { src: `bilder/${b.datei}`, alt: b.unterschrift, draggable: 'false' }), h('figcaption', null, b.unterschrift, ' ', b.nachweis)))]] : []),
-      ['Quellen', quellenliste(g, n)]]
+      ['Mehr wissen', () => [ueberschriften.length === g.mehrWissen.length || galerie.length ? klappen([...(ueberschriften.length === g.mehrWissen.length ? g.mehrWissen.map((t, i) => [ueberschriften[i], absaetze([t])]) : [['Hintergrund', absaetze(g.mehrWissen)]]), ...(galerie.length ? [['Bilder', galerie.map(b => h('figure', null, h('img', { src: `bilder/${b.datei}`, alt: b.unterschrift, draggable: 'false' }), h('figcaption', null, b.unterschrift, ' ', b.nachweis)))]] : [])]) : absaetze(g.mehrWissen), h('p', { class: 'verweise' }, verweis(`#/zeitstrahl/${n}`, 'Auf dem Zeitstrahl zeigen'), verweis(`#/karte/${n}`, 'Auf der Karte zeigen'))]],
+      ['Was fehlt hier?', () => [h('p', { class: 'denkanstoss' }, A.denkanstoss), klappen([['Antwort der Gruppe 7', absaetze(fremd || '[FEHLT: Text der Gruppe 7]')], ...(g.wasFehlt ? [[`Antwort der Gruppe ${n}`, absaetze(g.wasFehlt)]] : [])])]],
+      ['Quellen', () => quellenliste(g, n)]]
   });
 }
 
 function leerstellen() {
   const g = G[7];
   return buehnenseite(g, {
-    titel: g.titel, frage: g.frage, frageTitel: 'Fragen an Sie', ohneFoto: '[FEHLT: Foto mit Bildnachweis]',
+    titel: g.titel, ersterReiter: 'Leerstellen', frage: g.frage, frageTitel: 'Fragen an Sie', ohneFoto: '[FEHLT: Foto mit Bildnachweis]',
     abschnitte: [
-      [g.mehrWissenTitel, absaetze(g.mehrWissen)],
-      ...NUMMERN.map(n => [kriegUndTafel(n) + ' – ' + tafelVon(n), [absaetze(g.wasFehltJeTafel[n] || '[FEHLT: Text zu dieser Tafel]'), h('p', { class: 'verweise' }, verweis(`#/tafel/${n}`, 'Diese Tafel ansehen'))]]),
-      ['Quellen', quellenliste(g, 7)]]
+      ['Warum?', () => absaetze(g.mehrWissen), g.mehrWissenTitel],
+      ['Tafel für Tafel', () => klappen(NUMMERN.map(n => [[krieg(n).name, ' ', h('small', null, tafelVon(n))], [absaetze(g.wasFehltJeTafel[n] || '[FEHLT: Text zu dieser Tafel]'), h('p', { class: 'verweise' }, verweis(`#/tafel/${n}`, 'Diese Tafel ansehen'))]]))],
+      ['Quellen', () => quellenliste(g, 7)]]
   });
 }
 

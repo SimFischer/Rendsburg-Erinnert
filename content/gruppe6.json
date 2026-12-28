@@ -5,7 +5,11 @@
   "titel": "Der Zweite Weltkrieg",
   "untertitel": "Nicht zurückgekehrte Soldaten im Zweiten Weltkrieg",
   "kurztext": "Die Gedenktafel in der Christkirche Rendsburg erinnert an Soldaten aus der Gemeinde, die aus dem Zweiten Weltkrieg (1939–1945) nicht in die Heimat zurückkehrten. Sie wurde im November 1988, etwa 40 Jahre nach Kriegsende, feierlich aufgehängt. Die bronzene Tafel zeigt ein großes Kreuz, in das viele kleine Kreuze eingearbeitet sind, sowie ein Eisernes Kreuz. Der Bibelvers „Er ist unser Friede“ verbindet das Gedenken mit einer christlichen Friedensbotschaft. Die Tafel erinnert gezielt an gefallene und vermisste Soldaten, lässt jedoch andere Opfergruppen des weltweiten Krieges wie Zivilisten oder Verfolgte unerwähnt.",
-  "mehrWissenUeberschriften": ["Der Krieg","Wie die Tafel entstand","Inschrift und Symbole"],
+  "mehrWissenUeberschriften": [
+    "Der Krieg",
+    "Wie die Tafel entstand",
+    "Inschrift und Symbole"
+  ],
   "mehrWissen": [
     "Der Zweite Weltkrieg begann am 1. September 1939 mit dem deutschen Überfall auf Polen und weitete sich zu einem globalen Konflikt aus. Das nationalsozialistische Deutschland führte einen rassenideologischen Eroberungs- und Vernichtungskrieg. Weltweit verloren rund 60 Millionen Menschen ihr Leben, darunter Soldaten, aber in extrem hohem Maße auch Zivilistinnen und Zivilisten, Opfer des Holocausts, Zwangsarbeiter und Vertriebene. Der Krieg endete im Mai 1945 mit der bedingungslosen Kapitulation der Wehrmacht und der Zerstörung großer Teile Europas.",
     "Rund 40 Jahre nach Kriegsende beschloss der Kirchenvorstand der Christkirche im Mai 1987 einstimmig, eine Gedenktafel anfertigen zu lassen. Der Grund dafür war vor allem die historische Rolle der Christkirche als traditionelle Garnisonskirche, die für die Soldaten am Standort eine seelsorgerische Heimat gewesen war. Die Planung berücksichtigte zudem den Zuzug von Heimatvertriebenen und Flüchtlingen, weshalb auf die Auflistung einzelner Namen verzichtet wurde. Nach Entwürfen und Überarbeitungen wurde die patinierte Bronzetafel schließlich am 13. November 1988 (Volkstrauertag) während eines Gottesdienstes in der Kirche aufgehängt. In der lokalen Presse fand die Enthüllung damals allerdings kaum öffentliche Beachtung.",
@@ -73,23 +77,37 @@
   ],
   "karte": [
     {
-      "ort": "Polen (Warschau u. a.)",
-      "datum": "1939",
+      "ort": "Danzig, Westerplatte (heute Gdańsk)",
+      "datum": "1. September 1939",
       "text": "Beginn des Zweiten Weltkriegs durch den deutschen Angriff.",
-      "breite": 52.23,
-      "laenge": 21.01,
+      "breite": 54.406,
+      "laenge": 18.672,
       "ansicht": "welt",
-      "schild": "Warschau"
+      "schild": "Danzig",
+      "hintergrund": {
+        "text": [
+          "Am frühen Morgen des 1. September 1939 beschoss das deutsche Kriegsschiff „Schleswig-Holstein“ polnische Munitionslager auf der Westerplatte bei Danzig. Zugleich marschierte die Wehrmacht ohne Kriegserklärung in Polen ein.",
+          "Damit begann der Zweite Weltkrieg. Danzig war bis dahin eine Freie Stadt unter dem Schutz des Völkerbundes und wurde noch am selben Tag dem Deutschen Reich angeschlossen."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Der Überfall auf Polen 1939 und Chronik 1939."
+      }
     },
     {
       "ort": "Osteuropa (z. B. Sowjetunion)",
       "datum": "1941–1945",
-      "text": "Schauplatz des extrem brutalen deutschen Vernichtungskrieges mit Millionen Toten.",
+      "text": "Schauplatz des deutschen Vernichtungskrieges.",
       "breite": 52,
       "laenge": 36,
       "ansicht": "welt",
       "flaeche": true,
-      "schild": "Osteuropa"
+      "schild": "Osteuropa",
+      "hintergrund": {
+        "text": [
+          "Am 22. Juni 1941 griff das Deutsche Reich die Sowjetunion an, mit mehr als drei Millionen Soldaten. Der Krieg war von Anfang an als Vernichtungskrieg geplant: Land sollte erobert, Menschen sollten ausgebeutet und ermordet werden.",
+          "Einsatzgruppen erschossen hinter der Front vor allem jüdische Menschen, auch Einheiten der Wehrmacht waren beteiligt. Bis Ende 1941 wurden so rund eine halbe Million Menschen ermordet."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Der Überfall auf die Sowjetunion."
+      }
     },
     {
       "ort": "Stalingrad (heute Wolgograd)",
@@ -98,7 +116,14 @@
       "breite": 48.7,
       "laenge": 44.483,
       "ansicht": "welt",
-      "herkunft": "Text der Gruppe 6"
+      "herkunft": "Text der Gruppe 6",
+      "hintergrund": {
+        "text": [
+          "Im Spätsommer 1942 erreichte die deutsche 6. Armee Stalingrad. Im November schloss die Rote Armee sie ein. Hitler verbot den Ausbruch, die Versorgung aus der Luft reichte nie aus.",
+          "Etwa 150.000 deutsche Soldaten starben im Kessel durch Kämpfe, Kälte und Hunger. Rund 91.000 gerieten in Gefangenschaft, nur etwa 6.000 von ihnen kehrten zurück. Auf sowjetischer Seite starben vermutlich mehr als 400.000 Soldaten."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Die Schlacht um Stalingrad 1942/43."
+      }
     },
     {
       "ort": "Normandie",
@@ -107,7 +132,14 @@
       "breite": 49.37,
       "laenge": -0.88,
       "ansicht": "welt",
-      "herkunft": "Text der Gruppe 6"
+      "herkunft": "Text der Gruppe 6",
+      "hintergrund": {
+        "text": [
+          "Am 6. Juni 1944 landeten rund 150.000 alliierte Soldaten an fünf Stränden der Normandie, darunter Amerikaner, Briten, Kanadier, Franzosen und Polen. Die Wehrmacht hatte die Landung weiter nördlich bei Calais erwartet.",
+          "Ende Juni standen fast eine Million alliierte Soldaten in Frankreich. Deutschland musste nun im Westen und im Osten kämpfen."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Die Landung in der Normandie 1944."
+      }
     },
     {
       "ort": "Rendsburg-Neuwerk",

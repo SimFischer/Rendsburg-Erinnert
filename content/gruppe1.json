@@ -18,7 +18,13 @@
       "breite": 54.833,
       "laenge": 9.367,
       "ansicht": "region",
-      "herkunft": "Abgelesen von der Tafel"
+      "hintergrund": {
+        "text": [
+          "Das Gefecht bei Bau nördlich von Flensburg war der erste militärische Zusammenstoß des Krieges. Rund 11.000 dänische Soldaten griffen etwa 6.000 Schleswig-Holsteiner an und versuchten, sie zu umzingeln.",
+          "Das gelang nur zum Teil. Der größte Teil der unterlegenen Truppe floh zurück nach Rendsburg. 30 Schleswig-Holsteiner fielen, 923 gerieten in Gefangenschaft, darunter alle 143 Verwundeten. Auf dänischer Seite fielen 16 Soldaten."
+        ],
+        "quelle": "Grænseforeningen, Leksikon: Slaget ved Bov; Lex, Dänemarks Nationallexikon (lex.dk): Slaget ved Bov (Johannes Nielsen)."
+      }
     },
     {
       "ort": "Eckernförde",
@@ -27,7 +33,13 @@
       "breite": 54.473,
       "laenge": 9.832,
       "ansicht": "region",
-      "herkunft": "Abgelesen von der Tafel"
+      "hintergrund": {
+        "text": [
+          "Nach einem Waffenstillstand war der Krieg Anfang April 1849 wieder ausgebrochen. Dänische Kriegsschiffe liefen in die Eckernförder Bucht ein, um Truppen an Land zu bringen. Schleswig-holsteinische Geschütze beschossen sie vom Ufer aus.",
+          "Das Linienschiff „Christian VIII.“ geriet in Brand und explodierte, die Fregatte „Gefion“ wurde erbeutet. In Deutschland feierte man das Gefecht als Seeschlacht, obwohl die Geschütze an Land es entschieden hatten."
+        ],
+        "quelle": "Gesellschaft für Schleswig-Holsteinische Geschichte, Schleswig-Holstein von A bis Z: Eckernförde und Erhebung."
+      }
     },
     {
       "ort": "Kolding",
@@ -36,7 +48,13 @@
       "breite": 55.49,
       "laenge": 9.47,
       "ansicht": "region",
-      "herkunft": "Abgelesen von der Tafel"
+      "hintergrund": {
+        "text": [
+          "Die schleswig-holsteinische Armee unter dem preußischen General Eduard von Bonin war nach Norden vorgerückt und schlug bei Kolding die dänischen Truppen.",
+          "Danach besetzten die mit Schleswig-Holstein verbündeten deutschen Truppen Jütland bis hinauf nach Aarhus."
+        ],
+        "quelle": "Lex, Dänemarks Nationallexikon (lex.dk): Treårskrigen und Eduard von Bonin (Claus Bjørn); Grænseforeningen, Mojn Moin: Treårskrigen."
+      }
     },
     {
       "ort": "Fredericia",
@@ -45,7 +63,13 @@
       "breite": 55.565,
       "laenge": 9.76,
       "ansicht": "region",
-      "herkunft": "Abgelesen von der Tafel"
+      "hintergrund": {
+        "text": [
+          "Schleswig-Holsteinische Truppen belagerten die dänische Festung Fredericia. Dänemark beherrschte die See und konnte deshalb viele Soldaten an einem Ort zusammenziehen.",
+          "In der Nacht zum 6. Juli 1849, gegen ein Uhr, griffen die Dänen aus der Festung heraus an und schlugen die Belagerer. Vier Tage später wurde ein Waffenstillstand geschlossen. In Fredericia wird bis heute jedes Jahr an diesen Tag erinnert."
+        ],
+        "quelle": "Lex, Dänemarks Nationallexikon (lex.dk): Treårskrigen und Fredericia; Grænseforeningen, Mojn Moin: Treårskrigen; Gesellschaft für Schleswig-Holsteinische Geschichte, Schleswig-Holstein von A bis Z: Erhebung."
+      }
     },
     {
       "ort": "Idstedt",
@@ -54,7 +78,13 @@
       "breite": 54.586,
       "laenge": 9.511,
       "ansicht": "region",
-      "herkunft": "Abgelesen von der Tafel"
+      "hintergrund": {
+        "text": [
+          "Die Schlacht bei Idstedt war die größte und blutigste des Krieges. Preußen hatte kurz zuvor Frieden mit Dänemark geschlossen, die Schleswig-Holsteiner kämpften nun allein weiter. Rund 26.000 von ihnen standen etwa 36.000 dänischen Soldaten gegenüber.",
+          "Die Dänen siegten knapp, hatten aber selbst die meisten Toten: 845 Dänen und 534 Schleswig-Holsteiner fielen, Tausende wurden verwundet. Das Herzogtum Schleswig stand danach wieder unter dänischer Kontrolle."
+        ],
+        "quelle": "Gesellschaft für Schleswig-Holsteinische Geschichte, Schleswig-Holstein von A bis Z: Idstedt; Universität Aarhus, danmarkshistorien.dk: Slaget ved Isted (Steffen Lind Christensen)."
+      }
     },
     {
       "ort": "Süderstapel",
@@ -63,7 +93,13 @@
       "breite": 54.35,
       "laenge": 9.218,
       "ansicht": "region",
-      "herkunft": "Abgelesen von der Tafel"
+      "hintergrund": {
+        "text": [
+          "Nach der Niederlage bei Idstedt gab die schleswig-holsteinische Armee nicht auf. Am 8. September 1850 kam es bei Süderstapel zu einem Gefecht. Drei Wochen später begann in der Nähe die Beschießung von Friedrichstadt.",
+          "Zum genauen Ablauf dieses kleineren Gefechts haben wir bisher keine gesicherte Darstellung gefunden."
+        ],
+        "quelle": "Landschaft Stapelholm: Stapelholmer Chronologie."
+      }
     },
     {
       "ort": "Missunde",
@@ -72,7 +108,13 @@
       "breite": 54.526,
       "laenge": 9.718,
       "ansicht": "region",
-      "herkunft": "Abgelesen von der Tafel"
+      "hintergrund": {
+        "text": [
+          "Missunde liegt an der schmalsten Stelle der Schlei. Wer hier übersetzt, gelangt von der Halbinsel Schwansen nach Angeln.",
+          "Am 12. September 1850 griffen die Schleswig-Holsteiner die dänische Stellung an. Der Angriff wurde zurückgeschlagen. Auch im Krieg von 1864 wurde hier gekämpft."
+        ],
+        "quelle": "Grænseforeningen, Leksikon: Mysunde; Universität Aarhus, danmarkshistorien.dk: Slaget ved Isted (Steffen Lind Christensen)."
+      }
     },
     {
       "ort": "Friedrichstadt",
@@ -81,7 +123,13 @@
       "breite": 54.376,
       "laenge": 9.088,
       "ansicht": "region",
-      "herkunft": "Abgelesen von der Tafel"
+      "hintergrund": {
+        "text": [
+          "Dänische Truppen hielten Friedrichstadt besetzt. Vom 29. September an beschoss die schleswig-holsteinische Armee die eigene Stadt, um sie zurückzuerobern. Der Sturm am 4. Oktober 1850 scheiterte.",
+          "Friedrichstadt brannte zu großen Teilen nieder, auch das Rathaus und die Kirche der Remonstranten wurden zerstört. Es war der letzte größere Kampf des Krieges."
+        ],
+        "quelle": "Gesellschaft für Schleswig-Holsteinische Geschichte, Schleswig-Holstein von A bis Z: Friedrichstadt und Idstedt; Lex, Dänemarks Nationallexikon (lex.dk): Frederiksstad; Landschaft Stapelholm: Stapelholmer Chronologie."
+      }
     }
   ],
   "frage": [

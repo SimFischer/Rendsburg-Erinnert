@@ -237,7 +237,15 @@
       "kurz": "Erhebung 1848",
       "name": "Schleswig-Holsteinische Erhebung",
       "zeit": "1848–1851",
-      "tafel": "Tafel von 1865"
+      "tafel": "Tafel von 1865",
+      "hintergrund": {
+        "frage": "Worum ging es in diesem Krieg?",
+        "text": [
+          "Der dänische König herrschte auch über die Herzogtümer Schleswig und Holstein. 1848 stritten zwei Nationalbewegungen um das Herzogtum Schleswig: Dänische Nationalliberale wollten es an Dänemark binden, deutsch gesinnte Schleswig-Holsteiner wollten es in einen künftigen deutschen Nationalstaat führen.",
+          "Am 24. März 1848 bildete sich eine Provisorische Regierung, es kam zum Krieg gegen Dänemark. Deutsche Staaten, vor allem Preußen, halfen zunächst. Nach dem Frieden zwischen Preußen und Dänemark im Juli 1850 kämpften die Schleswig-Holsteiner allein weiter und verloren. 1851 gaben sie auf Druck Preußens und Österreichs auf."
+        ],
+        "quelle": "Gesellschaft für Schleswig-Holsteinische Geschichte, Schleswig-Holstein von A bis Z: Erhebung (Manfred Jessen-Klingenberg)."
+      }
     },
     "2": {
       "kurz": "Krieg 1870/71",
@@ -269,5 +277,160 @@
       "zeit": "1939–1945",
       "tafel": "Tafel von 1988"
     }
-  }
+  },
+  "kartenErgaenzungen": [
+    {
+      "tafel": 4,
+      "ort": "Tannenberg in Ostpreußen (heute Stębark, Polen)",
+      "schild": "Tannenberg",
+      "datum": "26. August 1914",
+      "breite": 53.5,
+      "laenge": 20.13,
+      "ansicht": "welt",
+      "text": "Eine der wenigen großen Schlachten des Krieges auf damals deutschem Gebiet.",
+      "hintergrund": {
+        "text": [
+          "Im August 1914 besetzten zwei russische Armeen weite Teile Ostpreußens. Viele Einwohner flohen. Ende August kreisten deutsche Truppen eine der beiden Armeen ein, über 90.000 russische Soldaten gerieten in Gefangenschaft.",
+          "Danach mussten sich die russischen Truppen zurückziehen. Der deutsche Befehlshaber Paul von Hindenburg galt seitdem vielen als Kriegsheld."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Tannenberg 1914 und Gumbinnen 1914."
+      }
+    },
+    {
+      "tafel": 4,
+      "ort": "Marne",
+      "schild": "Marne",
+      "datum": "September 1914",
+      "breite": 49,
+      "laenge": 3.6,
+      "ansicht": "welt",
+      "text": "Hier scheiterte der deutsche Plan, Frankreich schnell zu besiegen.",
+      "hintergrund": {
+        "text": [
+          "Die deutschen Armeen waren durch Belgien nach Frankreich vorgestoßen. An der Marne hielten französische und britische Truppen den Vormarsch auf.",
+          "Ab Herbst 1914 erstarrte die Front. Von der Kanalküste bis zur Schweizer Grenze entstanden Schützengräben, aus der Hoffnung auf ein schnelles Kriegsende wurde ein jahrelanger Stellungskrieg."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Die Schlacht an der Marne 1914."
+      }
+    },
+    {
+      "tafel": 4,
+      "ort": "Ypern",
+      "schild": "Ypern",
+      "datum": "22. April 1915",
+      "breite": 50.85,
+      "laenge": 2.89,
+      "ansicht": "welt",
+      "text": "Die deutsche Armee setzte hier erstmals Giftgas ein.",
+      "hintergrund": {
+        "text": [
+          "Am 22. April 1915 ließen deutsche Soldaten Chlorgas aus Druckflaschen ab. Eine sechs Kilometer breite Wolke trieb auf die französischen Schützengräben zu. Mehrere Hundert Soldaten erstickten, Tausende wurden schwer verletzt.",
+          "Der Einsatz verstieß gegen das Völkerrecht. Trotzdem verwendeten danach beide Seiten immer häufiger Giftgas."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Die Schlacht bei Ypern 1915 (Thomas Weißbrich)."
+      }
+    },
+    {
+      "tafel": 4,
+      "ort": "Verdun",
+      "schild": "Verdun",
+      "datum": "Februar bis Dezember 1916",
+      "breite": 49.16,
+      "laenge": 5.39,
+      "ansicht": "welt",
+      "text": "Zehn Monate Kampf ohne Sieger.",
+      "hintergrund": {
+        "text": [
+          "Am 21. Februar 1916 griff die deutsche Armee die Festungsstadt Verdun an. Sie wollte die Front durchbrechen oder den Kriegswillen Frankreichs zerstören. Auf engem Raum gingen Millionen Granaten nieder, auch mit Giftgas.",
+          "Soldaten beider Seiten sprachen von der „Hölle von Verdun“. Nach Angaben des Deutschen Historischen Museums starben je etwa 250.000 Deutsche und Franzosen. Andere Darstellungen nennen niedrigere Zahlen. Keine Seite siegte."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Die Schlacht um Verdun 1916."
+      }
+    },
+    {
+      "tafel": 4,
+      "ort": "Skagerrak",
+      "schild": "Skagerrak",
+      "datum": "31. Mai 1916",
+      "breite": 56.7,
+      "laenge": 5.9,
+      "ansicht": "welt",
+      "text": "Die große Seeschlacht zwischen der deutschen und der britischen Flotte.",
+      "hintergrund": {
+        "text": [
+          "Am 31. Mai 1916 trafen vor der Küste Dänemarks 112 deutsche und 150 britische Kriegsschiffe aufeinander.",
+          "Danach lag die deutsche Hochseeflotte untätig im Hafen. Unter den Matrosen wuchs die Unzufriedenheit, 1918 kam es zum Aufstand."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Seeschlacht im Skagerrak (Manfred Wichmann); Gesellschaft für Schleswig-Holsteinische Geschichte: Matrosenaufstand."
+      }
+    },
+    {
+      "tafel": 4,
+      "ort": "Somme",
+      "schild": "Somme",
+      "datum": "1. Juli bis November 1916",
+      "breite": 49.97,
+      "laenge": 2.75,
+      "ansicht": "welt",
+      "text": "Eine der verlustreichsten Schlachten des Krieges.",
+      "hintergrund": {
+        "text": [
+          "Britische und französische Truppen wollten die deutsche Front durchbrechen und Verdun entlasten. Am ersten Tag, dem 1. Juli 1916, starben fast 20.000 britische Soldaten.",
+          "Bis zum Ende der Schlacht verloren Deutsche und Briten jeweils rund 500.000 Mann, die Franzosen 200.000. Gemeint sind Tote, Verwundete, Vermisste und Gefangene. Die Angreifer kamen nicht einmal zehn Kilometer voran."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Die Schlacht an der Somme 1916 (Sven Lüken)."
+      }
+    },
+    {
+      "tafel": 4,
+      "ort": "Kiel",
+      "schild": "Kiel",
+      "datum": "3. November 1918",
+      "breite": 54.323,
+      "laenge": 10.139,
+      "ansicht": "welt",
+      "text": "Hier begann mit dem Aufstand der Matrosen das Ende des Kaiserreichs.",
+      "hintergrund": {
+        "text": [
+          "Ende Oktober 1918 weigerten sich Matrosen, in eine letzte, aussichtslose Schlacht auszulaufen. In Kiel verbündeten sie sich mit Arbeitern der Werften. Sie waren hungrig, kriegsmüde und wollten Frieden.",
+          "Am 3. November fielen Schüsse, es gab Tote und Verletzte. Von Kiel aus breitete sich die Revolution in ganz Deutschland aus. Am 9. November wurde in Berlin die Republik ausgerufen."
+        ],
+        "quelle": "Gesellschaft für Schleswig-Holsteinische Geschichte, Schleswig-Holstein von A bis Z: Matrosenaufstand."
+      }
+    },
+    {
+      "tafel": 6,
+      "ort": "Gleiwitz (heute Gliwice)",
+      "schild": "Gleiwitz",
+      "datum": "31. August 1939",
+      "breite": 50.294,
+      "laenge": 18.665,
+      "ansicht": "welt",
+      "text": "Ein vorgetäuschter Überfall auf den Radiosender sollte den Krieg rechtfertigen.",
+      "hintergrund": {
+        "text": [
+          "Am Abend des 31. August 1939 überfielen Männer der SS den deutschen Radiosender Gleiwitz und gaben sich als Polen aus. Die Aktion war von der nationalsozialistischen Führung geplant.",
+          "Hitler benutzte den angeblichen polnischen Überfall als Vorwand. Der Angriff auf Polen war längst beschlossen und begann am nächsten Morgen."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Chronik 1939 und Reinhard Heydrich; Bundeszentrale für politische Bildung: 1939: Überfall auf Polen."
+      }
+    },
+    {
+      "tafel": 6,
+      "ort": "Warschau",
+      "schild": "Warschau",
+      "datum": "27. September 1939",
+      "breite": 52.23,
+      "laenge": 21.01,
+      "ansicht": "welt",
+      "text": "Die polnische Hauptstadt ergab sich nach schweren Angriffen.",
+      "hintergrund": {
+        "text": [
+          "Die Wehrmacht belagerte und beschoss Warschau, die Luftwaffe bombardierte die Stadt. Viele Einwohner starben. Am 27. September 1939 ergab sich die Stadt.",
+          "Schon während des Vormarsches ermordeten deutsche Soldaten und Einheiten von Polizei und SS viele polnische Zivilisten und Kriegsgefangene. Deutschland und die Sowjetunion hatten sich zuvor über die Aufteilung Polens verständigt."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Der Überfall auf Polen 1939."
+      }
+    }
+  ]
 }

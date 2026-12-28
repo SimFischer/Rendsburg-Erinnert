@@ -295,6 +295,17 @@ function zeitDetail(n) {
       leer.length > 0 && h('p', { class: 'offen' }, leer.map(m => [T(`[FEHLT: Zeitstrahl-Einträge der Gruppe ${m}]`), ' '])))));
 }
 
+/* Ergänzung zu einem Ort oder Krieg: öffnet sich auf Wunsch, mit Quelle */
+function ergaenzung(d, frage) {
+  if (!d) return '';
+  const feld = h('div', { class: 'klappinhalt' }, absaetze(d.text), h('p', { class: 'quelle' }, 'Ergänzung, nicht von den Gruppen verfasst. Quelle: ', d.quelle)); feld.hidden = true;
+  const knopf = h('button', { type: 'button', 'aria-expanded': 'false', onclick: () => {
+    feld.hidden = !feld.hidden; knopf.setAttribute('aria-expanded', String(!feld.hidden));
+    const l = feld.closest('.orte'); if (!feld.hidden && l && feld.getBoundingClientRect().bottom > l.getBoundingClientRect().bottom) knopf.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  } }, h('span', null, d.frage || frage), s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: 'M4 12.4C9 11.7 15 12.2 20 11.8' }), s('path', { class: 'senkrecht', d: 'M12.2 4C11.8 9 12.3 15 11.9 20' })));
+  return h('div', { class: 'klappen ergaenzung' }, h('div', null, knopf, feld));
+}
+
 /* ---------- Karte ---------- */
 /* Die Karte lässt sich mit den Fingern schieben und zoomen. Gerechnet wird in Mercator-Grad:
    Kamera = Mitte (u, v) und Maßstab p (Pixel je Längengrad). Nah an Rendsburg erscheinen von selbst die genaueren Umrisse */
@@ -307,8 +318,10 @@ const ORTSNAMEN = [['Kiel', 10.13, 54.32, NAH], ['Schleswig', 9.56, 54.52, NAH],
 const lageVon = e => e.ansicht === 'region' ? 'region' : e.laenge > -11 && e.laenge < 50 && e.breite > 36 ? 'europa' : 'welt';
 
 function karte(n = 0) {
-  const tafeln = n ? gruppe(n) : NUMMERN, jahr = e => +(/\d{4}/.exec(e.datum) || [0])[0];
-  const eintraege = tafeln.flatMap(i => G[i].karte.map(e => ({ ...e, tafel: i }))).sort((a, b) => jahr(a) - jahr(b));
+  const tafeln = n ? gruppe(n) : NUMMERN, MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  /* Reihenfolge nach dem ersten genannten Datum */
+  const jahr = e => { const m = /(?:(\d+)\. )?([A-ZÄ][a-zä]+)/.exec(e.datum), i = m ? MONATE.indexOf(m[2]) + 1 : 0; return +(/\d{4}/.exec(e.datum) || [0])[0] * 1e4 + i * 100 + +(m?.[1] || 0); };
+  const eintraege = tafeln.flatMap(i => [...G[i].karte.map(e => ({ ...e, tafel: i })), ...(A.kartenErgaenzungen || []).filter(e => e.tafel === i).map(e => ({ ...e, zusatz: true }))]).sort((a, b) => jahr(a) - jahr(b));
   const ohne = tafeln.filter(i => !G[i].karte.length), anzahl = a => eintraege.filter(e => lageVon(e) === a).length;
   const anfang = !n ? 'region' : eintraege.length ? Object.keys(AUSSCHNITTE).reduce((a, b) => anzahl(b) > anzahl(a) ? b : a) : 'europa';
   const ebene = s('g', { class: 'ebene' }), bild = s('svg', { 'aria-hidden': 'true' }, ebene), rahmen = h('div', { class: 'kartenrahmen' }, bild);
@@ -317,7 +330,10 @@ function karte(n = 0) {
   /* --- Kamera --- */
   const mass = () => [rahmen.clientWidth, rahmen.clientHeight];
   const grenzen = k => ({ u1: -k.x0 / k.k, u2: (k.b - k.x0) / k.k, v1: (k.y0 - k.h) / k.k, v2: k.y0 / k.k });
-  const passend = a => { const [, w, sued, o, nord] = AUSSCHNITTE[a], [R, H] = mass(), v1 = merc(sued), v2 = merc(nord); const rand = 80, p = Math.min(R / (o - w), (H - rand) / (v2 - v1)); /* unten Platz für die Knöpfe */ return { p, u: (w + o) / 2, v: (v1 + v2) / 2 - rand / 2 / p }; };
+  /* Ein einzelner Krieg in Europa beginnt mit dem Ausschnitt, in dem alle seine europäischen Orte liegen */
+  const inEuropa = eintraege.filter(e => lageVon(e) === 'europa');
+  const rahmenDesKrieges = () => { const l = inEuropa.map(e => e.laenge), b = inEuropa.map(e => e.breite); return ['', Math.min(...l) - 3.5, Math.min(...b) - 2, Math.max(...l) + 5, Math.max(...b) + 2]; };
+  const passend = a => { const [, w, sued, o, nord] = a === 'krieg' ? rahmenDesKrieges() : AUSSCHNITTE[a], [R, H] = mass(), v1 = merc(sued), v2 = merc(nord); const rand = 80, p = Math.min(R / (o - w), (H - rand) / (v2 - v1)); /* unten Platz für die Knöpfe */ return { p, u: (w + o) / 2, v: (v1 + v2) / 2 - rand / 2 / p }; };
   const klemme = (w, a, b) => Math.min(b, Math.max(a, w));
   function begrenze(c) {
     const [R, H] = mass(), g = grenzen(KARTEN.welt), p = klemme(c.p, Math.max(R / (g.u2 - g.u1), H / (g.v2 - g.v1)), MAXIMAL);
@@ -384,7 +400,7 @@ function karte(n = 0) {
   const schilder = [
     ...(eintraege.some(nahe) ? [] : [{ ort: RENDSBURG, name: 'Rendsburg', art: 'bezug' }]),
     ...eintraege.map((e, i) => ({ ort: [e.laenge, e.breite], name: nahe(e) ? 'Rendsburg' : e.schild || e.ort.replace(/ \(.*/, ''), art: nahe(e) ? 'bezug' : e.flaeche ? 'gebiet' : '', i, ab: lageVon(e) === 'region' && !nahe(e) ? NAH : 0, sicher: `${e.ort}, ${e.datum}. ${krieg(e.tafel).name}` })),
-    ...ORTSNAMEN.map(([name, l, b, ab]) => ({ ort: [l, b], name, art: 'neben', ab }))
+    ...ORTSNAMEN.filter(([name]) => !eintraege.some(e => e.schild === name)).map(([name, l, b, ab]) => ({ ort: [l, b], name, art: 'neben', ab }))
   ].map(o => {
     o.u = o.ort[0]; o.v = merc(o.ort[1]); o.text = h('span', { class: 'ortsname' }, o.name);
     const innen = [o.i === undefined ? '' : kreis(o.i), h('span', { class: 'ortspunkt' }), o.text];
@@ -424,7 +440,7 @@ function karte(n = 0) {
 
   /* --- Liste und Knöpfe --- */
   const zeilen = eintraege.map((e, i) => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => waehle(i) }, h('span', { class: 'was' }, e.ort), h('span', { class: 'datum' }, e.datum), h('span', { class: 'worum' }, e.text), e.herkunft && h('span', { class: 'von' }, e.herkunft)));
-  const liste = h('ol', { class: 'orte' }, eintraege.map((e, i) => h('li', null, !n && (!i || gruppe(eintraege[i - 1].tafel) !== gruppe(e.tafel)) && h('h2', null, krieg(e.tafel).name), zeilen[i], verweis(`#/tafel/${e.tafel}`, `${tafelVon(e.tafel)} ansehen`))),
+  const liste = h('ol', { class: 'orte' }, eintraege.map((e, i) => h('li', null, !n && (!i || gruppe(eintraege[i - 1].tafel) !== gruppe(e.tafel)) && h('h2', null, krieg(e.tafel).name), !i || gruppe(eintraege[i - 1].tafel) !== gruppe(e.tafel) ? ergaenzung(krieg(e.tafel).hintergrund) : '', zeilen[i], ergaenzung(e.hintergrund, 'Was geschah hier?'), !e.zusatz && verweis(`#/tafel/${e.tafel}`, `${tafelVon(e.tafel)} ansehen`))),
     ohne.map(i => h('li', null, h('p', null, T(`[FEHLT: Karten-Einträge der Gruppe ${i}]`)))));
   function waehle(i) {
     gewaehlt = gewaehlt === i ? -1 : i;
@@ -432,7 +448,7 @@ function karte(n = 0) {
     schilder.forEach(o => o.i !== undefined && o.el.setAttribute('aria-pressed', String(o.i === gewaehlt)));
     const e = eintraege[i], lage = lageVon(e), ziel = passend(lage);
     if (gewaehlt < 0) return fliege(ziel);
-    zeilen[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    zeilen[i].scrollIntoView({ block: 'start', behavior: 'smooth' });
     fliege({ p: ziel.p * (lage === 'welt' ? 2.6 : 1.6), u: e.laenge, v: merc(e.breite) });
   }
   const spruenge = Object.entries(AUSSCHNITTE).map(([a, [name]]) => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => fliege(passend(a)) }, h('span', null, name)));
@@ -444,7 +460,7 @@ function karte(n = 0) {
     const welt = passend('welt').p, a = kam.p >= NAH && Math.abs(kam.u - 9.6) < 3 && Math.abs(kam.v - merc(54.8)) < 4 ? 'region' : kam.p <= welt * 1.4 ? 'welt' : kam.p < NAH && kam.u > -12 && kam.u < 52 && kam.v > merc(36) ? 'europa' : '';
     spruenge.forEach((b, i) => { const an = Object.keys(AUSSCHNITTE)[i] === a; b.setAttribute('aria-pressed', String(an)); b.firstChild.className = an ? 'stift' : ''; });
   }
-  const pruefe = () => { if (!rahmen.clientWidth) return; setze(kam || passend(anfang), true); zeigeStand(); };
+  const pruefe = () => { if (!rahmen.clientWidth) return; setze(kam || passend(n && anfang === 'europa' && inEuropa.length > 1 ? 'krieg' : anfang), true); zeigeStand(); };
   beobachter?.disconnect(); beobachter = new ResizeObserver(pruefe); beobachter.observe(rahmen);
   document.fonts?.ready.then(() => { if (kam && rahmen.isConnected) setze(kam, true); });
   return h('article', { class: 'kartenseite' }, rahmen,

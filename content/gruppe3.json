@@ -5,7 +5,10 @@
   "titel": "Gedenktafel für die Gefallenen in den Kolonialkriegen Anfang des 20. Jahrhunderts",
   "untertitel": "",
   "kurztext": "Die Gedenktafel in der Christkirche erinnert an Soldaten der Garnison Rendsburg, die während deutscher Militäreinsätze in China und Afrika ums Leben kamen. Unter dem Wappen des Deutschen Kaiserreichs sind ihre Namen aufgeführt. Zwei Soldaten starben im Zusammenhang mit dem Einsatz in China während des Boxeraufstands um 1900. Elf weitere Soldaten kamen in Afrika ums Leben, als das Gebiet Deutsch-Südwestafrika eine deutsche Kolonie war. Neben den Namen nennt die Tafel auch militärische Dienstgrade, Einheit und Todesdaten. Die Inschrift „Aus der Garnison Rendsburg starben für Kaiser und Reich“ fasst zusammen, wem die Tafel gewidmet ist. Sie wurde als Zeichen des Gedenkens aufgestellt.",
-  "mehrWissenUeberschriften": ["Der Boxerkrieg in China","Deutsch-Südwestafrika, das heutige Namibia"],
+  "mehrWissenUeberschriften": [
+    "Der Boxerkrieg in China",
+    "Deutsch-Südwestafrika, das heutige Namibia"
+  ],
   "mehrWissen": [
     "Anfang des 1900 Jahrhunderts entstand in China ein Widerstand gegen den wachsenden Einfluss der ausländischen Mächte. Diese hatten sich wirtschaftliche und politische Rechte gesichert. Die Personen, die in dem Aufstand verwickelt waren, wurden von Ausländern als „Boxer“ bezeichnet. Sie kämpften gegen den fremden Einfluss. Viele Chinesen empfanden diese Rechte als Bedrohung ihrer Selbstbestimmung. Die Bewegung entstand auch aus dieser Unzufriedenheit und aus sozialen Spannungen im Land. Daraufhin bildeten acht Staaten, darunter das Deutsche Kaiserreich, ein Militärbündnis. Die Truppen schlugen den Aufstand 1900/1901 nieder. Auch deutsche Soldaten waren beteiligt. Auf der Rendsburger Tafel werden zwei Soldaten genannt, die im Zusammenhang mit dem Einsatz in China starben. Kaiser Wilhelm II. verabschiedete 1900 deutsche Soldaten mit einer Rede, die als „Hunnenrede“ bekannt wurde.",
     "Das heutige Namibia war von 1884 bis 1915 eine deutsche Kolonie und hieß Deutsch-Südwestafrika. Die Kolonialherrschaft führte zu Landverlust und Unterdrückung der einheimischen Bevölkerung. 1904 erhoben sich die Herero gegen die deutsche Herrschaft. Später schlossen sich auch die Nama dem Widerstand an. Die deutsche Schutztruppe bekämpfte beide Gruppen unter General Lothar von Trotha. Nach der Schlacht am Waterberg wurden viele Herero in die Omaheke-Wüste gedrängt. Viele Menschen starben durch Gewalt, Hunger und Durst. Zehntausende Herero und Nama kamen ums Leben. Die Verbrechen werden heute als Völkermord an den Herero und Nama bezeichnet. Auf der Rendsburger Tafel stehen elf Namen von Soldaten, die in Afrika starben. Die Tafel belegt jedoch nicht, dass jeder von ihnen direkt im Krieg gegen Herero und Nama ums Leben kam."
@@ -57,7 +60,13 @@
       "breite": 39.133,
       "laenge": 117.183,
       "ansicht": "welt",
-      "herkunft": "Abgelesen von der Tafel"
+      "hintergrund": {
+        "text": [
+          "Die Bewegung der „Boxer“ wollte China vom Einfluss der Kolonialmächte befreien. Im Sommer 1900 belagerten Aufständische das Viertel der Gesandtschaften in Peking, der deutsche Gesandte wurde ermordet.",
+          "Acht Staaten schickten Truppen, das Deutsche Reich mit rund 20.000 Soldaten die meisten. Als diese eintrafen, war Peking bereits befreit. Die Truppen führten nun Strafexpeditionen durch: Sie richteten Menschen hin, plünderten Dörfer und brannten sie nieder."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Der Boxeraufstand (Christian Preuße)."
+      }
     },
     {
       "ort": "Deutsch-Südwestafrika (heute Namibia)",
@@ -68,7 +77,14 @@
       "ansicht": "welt",
       "herkunft": "Text der Gruppe 3",
       "schild": "Namibia",
-      "flaeche": true
+      "flaeche": true,
+      "hintergrund": {
+        "text": [
+          "Im August 1904 kämpften deutsche Truppen am Waterberg gegen die Herero. Die Überlebenden flohen mit ihren Familien in die Omaheke-Wüste. General Lothar von Trotha ließ die Wüste abriegeln und die Wasserstellen bewachen. Im Oktober befahl er, jeden Herero zu erschießen, 1905 folgte ein ähnlicher Befehl gegen die Nama.",
+          "Gefangene kamen in Konzentrationslager und mussten Zwangsarbeit leisten. Schätzungen gehen von bis zu 100.000 Toten aus. Das Verbrechen gilt als erster Völkermord des 20. Jahrhunderts."
+        ],
+        "quelle": "Bundeszentrale für politische Bildung: Völkermord an Herero und Nama (2021, korrigiert 2024) und Herero-Aufstand in Deutsch-Südwestafrika."
+      }
     }
   ],
   "frage": [

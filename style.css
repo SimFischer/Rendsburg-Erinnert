@@ -173,6 +173,7 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
 .orte{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
 .orte li{margin-bottom:1rem}.orte h2{font:italic 400 1.2rem/1.3 Vollkorn,Georgia,serif;color:var(--rot);margin-bottom:.2rem}.orte li p{margin:0}
 .orte button{display:grid;width:100%;min-height:48px}.orte .was{font-size:1.45rem;font-weight:600;line-height:1.2}.orte .datum{font-style:italic;margin:0 0 .25rem}.orte .worum{line-height:1.36;font-size:1.2rem}.orte button .von{font-size:1.125rem}
+.orte .ergaenzung{margin:.35rem 0 .2rem}.orte h2+.ergaenzung{margin-bottom:.9rem}.orte .ergaenzung button{display:flex;min-height:max(48px,3rem);padding:.2rem 0;font-size:1.25rem}.orte .ergaenzung svg{width:1.5rem;height:1.5rem}.orte .ergaenzung p{font-size:1.2rem;line-height:1.38;margin:0 0 .6em}.orte .ergaenzung .quelle{font-size:1.125rem;font-style:italic;color:var(--leise);margin:0}
 .orte button[aria-pressed=true] .was{color:var(--rot)}.kartenblatt>.von{margin:.7rem 0 0}
 
 /* Inschriften */

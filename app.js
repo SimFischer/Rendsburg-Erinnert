@@ -41,6 +41,15 @@ const urheber = n => `Gruppe ${n}, Geschichtskurs der Einführungsphase, Gymnasi
 const tafelbild = g => g.bilder.find(b => b.rolle === 'tafel');
 const zeigbar = b => b && b.freigabe === true && b.datei && b.nachweis && !fehlt(b.nachweis);
 const NUMMERN = [1, 2, 3, 4, 5, 6];
+/* Überall steht der Krieg vorn, das Jahr der Tafel dahinter. Namen in allgemein.json unter "kriegsnamen" */
+const krieg = n => A.kriegsnamen[n];
+const tafelVon = n => krieg(n).tafel;
+const kriegUndTafel = n => `${krieg(n).name}${/\d/.test(krieg(n).name) ? '' : ' ' + krieg(n).zeit}`;
+/* Beide Tafeln zum Ersten Weltkrieg gehören zu einem Krieg */
+const KRIEGE = [[1], [2], [3], [4, 5], [6]];
+const gruppe = n => KRIEGE.find(k => k.includes(n));
+const kriegswahl = (pfad, aktiv) => h('nav', { class: 'kriegswahl', 'aria-label': 'Nach Krieg auswählen' },
+  [[0], ...KRIEGE].map(([n]) => { const an = aktiv ? gruppe(aktiv)[0] === n : !n; return h('a', { href: `#/${pfad}${n ? '/' + n : ''}`, 'aria-current': an ? 'true' : null }, h('span', { class: an ? 'stift' : '' }, n ? krieg(n).kurz : 'Alle')); }));
 
 /* Stimmungsbilder aus bilder/gestaltung, eingetragen in allgemein.json unter "gestaltung" */
 const flaeche = name => { const d = A.gestaltung?.[name]; return d ? h('img', { class: `flaeche f-${name}`, src: `bilder/gestaltung/${d}`, alt: '', draggable: 'false', onerror: e => e.target.remove() }) : ''; };
@@ -182,7 +191,7 @@ function start() {
     h('div', { class: 'auftakt' }, h('h1', null, A.titel), h('div', { class: 'einleitung' }, h('p', { class: 'unter' }, zeilen(A.untertitel)), absaetze(A.einleitung), h('p', { class: 'einladung' }, verweis('#/rundgang', 'Rundgang beginnen')))),
     h('ul', { class: 'wand' },
       NUMMERN.map(n => h('li', { class: 'w' + n }, h('a', { href: `#/tafel/${n}` }, h('span', { class: 'platz' }, haengend(n)),
-        h('span', { class: 'schild' }, h('strong', null, G[n].tafeljahr), h('span', null, G[n].kurztitel))))),
+        h('span', { class: 'schild' }, h('strong', null, krieg(n).name), h('span', null, krieg(n).zeit), h('span', { class: 'errichtet' }, tafelVon(n)))))),
       h('li', { class: 'w7' }, h('a', { href: '#/leerstellen' }, h('span', { class: 'platz' }, flaeche('leerstelle')), h('span', { class: 'schild' }, h('strong', null, 'Leerstellen'), h('span', null, 'Wer wird nicht erinnert?'))))));
 }
 
@@ -195,6 +204,7 @@ function tafel(n) {
   if (!g) return start();
   const fremd = G[7].wasFehltJeTafel?.[n], galerie = g.bilder.filter(b => b.rolle !== 'tafel' && zeigbar(b));
   return buehnenseite(g, {
+    vorTitel: [kriegUndTafel(n), ', ', h('span', { class: 'errichtet' }, tafelVon(n))],
     titel: fehlt(g.titel) ? g.kurztitel : g.titel, untertitel: fehlt(g.titel) ? T(g.titel) : g.untertitel,
     ohneFoto: '[FEHLT: Foto der Tafel mit vollständigem Bildnachweis]',
     frage: g.frage, frageTitel: 'Frage an dich',
@@ -212,15 +222,10 @@ function leerstellen() {
     titel: g.titel, frage: g.frage, frageTitel: 'Fragen an Sie', ohneFoto: '[FEHLT: Foto mit Bildnachweis]',
     abschnitte: [
       [g.mehrWissenTitel, absaetze(g.mehrWissen)],
-      ...NUMMERN.map(n => [G[n].tafeljahr + ' – ' + G[n].kurztitel, [absaetze(g.wasFehltJeTafel[n] || '[FEHLT: Text zu dieser Tafel]'), h('p', { class: 'verweise' }, verweis(`#/tafel/${n}`, 'Diese Tafel ansehen'))]]),
+      ...NUMMERN.map(n => [kriegUndTafel(n) + ' – ' + tafelVon(n), [absaetze(g.wasFehltJeTafel[n] || '[FEHLT: Text zu dieser Tafel]'), h('p', { class: 'verweise' }, verweis(`#/tafel/${n}`, 'Diese Tafel ansehen'))]]),
       ['Quellen', quellenliste(g, 7)]]
   });
 }
-
-/* Auswahl nach Tafel: nur Jahreszahlen, wie auf dem Zeitstrahl */
-const auswahl = (pfad, aktiv) => h('nav', { class: 'auswahl', 'aria-label': 'Nach Tafel auswählen' },
-  h('a', { href: `#/${pfad}`, 'aria-current': !aktiv ? 'true' : null }, h('span', { class: !aktiv ? 'stift' : '' }, 'Alle')),
-  NUMMERN.map(n => h('a', { href: `#/${pfad}/${n}`, 'aria-current': aktiv === n ? 'true' : null, 'aria-label': `Tafel ${G[n].tafeljahr}: ${G[n].kurztitel}` }, h('span', { class: aktiv === n ? 'stift' : '' }, G[n].tafeljahr))));
 
 /* ---------- Zeitstrahl ---------- */
 const jahre = n => A.tafeln.find(t => t.tafel === n).jahr;
@@ -236,25 +241,25 @@ function zeitstrahl(n = 0) {
 function zeitUeberblick() {
   const HEUTE = Math.max(new Date().getFullYear(), 2026), x = j => (j - 1845) / (HEUTE + 1 - 1845) * 100;
   return h('article', { class: 'zeitseite' },
-    h('header', null, h('h1', null, 'Zeitstrahl'), h('p', { class: 'unter' }, 'Wie viel Zeit lag zwischen Krieg und Gedenktafel?')),
+    h('header', null, h('h1', null, 'Zeitstrahl'), h('p', { class: 'unter' }, 'Wie viel Zeit lag zwischen Krieg und Gedenktafel?'), kriegswahl('zeitstrahl', 0)),
     h('div', { class: 'zeilenbild' },
       h('div', { class: 'raster', 'aria-hidden': 'true' }, [1850, 1875, 1900, 1925, 1950, 1975, 2000].map(j => h('span', { stil: { left: pz(x(j)) } }, String(j))), h('span', { class: 'heute', stil: { left: '100%' } }, 'heute')),
       h('ol', null, NUMMERN.map((n, i) => {
         const a = x(kriegsende(n) + 1), e = x(jahre(n) + .5);
-        return h('li', { stil: { '--i': i } }, h('a', { href: `#/zeitstrahl/${n}`, 'aria-label': `Tafel ${G[n].tafeljahr}, ${spaeter(n)}. ${G[n].kurztitel}` },
-          h('strong', null, G[n].tafeljahr),
+        return h('li', { stil: { '--i': i } }, h('a', { href: `#/zeitstrahl/${n}`, 'aria-label': `${kriegUndTafel(n)}, ${tafelVon(n)}, ${spaeter(n)}. Zeitstrahl öffnen` },
+          h('span', { class: 'kriegsspalte' }, h('strong', null, h('span', { class: 'stift' }, krieg(n).name)), h('span', null, krieg(n).zeit)),
           h('span', { class: 'bahn' },
-            kriegeVon(n).map(k => [h('span', { class: 'kriegszeit', stil: { left: pz(x(k.von)), width: pz(x(k.bis + 1) - x(k.von)) } }),
-              h('span', { class: 'kriegsname' + (k.richtung === 'links' ? ' links' : ''), stil: k.richtung === 'links' ? { right: pz(100 - x(k.von)) } : { left: pz(x(k.von)) } }, k.name, h('span', null, ` ${k.von}–${k.bis}`))]),
+            kriegeVon(n).map(k => h('span', { class: 'kriegszeit', stil: { left: pz(x(k.von)), width: pz(x(k.bis + 1) - x(k.von)) } })),
             h('span', { class: 'dazwischen', stil: { left: pz(a), width: pz(e - a) } }),
-            h('span', { class: 'marke2', stil: { left: pz(e) } }), h('span', { class: 'spaeter', stil: { left: pz(e) } }, spaeter(n)))));
+            h('span', { class: 'marke2', stil: { left: pz(e) } }), h('span', { class: 'spaeter', stil: { left: pz(e) } }, h('b', null, tafelVon(n)), spaeter(n)))));
       }))));
 }
-/* Eine Tafel aus der Nähe. Kriegszeit und Zeit danach bekommen so viel Platz, wie ihre Ereignisse brauchen */
+/* Ein Krieg aus der Nähe, mit allen Tafeln, die an ihn erinnern. Kriegszeit und Zeit danach bekommen so viel Platz, wie ihre Ereignisse brauchen */
 function zeitDetail(n) {
-  const g = G[n], ev = [...g.zeitstrahl].sort((a, b) => a.von - b.von), anfang = Math.min(...kriegeVon(n).map(k => k.von)), ende = kriegsende(n) + 1, tafeljahr = jahre(n) + 1;
+  const tafeln = gruppe(n), letzte = tafeln[tafeln.length - 1], erste = tafeln[0], leer = tafeln.filter(m => !G[m].zeitstrahl.length);
+  const ev = tafeln.flatMap(m => G[m].zeitstrahl).sort((a, b) => a.von - b.von), anfang = Math.min(...kriegeVon(n).map(k => k.von)), ende = kriegsende(n) + 1, schluss = jahre(letzte) + 1;
   const imKrieg = ev.filter(e => e.von < ende).length, teil = ev.length ? Math.min(78, Math.max(30, (imKrieg + .5) / (ev.length + 1) * 100)) : 55;
-  const x = j => j <= ende ? (j - anfang) / (ende - anfang) * teil : teil + (Math.min(j, tafeljahr) - ende) / (tafeljahr - ende) * (97 - teil);
+  const x = j => j <= ende ? (j - anfang) / (ende - anfang) * teil : teil + (Math.min(j, schluss) - ende) / (schluss - ende) * (97 - teil);
   /* Punkte, die fast aufeinanderliegen, etwas auseinanderrücken */
   const orte = ev.map(e => x(e.von) + .8); for (let i = 1; i < orte.length; i++) orte[i] = Math.max(orte[i], orte[i - 1] + 2.6);
   for (let i = orte.length - 1, m = 97; i >= 0; i--, m -= 2.6) orte[i] = Math.min(orte[i], m);
@@ -263,118 +268,172 @@ function zeitDetail(n) {
   const punkte = orte.map((o, i) => h('span', { class: 'zeitpunkt', stil: { left: pz(o), '--i': i } }));
   const karten = ev.map((e, i) => h('li', { stil: { '--i': i } }, h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => waehle(i) }, h('span', { class: 'datum' }, e.datum), e.titel && h('span', { class: 'was' }, e.titel), e.text && h('span', { class: 'worum' }, e.text))));
   const waehle = i => { const an = karten[i].classList.contains('aktiv'); [karten, punkte, [...faeden.children]].forEach(l => l.forEach((el, j) => el.classList.toggle('aktiv', !an && i === j))); karten.forEach((k, j) => k.firstChild.setAttribute('aria-pressed', String(!an && i === j))); };
+  const marke = m => m === letzte ? 97 : x(jahre(m) + 1);
   return h('article', { class: 'zeitseite nahansicht' },
-    h('header', null, h('h1', null, g.kurztitel), h('span', { class: 'rechts' }, verweis(`#/tafel/${n}`, 'Tafel ansehen'), verweis('#/zeitstrahl', 'Alle Tafeln'))),
+    h('header', null, h('h1', null, krieg(n).name), h('span', { class: 'rechts' }, tafeln.map(m => verweis(`#/tafel/${m}`, `${tafelVon(m)} ansehen`))), kriegswahl('zeitstrahl', n)),
     h('div', { class: 'nahbild' }, h('div', { class: 'nahbreite', stil: { '--n': ev.length || 1 } },
       h('div', { class: 'nahachse' },
         kriegeVon(n).map(k => [h('span', { class: 'kriegszeit', stil: { left: pz(x(k.von)), width: pz(x(k.bis + 1) - x(k.von)) } }), h('span', { class: 'kriegsname', stil: { left: pz(x(k.von)), 'max-width': pz(Math.max(x(k.bis + 1) - x(k.von), 24)) } }, k.name, h('span', null, `${k.von}–${k.bis}`))]),
-        h('span', { class: 'dazwischen', stil: { left: pz(teil), width: pz(97 - teil) } }), h('span', { class: 'spaeter', stil: { left: pz(teil), width: pz(97 - teil) } }, spaeter(n)),
-        h('span', { class: 'marke2' }), h('strong', null, g.tafeljahr), punkte),
-      ev.length ? [faeden, h('ol', { class: 'ereignisse', 'aria-label': 'Ereignisse' }, karten)] : h('p', { class: 'offen' }, T(`[FEHLT: Zeitstrahl-Einträge der Gruppe ${n}]`)))));
+        h('span', { class: 'dazwischen', stil: { left: pz(teil), width: pz(97 - teil) } }), h('span', { class: 'spaeter', stil: { left: pz(teil), width: pz(marke(erste) - teil) } }, spaeter(erste)),
+        tafeln.map(m => [h('span', { class: 'marke2', stil: { left: pz(marke(m)) } }), h('strong', { class: m === letzte ? 'letzte' : '', stil: m === letzte ? {} : { left: pz(marke(m) + .6) } }, h('span', null, tafelVon(m).replace(/ \d+$/, '')), String(jahre(m)))]), punkte),
+      ev.length ? [faeden, h('ol', { class: 'ereignisse', 'aria-label': 'Ereignisse' }, karten)] : '',
+      leer.length > 0 && h('p', { class: 'offen' }, leer.map(m => [T(`[FEHLT: Zeitstrahl-Einträge der Gruppe ${m}]`), ' '])))));
 }
 
 /* ---------- Karte ---------- */
-/* Drei Ausschnitte [West, Süd, Ost, Nord] und wie stark die Höhe gestreckt wird. „Um Rendsburg“ hat eigene, genauere Umrisse */
-const AUSSCHNITTE = {
-  region: { name: 'Um Rendsburg', karte: 'region', rand: [8.45, 54.05, 10.35, 55.78], hoch: 1 },
-  europa: { name: 'Europa', karte: 'welt', rand: [-9, 40, 50, 60], hoch: 1.5 },
-  welt: { name: 'Welt', karte: 'welt', rand: [-17, -36, 126, 60], hoch: 1.12 }
-};
-const RENDSBURG = [9.666, 54.302];
-const ORTSNAMEN = {
-  region: [['Kiel', 10.13, 54.32], ['Schleswig', 9.56, 54.52], ['Flensburg', 9.43, 54.78], ['Husum', 9.05, 54.48]],
-  europa: [['Paris', 2.35, 48.86], ['Berlin', 13.4, 52.52], ['Moskau', 37.62, 55.75]],
-  welt: []
-};
-let kartenansicht = null;
-function projiziere(k, laenge, breite) {
-  const y = k.art === 'mercator' ? Math.log(Math.tan(Math.PI / 4 + breite * Math.PI / 360)) * 180 / Math.PI : breite;
-  return [k.x0 + k.k * laenge, k.y0 - k.k * y];
-}
-const inEuropa = e => e.laenge > -11 && e.laenge < 50 && e.breite > 36;
-const ansichten = e => e.ansicht === 'region' ? ['region'] : e.ansicht === 'beide' ? ['region', 'europa'] : [inEuropa(e) ? 'europa' : 'welt'];
-function karte(n = 0) {
-  const alle = NUMMERN.filter(i => !n || i === n).flatMap(i => G[i].karte.map(e => ({ ...e, tafel: i })));
-  if (!kartenansicht) kartenansicht = 'region';
-  /* Bei einer einzelnen Tafel den Ausschnitt zeigen, in dem die meisten ihrer Orte liegen */
-  const anzahl = a => alle.filter(e => ansichten(e).includes(a)).length;
-  if (n && alle.length) kartenansicht = Object.keys(AUSSCHNITTE).reduce((a, b) => anzahl(b) > anzahl(a) ? b : a);
-  const rahmen = h('div', { class: 'kartenrahmen' }), liste = h('ol', { class: 'orte' }), umschalter = h('div', { class: 'umschalter', role: 'group', 'aria-label': 'Kartenausschnitt' });
-  const ohne = NUMMERN.filter(i => (!n || i === n) && !G[i].karte.length);
-  let ebene, geladen = '', schilder = [], zeilen = [], gewaehlt = -1, eintraege = [];
+/* Die Karte lässt sich mit den Fingern schieben und zoomen. Gerechnet wird in Mercator-Grad:
+   Kamera = Mitte (u, v) und Maßstab p (Pixel je Längengrad). Nah an Rendsburg erscheinen von selbst die genaueren Umrisse */
+const merc = b => Math.log(Math.tan(Math.PI / 4 + b * Math.PI / 360)) * 180 / Math.PI;
+/* Ausschnitte [West, Süd, Ost, Nord] */
+const AUSSCHNITTE = { region: ['Um Rendsburg', 8.45, 54.05, 10.35, 55.78], europa: ['Europa', -9, 40, 50, 60], welt: ['Welt', -17, -36, 126, 60] };
+const RENDSBURG = [9.666, 54.302], NAH = 45, MAXIMAL = 1500;
+/* Orientierungsnamen: Länge, Breite, sichtbar ab Maßstab, sichtbar bis Maßstab */
+const ORTSNAMEN = [['Kiel', 10.13, 54.32, NAH], ['Schleswig', 9.56, 54.52, NAH], ['Flensburg', 9.43, 54.78, NAH], ['Husum', 9.05, 54.48, NAH], ['Paris', 2.35, 48.86, 9], ['Berlin', 13.4, 52.52, 9], ['Moskau', 37.62, 55.75, 9]];
+const lageVon = e => e.ansicht === 'region' ? 'region' : e.laenge > -11 && e.laenge < 50 && e.breite > 36 ? 'europa' : 'welt';
 
-  function wechsle(a) {
-    kartenansicht = a; gewaehlt = -1;
-    const s0 = AUSSCHNITTE[a], k = KARTEN[s0.karte];
-    if (geladen !== s0.karte) {
-      geladen = s0.karte;
-      ebene = s('g', { class: 'ebene' }, s('path', { d: k.land, class: 'landflaeche' }), s('path', { d: k.grenzen, class: 'grenze' }));
-      rahmen.querySelector('svg')?.remove(); rahmen.prepend(s('svg', { 'aria-hidden': 'true' }, ebene));
+function karte(n = 0) {
+  const tafeln = n ? gruppe(n) : NUMMERN, jahr = e => +(/\d{4}/.exec(e.datum) || [0])[0];
+  const eintraege = tafeln.flatMap(i => G[i].karte.map(e => ({ ...e, tafel: i }))).sort((a, b) => jahr(a) - jahr(b));
+  const ohne = tafeln.filter(i => !G[i].karte.length), anzahl = a => eintraege.filter(e => lageVon(e) === a).length;
+  const anfang = !n ? 'region' : eintraege.length ? Object.keys(AUSSCHNITTE).reduce((a, b) => anzahl(b) > anzahl(a) ? b : a) : 'europa';
+  const ebene = s('g', { class: 'ebene' }), bild = s('svg', { 'aria-hidden': 'true' }, ebene), rahmen = h('div', { class: 'kartenrahmen' }, bild);
+  let kam = null, fest = null, umriss = '', gewaehlt = -1, flug = 0, geschoben = false;
+
+  /* --- Kamera --- */
+  const mass = () => [rahmen.clientWidth, rahmen.clientHeight];
+  const grenzen = k => ({ u1: -k.x0 / k.k, u2: (k.b - k.x0) / k.k, v1: (k.y0 - k.h) / k.k, v2: k.y0 / k.k });
+  const passend = a => { const [, w, sued, o, nord] = AUSSCHNITTE[a], [R, H] = mass(), v1 = merc(sued), v2 = merc(nord); const rand = 80, p = Math.min(R / (o - w), (H - rand) / (v2 - v1)); /* unten Platz für die Knöpfe */ return { p, u: (w + o) / 2, v: (v1 + v2) / 2 - rand / 2 / p }; };
+  const klemme = (w, a, b) => Math.min(b, Math.max(a, w));
+  function begrenze(c) {
+    const [R, H] = mass(), g = grenzen(KARTEN.welt), p = klemme(c.p, Math.max(R / (g.u2 - g.u1), H / (g.v2 - g.v1)), MAXIMAL);
+    return { p, u: klemme(c.u, g.u1 + R / 2 / p, g.u2 - R / 2 / p), v: klemme(c.v, g.v1 + H / 2 / p, g.v2 - H / 2 / p) };
+  }
+  function setze(c, ruhe) {
+    const [R, H] = mass(); if (!R || !H) return;
+    kam = begrenze(c);
+    const g = grenzen(KARTEN.region), genau = kam.p > 90 && kam.u - R / 2 / kam.p > g.u1 && kam.u + R / 2 / kam.p < g.u2 && kam.v - H / 2 / kam.p > g.v1 && kam.v + H / 2 / kam.p < g.v2 ? 'region' : 'welt';
+    const f = fest && kam.p / fest.p, dx = fest && (fest.u - kam.u) * kam.p, dy = fest && (kam.v - fest.v) * kam.p;
+    /* Beim Schieben wird nur das fertige Bild bewegt. Neu gezeichnet wird in Ruhe oder wenn der Rand näher kommt */
+    if (ruhe || !fest || genau !== umriss || f < .7 || f > 2 || Math.abs(dx) > R * .32 || Math.abs(dy) > H * .32) {
+      const k = KARTEN[genau];
+      if (genau !== umriss) { umriss = genau; ebene.replaceChildren(s('path', { d: k.land, class: 'landflaeche' }), s('path', { d: k.grenzen, class: 'grenze' })); }
+      const m = kam.p / k.k; fest = kam; bild.style.transform = '';
+      ebene.setAttribute('transform', `translate(${R - (k.x0 + k.k * kam.u) * m} ${H - (k.y0 - k.k * kam.v) * m}) scale(${m})`);
+    } else bild.style.transform = `translate(${dx}px,${dy}px) scale(${f})`;
+    schilderSetzen(R, H, ruhe);
+  }
+  function fliege(c) {
+    cancelAnimationFrame(flug);
+    if (!kam) return;
+    const a = kam, b = begrenze(c), t0 = performance.now(), dauer = 900;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { setze(b, true); return zeigeStand(); }
+    const zoomt = Math.abs(Math.log(b.p / a.p)) > .05;
+    const schritt = jetzt => {
+      if (!rahmen.isConnected) return;
+      const t = klemme((jetzt - t0) / dauer, 0, 1), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, p = a.p * (b.p / a.p) ** e, w = zoomt ? (1 / p - 1 / a.p) / (1 / b.p - 1 / a.p) : e;
+      setze({ p, u: a.u + (b.u - a.u) * w, v: a.v + (b.v - a.v) * w }, t === 1);
+      if (t < 1) flug = requestAnimationFrame(schritt); else zeigeStand();
+    };
+    flug = requestAnimationFrame(schritt);
+  }
+  /* Zoomen um einen Punkt des Rahmens */
+  function um(x, y, faktor, x2 = x, y2 = y) {
+    const [R, H] = mass(), u = kam.u + (x - R / 2) / kam.p, v = kam.v - (y - H / 2) / kam.p, p = begrenze({ ...kam, p: kam.p * faktor }).p;
+    return { p, u: u - (x2 - R / 2) / p, v: v + (y2 - H / 2) / p };
+  }
+
+  /* --- Bedienung mit Fingern, Maus und Rad --- */
+  const finger = new Map(); let strecke = 0, letzterTipp = null, radruhe;
+  const stand = () => { const f = [...finger.values()], x = f.reduce((a, q) => a + q.x, 0) / f.length, y = f.reduce((a, q) => a + q.y, 0) / f.length; return { x, y, d: f.length > 1 ? Math.hypot(f[0].x - f[1].x, f[0].y - f[1].y) : 0 }; };
+  const punkt = e => { const r = rahmen.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  rahmen.addEventListener('pointerdown', e => { if (e.target.closest('.kartenknoepfe')) return; cancelAnimationFrame(flug); if (!finger.size) { strecke = 0; geschoben = false; } finger.set(e.pointerId, punkt(e)); });
+  rahmen.addEventListener('pointermove', e => {
+    if (!finger.has(e.pointerId) || !kam) return;
+    const vor = stand(); finger.set(e.pointerId, punkt(e)); const nach = stand();
+    strecke += Math.hypot(nach.x - vor.x, nach.y - vor.y);
+    if (!geschoben && (strecke > 8 || finger.size > 1)) { geschoben = true; for (const id of finger.keys()) try { rahmen.setPointerCapture(id); } catch { /* Finger schon weg */ } }
+    if (geschoben) setze(um(vor.x, vor.y, vor.d && nach.d ? nach.d / vor.d : 1, nach.x, nach.y));
+  });
+  const los = e => {
+    if (!finger.delete(e.pointerId) || finger.size) return;
+    if (geschoben) { setze(kam, true); zeigeStand(); letzterTipp = null; return setTimeout(() => { geschoben = false; }, 50); }
+    if (e.type !== 'pointerup' || e.target.closest('.ort')) return;
+    const q = punkt(e);
+    if (letzterTipp && e.timeStamp - letzterTipp.t < 350 && Math.hypot(q.x - letzterTipp.x, q.y - letzterTipp.y) < 40) { letzterTipp = null; fliege(um(q.x, q.y, 2.2)); } else letzterTipp = { ...q, t: e.timeStamp };
+  };
+  rahmen.addEventListener('pointerup', los); rahmen.addEventListener('pointercancel', los);
+  rahmen.addEventListener('wheel', e => { e.preventDefault(); if (!kam) return; cancelAnimationFrame(flug); const q = punkt(e); setze(um(q.x, q.y, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)))); clearTimeout(radruhe); radruhe = setTimeout(() => { setze(kam, true); zeigeStand(); }, 160); }, { passive: false });
+
+  /* --- Orte --- */
+  const nahe = e => Math.hypot(e.laenge - RENDSBURG[0], e.breite - RENDSBURG[1]) < .06;
+  const schilder = [
+    ...(eintraege.some(nahe) ? [] : [{ ort: RENDSBURG, name: 'Rendsburg', art: 'bezug' }]),
+    ...eintraege.map((e, i) => ({ ort: [e.laenge, e.breite], name: nahe(e) ? 'Rendsburg' : e.schild || e.ort.replace(/ \(.*/, ''), art: nahe(e) ? 'bezug' : e.flaeche ? 'gebiet' : '', i, ab: lageVon(e) === 'region' && !nahe(e) ? NAH : 0, sicher: `${e.ort}, ${e.datum}. ${krieg(e.tafel).name}` })),
+    ...ORTSNAMEN.map(([name, l, b, ab]) => ({ ort: [l, b], name, art: 'neben', ab }))
+  ].map(o => {
+    o.u = o.ort[0]; o.v = merc(o.ort[1]); o.text = h('span', { class: 'ortsname' }, o.name);
+    const innen = [o.i === undefined ? '' : kreis(o.i), h('span', { class: 'ortspunkt' }), o.text];
+    o.el = o.i === undefined ? h('div', { class: 'ort ' + o.art, 'aria-hidden': 'true' }, innen) : h('button', { type: 'button', class: 'ort ' + o.art, 'aria-pressed': 'false', 'aria-label': o.sicher, onclick: e => { if (!geschoben) waehle(naechster(e, o)); } }, innen);
+    return o;
+  });
+  rahmen.append(...schilder.map(o => o.el));
+  function schilderSetzen(R, H, ruhe) {
+    for (const o of schilder) {
+      o.x = R / 2 + (o.u - kam.u) * kam.p; o.y = H / 2 - (o.v - kam.v) * kam.p;
+      o.da = kam.p >= (o.ab || 0) && o.x > -60 && o.x < R + 60 && o.y > -60 && o.y < H + 60;
+      o.el.hidden = !o.da && !(o.art === 'gebiet'); o.el.style.transform = `translate(${o.x}px,${o.y}px)`;
+      if (o.art === 'gebiet') o.el.style.setProperty('--gebiet', 10 * kam.p + 'px');
     }
-    umschalter.replaceChildren(...Object.entries(AUSSCHNITTE).map(([b, w]) => h('button', { type: 'button', 'aria-pressed': String(b === a), onclick: () => wechsle(b) }, h('span', { class: b === a ? 'stift' : '' }, w.name))));
-    eintraege = alle.filter(e => ansichten(e).includes(a)).sort((p, q) => (parseInt(/\d{4}/.exec(p.datum)) - parseInt(/\d{4}/.exec(q.datum))) || 0);
-    zeilen = eintraege.map((e, i) => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => waehle(i) }, h('span', { class: 'was' }, e.ort), h('span', { class: 'datum' }, e.datum), h('span', { class: 'worum' }, e.text), e.herkunft && h('span', { class: 'von' }, e.herkunft)));
-    liste.replaceChildren(...eintraege.map((e, i) => h('li', null, zeilen[i], verweis(`#/tafel/${e.tafel}`, `Tafel ${G[e.tafel].tafeljahr}`))),
-      ...(eintraege.length ? [] : [h('li', null, h('p', null, 'In diesem Ausschnitt gibt es zu dieser Auswahl noch keine Einträge.'))]),
-      ...ohne.map(i => h('li', null, h('p', null, T(`[FEHLT: Karten-Einträge der Gruppe ${i}]`)))));
-    liste.scrollTop = 0;
-    schilder.forEach(o => o.el.remove());
-    const nahe = e => Math.hypot(e.laenge - RENDSBURG[0], e.breite - RENDSBURG[1]) < .06;
-    schilder = [
-      ...(eintraege.some(nahe) ? [] : [{ ort: RENDSBURG, name: 'Rendsburg', art: 'bezug' }]),
-      ...eintraege.map((e, i) => ({ ort: [e.laenge, e.breite], name: e.schild || e.ort.replace(/ \(.*/, ''), art: nahe(e) ? 'bezug' : e.flaeche ? 'gebiet' : '', i, sicher: `${e.ort}, ${e.datum}. Tafel ${G[e.tafel].tafeljahr}` })),
-      ...ORTSNAMEN[a].map(([name, l, b]) => ({ ort: [l, b], name, art: 'neben' }))
-    ].map(o => {
-      o.text = h('span', { class: 'ortsname' }, o.art === 'bezug' ? 'Rendsburg' : o.name);
-      const innen = [o.art === 'neben' || o.i === undefined ? '' : kreis(o.i), h('span', { class: 'ortspunkt' }), o.text];
-      o.el = o.i === undefined ? h('div', { class: 'ort ' + o.art, 'aria-hidden': 'true' }, innen) : h('button', { type: 'button', class: 'ort ' + o.art, 'aria-pressed': 'false', 'aria-label': o.sicher, onclick: e => waehle(naechster(e, o)) }, innen);
-      return o;
-    });
-    rahmen.append(...schilder.map(o => o.el));
-    stelle(false);
+    if (!ruhe) return;
+    /* Namen so setzen, dass sich keiner mit einem anderen überdeckt */
+    const da = schilder.filter(o => o.da), belegt = da.filter(o => o.art !== 'neben').map(o => [o.x - 9, o.y - 9, o.x + 9, o.y + 9]);
+    belegt.push([leiste.offsetLeft - 4, leiste.offsetTop - 4, leiste.offsetLeft + leiste.offsetWidth, H]);
+    const platz = b => b[0] > 6 && b[1] > 6 && b[2] < R - 6 && b[3] < H - 6 && !belegt.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
+    const rang = o => o.i !== undefined && o.i === gewaehlt ? 0 : o.art === 'bezug' ? 1 : o.art === 'neben' ? 3 : 2;
+    for (const o of da.sort((a, b) => rang(a) - rang(b))) {
+      const w = o.text.offsetWidth, z = o.text.offsetHeight, d = rang(o) === 0 ? 34 : 13;
+      const stellen = o.art === 'gebiet' ? [[-w / 2, -z / 2], [-w / 2, 14], [-w / 2, -z - 14], [-w / 2, -z * 2.4]] : [[d, -z / 2], [-w - d, -z / 2], [-w / 2, -z - d + 3], [-w / 2, d - 3], [d - 3, -z - 2], [d - 3, 2], [-w - d + 3, -z - 2], [-w - d + 3, 2]];
+      const eng = o.art === 'neben' && belegt.some(q => (o.x > q[0] - 4 && o.x < q[2] + 4 && o.y > q[1] && o.y < q[3]) || Math.hypot((q[0] + q[2]) / 2 - o.x, (q[1] + q[3]) / 2 - o.y) < 26);
+      const p = eng ? null : stellen.find(([dx, dy]) => platz([o.x + dx, o.y + dy, o.x + dx + w, o.y + dy + z]));
+      if (p) belegt.push([o.x + p[0], o.y + p[1], o.x + p[0] + w, o.y + p[1] + z]);
+      const q = p || stellen[0]; o.text.style.transform = `translate(${q[0]}px,${q[1]}px)`;
+      o.text.classList.toggle('verdeckt', !p); if (o.art === 'neben') o.el.classList.toggle('verdeckt', !p);
+    }
   }
   /* Liegen Orte dicht beieinander, zählt der Punkt, der dem Finger am nächsten ist */
   function naechster(e, o) {
     if (!e.clientX || e.target.classList.contains('ortsname')) return o.i;
-    const r = rahmen.getBoundingClientRect();
-    return schilder.filter(q => q.i !== undefined).reduce((a, b) => Math.hypot(b.x + r.left - e.clientX, b.y + r.top - e.clientY) < Math.hypot(a.x + r.left - e.clientX, a.y + r.top - e.clientY) ? b : a).i;
+    const q = punkt(e), weit = a => Math.hypot(a.x - q.x, a.y - q.y);
+    return schilder.filter(a => a.i !== undefined && a.da).reduce((a, b) => weit(b) < weit(a) ? b : a, o).i;
   }
+
+  /* --- Liste und Knöpfe --- */
+  const zeilen = eintraege.map((e, i) => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => waehle(i) }, h('span', { class: 'was' }, e.ort), h('span', { class: 'datum' }, e.datum), h('span', { class: 'worum' }, e.text), e.herkunft && h('span', { class: 'von' }, e.herkunft)));
+  const liste = h('ol', { class: 'orte' }, eintraege.map((e, i) => h('li', null, !n && (!i || gruppe(eintraege[i - 1].tafel) !== gruppe(e.tafel)) && h('h2', null, krieg(e.tafel).name), zeilen[i], verweis(`#/tafel/${e.tafel}`, `${tafelVon(e.tafel)} ansehen`))),
+    ohne.map(i => h('li', null, h('p', null, T(`[FEHLT: Karten-Einträge der Gruppe ${i}]`)))));
   function waehle(i) {
     gewaehlt = gewaehlt === i ? -1 : i;
     zeilen.forEach((z, j) => z.setAttribute('aria-pressed', String(j === gewaehlt)));
     schilder.forEach(o => o.i !== undefined && o.el.setAttribute('aria-pressed', String(o.i === gewaehlt)));
-    if (gewaehlt >= 0) zeilen[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    stelle(true);
+    const e = eintraege[i], lage = lageVon(e), ziel = passend(lage);
+    if (gewaehlt < 0) return fliege(ziel);
+    zeilen[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    fliege({ p: ziel.p * (lage === 'welt' ? 2.6 : 1.6), u: e.laenge, v: merc(e.breite) });
   }
-  /* Kamera: ganzer Ausschnitt oder näher am gewählten Ort */
-  function stelle(fahrt) {
-    if (!kartenansicht) return; /* Rücksprung läuft gerade */
-    const R = rahmen.clientWidth, H = rahmen.clientHeight, a = AUSSCHNITTE[kartenansicht], k = KARTEN[a.karte]; if (!R || !H) return;
-    const [x1, y2] = projiziere(k, a.rand[0], a.rand[1]), [x2, y1] = projiziere(k, a.rand[2], a.rand[3]);
-    let f = Math.min(R / (x2 - x1), H / ((y2 - y1) * a.hoch)), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-    if (gewaehlt >= 0) { const e = eintraege[gewaehlt], [px, py] = projiziere(k, e.laenge, e.breite), nah = e.flaeche ? 1.35 : 1.6; f *= nah; mx = px + (mx - px) * .35; my = py + (my - py) * .35; }
-    const fy = f * a.hoch, grenze = (m, halb, max) => halb * 2 >= max ? max / 2 : Math.min(max - halb, Math.max(halb, m));
-    mx = grenze(mx, R / 2 / f, k.b); if (kartenansicht !== 'welt') my = grenze(my, H / 2 / fy, k.h);
-    rahmen.classList.toggle('fahrt', fahrt);
-    ebene.style.transform = `translate(${R / 2 - mx * f}px,${H / 2 - my * fy}px) scale(${f},${fy})`;
-    const belegt = []; const frei = b => b[0] > 6 && b[1] > 6 && b[2] < R - 6 && b[3] < H - 6 && !belegt.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
-    schilder.forEach(o => { const [px, py] = projiziere(k, ...o.ort); o.x = R / 2 + (px - mx) * f; o.y = H / 2 + (py - my) * fy; o.el.style.left = o.x + 'px'; o.el.style.top = o.y + 'px'; if (o.art !== 'neben') belegt.push([o.x - 9, o.y - 9, o.x + 9, o.y + 9]); });
-    /* Namen so setzen, dass sich keiner mit einem anderen überdeckt */
-    for (const o of [...schilder].sort((p, q) => (gewaehlt >= 0 && (q.i === gewaehlt) - (p.i === gewaehlt)) || (q.art === 'bezug') - (p.art === 'bezug'))) {
-      const w = o.text.offsetWidth, z = o.text.offsetHeight, d = o.i === gewaehlt && gewaehlt >= 0 ? 34 : 13;
-      const stellen = o.art === 'gebiet' ? [[-w / 2, -z / 2], [-w / 2, 14], [-w / 2, -z - 14], [-w / 2, -z * 2.4]] : [[d, -z / 2], [-w - d, -z / 2], [-w / 2, -z - d + 3], [-w / 2, d - 3], [d - 3, -z - 2], [d - 3, 2], [-w - d + 3, -z - 2], [-w - d + 3, 2]];
-      const p = (o.art === 'neben' && belegt.some(q => (o.x > q[0] - 4 && o.x < q[2] + 4 && o.y > q[1] && o.y < q[3]) || Math.hypot((q[0] + q[2]) / 2 - o.x, (q[1] + q[3]) / 2 - o.y) < 26)) ? null : stellen.find(([dx, dy]) => frei([o.x + dx, o.y + dy, o.x + dx + w, o.y + dy + z]));
-      if (p) belegt.push([o.x + p[0], o.y + p[1], o.x + p[0] + w, o.y + p[1] + z]);
-      const q = p || stellen[0]; o.text.style.transform = `translate(${q[0]}px,${q[1]}px)`;
-      o.text.classList.toggle('verdeckt', !p); if (o.art === 'neben') o.el.classList.toggle('verdeckt', !p);
-      if (o.art === 'gebiet') { const g = 5 * k.k * f; o.el.style.setProperty('--gebiet', g * 2 + 'px'); }
-    }
+  const spruenge = Object.entries(AUSSCHNITTE).map(([a, [name]]) => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => fliege(passend(a)) }, h('span', null, name)));
+  const zoomknopf = (name, faktor, d) => h('button', { type: 'button', class: 'lupe', 'aria-label': name, onclick: () => { const [R, H] = mass(); fliege(um(R / 2, H / 2, faktor)); } }, s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d })));
+  const leiste = h('div', { class: 'kartenknoepfe', role: 'group', 'aria-label': 'Kartenausschnitt' }, spruenge, zoomknopf('Verkleinern', 1 / 1.8, 'M4 12.4C9 11.7 15 12.2 20 11.8'), zoomknopf('Vergrößern', 1.8, 'M4 12.4C9 11.7 15 12.2 20 11.8M12.2 4C11.8 9 12.3 15 11.9 20'));
+  rahmen.append(leiste);
+  /* Anzeigen, welchem Ausschnitt die Karte gerade entspricht */
+  function zeigeStand() {
+    const welt = passend('welt').p, a = kam.p >= NAH && Math.abs(kam.u - 9.6) < 3 && Math.abs(kam.v - merc(54.8)) < 4 ? 'region' : kam.p <= welt * 1.4 ? 'welt' : kam.p < NAH && kam.u > -12 && kam.u < 52 && kam.v > merc(36) ? 'europa' : '';
+    spruenge.forEach((b, i) => { const an = Object.keys(AUSSCHNITTE)[i] === a; b.setAttribute('aria-pressed', String(an)); b.firstChild.className = an ? 'stift' : ''; });
   }
-  wechsle(kartenansicht);
-  beobachter?.disconnect(); beobachter = new ResizeObserver(() => stelle(false)); beobachter.observe(rahmen);
-  document.fonts?.ready.then(() => stelle(false));
+  const pruefe = () => { if (!rahmen.clientWidth) return; setze(kam || passend(anfang), true); zeigeStand(); };
+  beobachter?.disconnect(); beobachter = new ResizeObserver(pruefe); beobachter.observe(rahmen);
+  document.fonts?.ready.then(() => { if (kam && rahmen.isConnected) setze(kam, true); });
   return h('article', { class: 'kartenseite' }, rahmen,
-    h('div', { class: 'kartenblatt' }, h('h1', null, 'Karte'), umschalter, auswahl('karte', n), liste, h('p', { class: 'von' }, 'Die Grenzen sind die heutigen, nicht die historischen.')));
+    h('div', { class: 'kartenblatt' }, h('h1', null, 'Karte'), kriegswahl('karte', n), liste, h('p', { class: 'von' }, 'Die Grenzen sind die heutigen, nicht die historischen.')));
 }
 
 /* ---------- Damals und heute: zwei Tafeln nebeneinander ---------- */
@@ -382,15 +441,17 @@ let paar = null;
 function vergleich() {
   if (!paar) paar = [1, 6];
   const seite = h('article', { class: 'vergleichsseite' });
-  const waehle = (i, n) => { paar = paar[1 - i] === n ? [paar[1], paar[0]] : paar.map((alt, j) => j === i ? n : alt); male(); seite.querySelector(`[data-wahl="${i}-${n}"]`)?.focus({ preventScroll: true }); };
+  /* Weiterblättern, die Tafel auf der anderen Seite wird übersprungen */
+  const blaettere = (i, r) => { let n = paar[i]; do n = (n - 1 + r + 6) % 6 + 1; while (n === paar[1 - i]); paar = paar.map((alt, j) => j === i ? n : alt); male(); seite.querySelector(`[data-wahl="${i}${r}"]`)?.focus({ preventScroll: true }); };
+  const pfeil = (i, r) => h('button', { type: 'button', class: 'pfeil', 'data-wahl': `${i}${r}`, 'aria-label': r < 0 ? 'Vorherige Tafel' : 'Nächste Tafel', onclick: () => blaettere(i, r) }, s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: r < 0 ? 'M15.5 4C12 7 9 9.500 6.800 12.200 9.500 14.500 12.500 17 15 20.200' : 'M8.500 4C12 7 15 9.500 17.200 12.200 14.500 14.500 11.500 17 9 20.200' })));
   const zeile = (name, inhalt, art) => h('section', { class: art }, h('h2', null, name), paar.map((n, i) => h('div', { class: 'wert' + (i + 1) }, inhalt(n))));
   const eintrag = (n, feld) => T(A.vergleich.tafeln[n]?.[feld] || '[FEHLT: Angabe zu dieser Tafel]');
   function male() {
     const oben = seite.scrollTop;
     seite.replaceChildren(
       h('div', { class: 'paar' }, flaeche('wand'), h('h1', null, h('span', null, 'Damals '), h('span', null, 'und heute')),
-        paar.map((n, i) => h('div', { class: 'seite' + (i + 1) }, h('a', { class: 'platz', href: `#/tafel/${n}`, 'aria-label': `Tafel ${G[n].tafeljahr} ansehen` }, haengend(n)),
-          h('div', { class: 'jahrwahl', role: 'group', 'aria-label': i ? 'Rechte Tafel wählen' : 'Linke Tafel wählen' }, NUMMERN.map(m => h('button', { type: 'button', 'data-wahl': `${i}-${m}`, 'aria-pressed': String(m === n), 'aria-label': `Tafel ${G[m].tafeljahr}`, onclick: () => waehle(i, m) }, h('span', { class: m === n ? 'stift' : '' }, G[m].tafeljahr.replace(/\D/g, '')))))))),
+        paar.map((n, i) => h('div', { class: 'seite' + (i + 1) }, h('a', { class: 'platz', href: `#/tafel/${n}`, 'aria-label': `${kriegUndTafel(n)}, ${tafelVon(n)} ansehen` }, haengend(n)),
+          h('div', { class: 'paarwahl', role: 'group', 'aria-label': i ? 'Rechte Tafel wählen' : 'Linke Tafel wählen' }, pfeil(i, -1), h('p', null, h('strong', null, krieg(n).name), h('span', null, `${krieg(n).zeit}, `, h('span', { class: 'errichtet' }, tafelVon(n)))), pfeil(i, 1))))),
       h('div', { class: 'gegenueber' },
         zeile('So spricht die Tafel', n => { const t = inschrift(n); return fehlt(t) ? T(t) : [h('span', { class: `schrift s${n}` }, worte(n)), A.inschriften.find(i => i.tafel === n).uebersetzung && h('span', { class: 'von' }, A.inschriften.find(i => i.tafel === n).uebersetzung)]; }, 'spruch'),
         zeile('Wen nennt sie?', n => eintrag(n, 'namen')),
@@ -409,13 +470,13 @@ function rundgang(n = 1) {
   const g = G[n], letzte = n === 7, weg = A.rundgang?.wege?.[n];
   const text = !fehlt(g.kurztext) ? absaetze(g.kurztext) : [absaetze(G[7].wasFehltJeTafel[n]), h('p', { class: 'von' }, 'Geschrieben von Gruppe 7')];
   return buehnenseite(g, {
-    vorTitel: `Station ${n} von 7`, titel: letzte ? 'Leerstellen' : `${g.tafeljahr} – ${g.kurztitel}`,
+    vorTitel: `Station ${n} von 7`, titel: letzte ? 'Leerstellen' : `${kriegUndTafel(n)} – ${tafelVon(n)}`,
     untertitel: weg, kurztext: text, frage: letzte ? g.frage.slice(0, 1) : g.frage, frageTitel: 'Frage zum Weitergehen',
     ohneFoto: letzte ? '[FEHLT: Foto mit Bildnachweis]' : '[FEHLT: Foto der Tafel mit vollständigem Bildnachweis]', abschnitte: [],
     fuss: () => h('nav', { class: 'schritte', 'aria-label': 'Rundgang' },
       n > 1 ? verweis(`#/rundgang/${n - 1}`, 'Zurück') : verweis('#/', 'Beenden'),
       h('span', { class: 'spur', 'aria-hidden': 'true' }, STATIONEN.map(i => h('i', { class: i < n ? 'war' : i === n ? 'ist' : '' }))),
-      letzte ? verweis('#/vergleich', 'Damals und heute') : verweis(`#/rundgang/${n + 1}`, n === 6 ? 'Weiter: Leerstellen' : `Weiter: ${G[n + 1].tafeljahr}`))
+      letzte ? verweis('#/vergleich', 'Damals und heute') : verweis(`#/rundgang/${n + 1}`, n === 6 ? 'Weiter: Leerstellen' : `Weiter: ${gruppe(n).includes(n + 1) ? tafelVon(n + 1) : krieg(n + 1).kurz}`))
   });
 }
 
@@ -424,10 +485,10 @@ function inschriften() {
   return h('article', { class: 'inschriftenseite' }, flaeche('inschriften'),
     h('div', { class: 'rolle' }, h('header', null, h('h1', null, 'Inschriften'), h('p', null, 'So sprechen die Tafeln von den Toten. Die Buchstaben sind den Tafeln nachempfunden.')),
       h('ol', null, A.inschriften.map(i => h('li', null, h('a', { href: `#/tafel/${i.tafel}` },
-        h('span', { class: 'jahr' }, G[i.tafel].tafeljahr),
+        h('span', { class: 'jahr' }, krieg(i.tafel).name, h('span', null, krieg(i.tafel).zeit)),
         h('span', { class: 'worte' }, fehlt(i.text) ? T(i.text) : [h('span', { class: `schrift s${i.tafel}` }, worte(i.tafel)),
           [1, 3, 4].includes(i.tafel) && h('span', { class: 'lesart' }, i.text), i.tafel === 6 && h('span', { class: 'lesart' }, 'Epheser 2,14'), i.uebersetzung && h('span', { class: 'lesart' }, i.uebersetzung)]),
-        h('span', { class: 'krieg' }, G[i.tafel].kurztitel, i.herkunft && h('span', { class: 'von' }, i.herkunft))))))));
+        h('span', { class: 'krieg' }, tafelVon(i.tafel), i.herkunft && h('span', { class: 'von' }, i.herkunft))))))));
 }
 
 function impressum() {
@@ -453,7 +514,7 @@ function einrichten() {
   };
   pruefe();
   const aufnahmen = h('ul', { class: 'aufnahmen' }, STATIONEN.map(n => { const a = G[n].hoerfassung; return h('li', null, h('span', null, `Gruppe ${n}: `, !a?.datei ? 'noch keine Aufnahme' : hoerbar(G[n]) ? 'für alle hörbar' : 'liegt vor, für Besucher unsichtbar'), a?.datei && hoerknopf(G[n], true)); }));
-  const wahl = [['/', 'Startseite'], ['/rundgang', 'Rundgang'], ...NUMMERN.map(n => [`/tafel/${n}`, `Tafel ${n}: ${G[n].kurztitel}`]), ['/leerstellen', 'Leerstellen'], ['/zeitstrahl', 'Zeitstrahl'], ['/karte', 'Karte'], ['/vergleich', 'Damals und heute'], ['/inschriften', 'Inschriften']];
+  const wahl = [['/', 'Startseite'], ['/rundgang', 'Rundgang'], ...NUMMERN.map(n => [`/tafel/${n}`, `${kriegUndTafel(n)}, ${tafelVon(n)}`]), ['/leerstellen', 'Leerstellen'], ['/zeitstrahl', 'Zeitstrahl'], ['/karte', 'Karte'], ['/vergleich', 'Damals und heute'], ['/inschriften', 'Inschriften']];
   return h('article', { class: 'textseite' }, h('h1', null, 'Dieses iPad einrichten'),
     h('p', null, 'Welche Seite soll dieses Gerät als Startansicht zeigen?'),
     h('div', { class: 'stationswahl' }, wahl.map(([p, t]) => h('button', { type: 'button', class: 'knopf', 'aria-pressed': String(p === station), onclick: () => { station = p; merke('station', p); location.hash = '#' + p; } }, t))),
@@ -496,7 +557,7 @@ function setzeSchrift(i) {
 const geladen = Date.now();
 let uhr, imRundgang = false;
 function ruecksprung() {
-  setzeSchrift(0); kartenansicht = null; paar = null;
+  setzeSchrift(0); paar = null;
   if (location.hash.slice(1) !== station) location.replace('#' + station); else zeige();
   if (Date.now() - geladen > 6 * 3600e3) location.reload(); /* holt neue Inhalte aus dem Speicher */
 }
@@ -513,7 +574,7 @@ async function los() {
   [A, KARTEN] = await Promise.all([lies('content/allgemein.json'), lies('content/karten.json')]);
   (await Promise.all([1, 2, 3, 4, 5, 6, 7].map(n => lies(`content/gruppe${n}.json`)))).forEach(g => { G[g.nummer] = g; });
   document.getElementById('navigation').append(
-    h('div', { class: 'ziffern' }, NUMMERN.map(n => h('a', { href: `#/tafel/${n}`, 'data-seite': `tafel/${n}`, 'aria-label': `Tafel ${G[n].tafeljahr}: ${G[n].kurztitel}` }, G[n].tafeljahr.replace(/\D/g, ''))),
+    h('div', { class: 'ziffern' }, NUMMERN.map(n => h('a', { href: `#/tafel/${n}`, 'data-seite': `tafel/${n}`, 'aria-label': `${kriegUndTafel(n)}, ${tafelVon(n)}` }, h('strong', null, krieg(n).kurz), h('span', null, tafelVon(n)))),
       h('a', { href: '#/leerstellen', 'data-seite': 'leerstellen', class: 'frei' }, 'Leerstellen')),
     ...NAVIGATION.map(([p, t]) => h('a', { href: `#/${p}`, 'data-seite': p }, t)));
   document.getElementById('schrift').addEventListener('click', () => setzeSchrift(stufe + 1));

@@ -230,5 +230,43 @@
       "6": "",
       "7": ""
     }
+  },
+  "kriegsnamen": {
+    "1": {
+      "kurz": "Erhebung 1848",
+      "name": "Schleswig-Holsteinische Erhebung",
+      "zeit": "1848–1851",
+      "tafel": "Tafel von 1865"
+    },
+    "2": {
+      "kurz": "Krieg 1870/71",
+      "name": "Deutsch-Französischer Krieg",
+      "zeit": "1870/71",
+      "tafel": "Tafeln ab 1874"
+    },
+    "3": {
+      "kurz": "Kolonialkriege",
+      "name": "Kolonialkriege in China und Namibia",
+      "zeit": "1900–1908",
+      "tafel": "Tafel um 1910"
+    },
+    "4": {
+      "kurz": "Erster Weltkrieg",
+      "name": "Erster Weltkrieg",
+      "zeit": "1914–1918",
+      "tafel": "Gedenkwand von 1921"
+    },
+    "5": {
+      "kurz": "Erster Weltkrieg",
+      "name": "Erster Weltkrieg",
+      "zeit": "1914–1918",
+      "tafel": "Tafel von 1925"
+    },
+    "6": {
+      "kurz": "Zweiter Weltkrieg",
+      "name": "Zweiter Weltkrieg",
+      "zeit": "1939–1945",
+      "tafel": "Tafel von 1988"
+    }
   }
 }

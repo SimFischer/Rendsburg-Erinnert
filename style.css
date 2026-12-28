@@ -34,12 +34,13 @@ main{min-height:0;min-width:0;height:100dvh}main>*{height:100%}
 .s6{text-transform:uppercase;letter-spacing:.05em;font-weight:500}
 
 /* Zifferntafel links, wie die Liedertafel in der Kirche */
-.kopf{position:relative;z-index:3;width:calc(9.4*var(--r));display:flex;flex-direction:column;background:var(--nacht);color:var(--creme);font-size:calc(1.2*var(--r));padding:env(safe-area-inset-top) 0 calc(.6*var(--r)) env(safe-area-inset-left);box-shadow:.2rem 0 1rem rgb(28 21 15/.4)}
+.kopf{position:relative;z-index:3;width:calc(11.6*var(--r));display:flex;flex-direction:column;background:var(--nacht);color:var(--creme);font-size:calc(1.2*var(--r));padding:env(safe-area-inset-top) 0 calc(.6*var(--r)) env(safe-area-inset-left);box-shadow:.2rem 0 1rem rgb(28 21 15/.4)}
 .marke{display:flex;align-items:center;min-height:calc(5.2*var(--r));padding:0 calc(1.1*var(--r));font-weight:600;font-size:calc(1.35*var(--r));line-height:1.08}
 #navigation{flex:1;display:flex;flex-direction:column;min-height:0}
 #navigation a{display:flex;align-items:center;min-height:max(48px,calc(3*var(--r)));padding:0 calc(1.1*var(--r))}
-.ziffern{margin-bottom:auto;padding:0 calc(.75*var(--r))}
-#navigation .ziffern a{justify-content:center;min-height:max(48px,calc(3.2*var(--r)));padding:0;margin-bottom:calc(.3*var(--r));font-size:calc(2*var(--r));font-weight:600;line-height:1;letter-spacing:.04em;font-feature-settings:"lnum","tnum";background:#2A2018;box-shadow:inset 0 2px 3px rgb(0 0 0/.55)}
+.ziffern{margin-bottom:auto;padding:0 calc(.5*var(--r))}
+#navigation .ziffern a{flex-direction:column;align-items:flex-start;justify-content:center;min-height:max(48px,calc(3.2*var(--r)));padding:0 calc(.6*var(--r));margin-bottom:calc(.3*var(--r));line-height:1.16;background:#2A2018;box-shadow:inset 0 2px 3px rgb(0 0 0/.55)}
+.ziffern strong{font-weight:600;font-size:calc(1.13*var(--r));white-space:nowrap}.ziffern a>span{font-size:calc(1.02*var(--r));font-style:italic;color:#D9CCB2;white-space:nowrap}#navigation .ziffern [aria-current]>span{color:var(--leise)}
 #navigation .ziffern a[aria-current]{background:var(--creme);color:var(--sepia);box-shadow:0 2px 3px rgb(0 0 0/.6)}
 #navigation .ziffern .frei{font-size:calc(1.12*var(--r));font-weight:400;font-style:italic;letter-spacing:0;background:#120D08;color:#D9CCB2}
 #navigation>a[aria-current]{background:var(--creme);color:var(--sepia)}
@@ -51,18 +52,21 @@ main{min-height:0;min-width:0;height:100dvh}main>*{height:100%}
 [data-seite=start] .marke,[data-seite=start] .ziffern{display:none}[data-seite=start] #navigation{flex-direction:row}
 [data-seite=start] .kopf :focus-visible{outline-color:var(--rot)}
 
+.errichtet{font-style:italic;color:var(--rot);font-weight:400}
+.kriegswahl{display:flex;flex-wrap:wrap;gap:0 2rem}.kriegswahl a{display:flex;align-items:center;min-height:max(48px,3rem);min-width:48px;line-height:1.2;font-feature-settings:"lnum";white-space:nowrap}.kriegswahl [aria-current]{font-weight:600}
+
 /* Start: die Kirchenwand */
 .start{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
 .auftakt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3.4rem;align-items:end;padding:2.1rem 2.4rem 0}
 .auftakt h1{font-size:4.7rem;line-height:.92;font-weight:700;width:min-content;letter-spacing:-.01em}
 .einleitung{padding:3.4rem 0 .1rem;max-width:38rem}.einleitung p{margin:0}.einleitung .unter{font-size:1.7rem;line-height:1.2;margin-bottom:.35rem}.einleitung .unter span{display:block}
-.wand{position:relative;display:grid;grid-template-columns:1.95fr .95fr 1.18fr 1.18fr 1.04fr 1.4fr 1.08fr;gap:1.35rem;padding:0 2.2rem 1.2rem;min-height:0}
+.wand{position:relative;display:grid;grid-template-columns:1.8fr 1.12fr 1.18fr 1.18fr 1.04fr 1.36fr 1.02fr;gap:1.35rem;padding:0 2.2rem 1.2rem;min-height:0}
 .wand li{min-height:0;min-width:0}.wand a{height:100%;display:grid;grid-template-rows:minmax(0,1fr) 9.2rem;gap:1.1rem}
 .platz{position:relative;display:grid;place-items:end center;min-height:0}
 .tafelfoto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(.25rem .4rem .35rem rgb(43 33 24/.5))}
 .w7 .flaeche{inset:auto;position:relative;object-fit:contain;max-height:78%;width:auto;height:auto}
-.schild{line-height:1.22;font-size:1.125rem;overflow-wrap:normal}.schild strong{display:block;font-size:1.75rem;line-height:1.1;font-weight:600;font-feature-settings:"lnum";white-space:nowrap}
-.grosseschrift .schild{font-size:calc(1.2*var(--r))}.grosseschrift .schild strong{font-size:min(1.75rem,2.1vw)}
+.schild{line-height:1.22;font-size:1.125rem;overflow-wrap:normal}.schild>*{display:block}.schild strong{font-size:1.125rem;line-height:1.14;font-weight:600;margin-bottom:.15rem}
+.grosseschrift .schild{font-size:calc(1.2*var(--r))}.grosseschrift .schild strong{font-size:calc(1.24*var(--r))}
 .brett{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:var(--form,.62);max-height:100%;container-type:inline-size;text-align:center;background:#D9CDB3;border:.45rem solid #1d1812;box-shadow:.3rem .5rem .6rem rgb(43 33 24/.45)}
 .brett .flaeche{filter:brightness(1.12)}.brett .schrift{position:relative;font-size:12cqw;line-height:1.2;padding:0 7cqw}
 .b2{--form:.66}.b2 .flaeche{object-position:100% 50%}
@@ -105,8 +109,9 @@ main{min-height:0;min-width:0;height:100dvh}main>*{height:100%}
 figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-top:.5rem}
 
 /* Zeitstrahl: Schwarz ist Krieg, Rot die Zeit bis zur Erinnerung */
-.zeitseite{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.zeitseite>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.5rem;padding:1.7rem 2.4rem .6rem}.rechts{margin-left:auto;display:flex;gap:2rem}.zeitseite .unter{margin:0}
+.zeitseite{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.zeitseite>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.5rem;padding:1.7rem 2.4rem .6rem}.rechts{margin-left:auto;display:flex;gap:2rem}.zeitseite .unter{margin:0}.zeitseite .kriegswahl{flex-basis:100%;flex-wrap:nowrap;gap:.35rem;margin:.5rem 0 .4rem}
+.zeitseite .kriegswahl a{flex:1 0 auto;justify-content:center;padding:0 .8rem;background:#E5DAC1;font-size:1.2rem}.zeitseite .kriegswahl [aria-current]{background:var(--sepia);color:var(--creme)}.zeitseite .kriegswahl .stift{background:none;padding:0}
 .kriegszeit,.kriegsname,.dazwischen,.marke2,.spaeter,.zeitpunkt{position:absolute;white-space:nowrap}
 .kriegszeit{background:var(--sepia);min-width:4px;transform-origin:0 50%}
 .dazwischen{background:var(--strich) 0 50%/100% .6rem no-repeat;height:.6rem}
@@ -116,21 +121,20 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
 @keyframes fallen{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2px 0)}}
 @keyframes kommen{from{opacity:0}to{opacity:1}}
 .zeilenbild{position:relative;margin:0 2.4rem 1rem;padding-bottom:2.2rem;min-height:0}
-.raster{position:absolute;inset:0 0 0 8.4rem}.raster span{position:absolute;top:0;bottom:0;display:flex;align-items:end;transform:translateX(-50%);font-size:1.125rem;line-height:1.6;font-feature-settings:"lnum"}
+.raster{position:absolute;inset:0 0 0 11rem}.raster span{position:absolute;top:0;bottom:0;display:flex;align-items:end;transform:translateX(-50%);font-size:1.125rem;line-height:1.6;font-feature-settings:"lnum"}
 .raster span::before{content:"";position:absolute;left:50%;top:0;bottom:2.2rem;width:2px;margin-left:-1px;background:#E6DBC3}.raster .heute{transform:translateX(-100%);font-style:italic}.raster .heute::before{left:100%}
 .zeilenbild ol{position:relative;height:100%;display:grid;grid-template-rows:repeat(6,minmax(3.6rem,1fr))}
-.zeilenbild li a{height:100%;display:grid;grid-template-columns:8.4rem minmax(0,1fr);align-items:center}
-.zeilenbild strong{font-size:1.85rem;line-height:1;font-weight:600;font-feature-settings:"lnum"}
+.zeilenbild li a{height:100%;display:grid;grid-template-columns:11rem minmax(0,1fr);align-items:center}
+.kriegsspalte{line-height:1.25}.kriegsspalte>*{display:block}.kriegsspalte strong{font-size:1.2rem;font-weight:600;line-height:1.3}.kriegsspalte .stift{-webkit-box-decoration-break:slice;box-decoration-break:slice;padding-bottom:.1em}
 .bahn{position:relative;height:3.6rem}.bahn .kriegszeit{top:.5rem;height:1.1rem;animation:wachsen .5s calc(var(--i)*.28s) both}
-.bahn .kriegsname{top:1.85rem;font-size:1.125rem;line-height:1.3;animation:kommen .5s calc(var(--i)*.28s + .2s) both}
-.bahn .kriegsname.links{top:.05rem;padding-right:.5rem;text-align:right}.links span{display:block}
 .bahn .dazwischen{top:.76rem;animation:wachsen .8s calc(var(--i)*.28s + .45s) both}
 .bahn .marke2{top:.3rem;margin-left:-.31rem;animation:kommen .3s calc(var(--i)*.28s + 1.15s) both}
-.bahn .spaeter{top:.22rem;margin-left:.8rem;font-size:1.3rem;line-height:1.3;animation:kommen .5s calc(var(--i)*.28s + 1.2s) both}
+.bahn .spaeter b{display:block;font-weight:600;font-style:normal}.bahn .spaeter{top:.05rem;margin-left:.8rem;font-size:1.2rem;line-height:1.3;animation:kommen .5s calc(var(--i)*.28s + 1.2s) both}
 .nahbild{min-height:0;overflow:auto hidden;padding:0 2.4rem;scrollbar-width:none}.nahbreite{height:100%;min-width:calc(var(--n)*9rem);display:grid;grid-template-rows:9.4rem 5rem minmax(0,1fr)}
 .nahachse{position:relative}.nahachse .kriegszeit{top:7.2rem;height:1.3rem;animation:wachsen .7s both}.nahachse .kriegsname{top:3.6rem;white-space:normal;font-size:1.2rem;line-height:1.2;font-weight:600;height:3.2rem;display:flex;flex-direction:column;justify-content:end;animation:kommen .5s .2s both}.nahachse .kriegsname span{font-weight:400}
 .nahachse .dazwischen{top:7.55rem;animation:wachsen .9s .6s both}.nahachse .spaeter{top:5.3rem;text-align:center;font-size:1.35rem;animation:kommen .5s 1.2s both}
-.nahachse .marke2{left:97%;top:6.7rem;height:2.3rem;width:1rem;animation:kommen .4s 1.4s both}.nahachse strong{position:absolute;right:0;top:2.7rem;font-size:2rem;line-height:1;font-feature-settings:"lnum";animation:kommen .4s 1.4s both}
+.nahachse .marke2{top:6.7rem;height:2.3rem;width:1rem;animation:kommen .4s 1.4s both}.nahachse strong span{display:block;font-size:1.2rem;font-weight:400;font-style:italic;color:var(--rot);line-height:1.2}.nahachse strong{position:absolute;top:1.5rem;transform:translateX(-50%);white-space:nowrap;font-size:2rem;line-height:1;text-align:center;font-feature-settings:"lnum";animation:kommen .4s 1.4s both}
+.nahachse .letzte{right:0;transform:none;text-align:right}
 .zeitpunkt{top:7.85rem;width:1.1rem;height:1.1rem;margin:-.55rem 0 0 -.55rem;border-radius:50%;background:var(--creme);border:3px solid var(--sepia);animation:kommen .3s calc(.7s + var(--i)*.22s) both}
 .zeitpunkt.aktiv{background:var(--rot);border-color:var(--creme);box-shadow:0 0 0 3px var(--rot)}
 .faeden{width:100%;height:100%;overflow:visible;margin-top:-.85rem;fill:none;stroke:var(--sepia);stroke-width:1.6}.faeden path{animation:fallen .5s calc(.75s + var(--i)*.22s) both}.faeden .aktiv{stroke:var(--rot);stroke-width:4}
@@ -143,11 +147,10 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
 
 /* Karte */
 .kartenseite{position:relative;background:#C9BC9F;overflow:hidden}
-.kartenrahmen{position:absolute;inset:0 23rem 0 0;overflow:hidden}.kartenrahmen>svg{position:absolute;inset:0;width:100%;height:100%}
-.ebene{transform-origin:0 0}.ebene path{vector-effect:non-scaling-stroke}
+.kartenrahmen{position:absolute;inset:0 23rem 0 0;overflow:hidden;touch-action:none;cursor:grab}.kartenrahmen:active{cursor:grabbing}.kartenrahmen>svg{position:absolute;left:-50%;top:-50%;width:200%;height:200%;will-change:transform}
+.ebene path{vector-effect:non-scaling-stroke}
 .landflaeche{fill:#EFE6D0;stroke:#5C4D3F;stroke-width:1.3;stroke-linejoin:round}.grenze{fill:none;stroke:#A3947A;stroke-width:1}
-.fahrt .ebene{transition:transform .9s cubic-bezier(.4,0,.2,1)}.fahrt .ort{transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1)}.fahrt .ortsname{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .4s}
-.ort{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px}
+.ort{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px}
 .ortspunkt{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sepia);box-shadow:0 0 0 2px #EFE6D0}
 .ortsname{position:absolute;left:50%;top:50%;padding:.05rem .25rem;white-space:nowrap;font-size:1.3rem;line-height:1.25;font-weight:600;text-shadow:0 0 3px #EFE6D0,0 0 3px #EFE6D0,0 0 5px #EFE6D0,0 0 5px #EFE6D0}
 .ort .kreis{position:absolute;inset:0;opacity:0}.ort[aria-pressed=true]{z-index:2}.ort[aria-pressed=true] .kreis{opacity:1}.ort[aria-pressed=true] .ortspunkt{background:var(--rot)}.ort[aria-pressed=true] .ortsname{color:var(--rot)}
@@ -156,11 +159,10 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
 .gebiet .ortspunkt{width:var(--gebiet);height:calc(var(--gebiet)*.9);margin:calc(var(--gebiet)*-.45) 0 0 calc(var(--gebiet)*-.5);background:repeating-linear-gradient(135deg,rgb(43 33 24/.35) 0 2px,transparent 2px 9px)!important;box-shadow:none}.gebiet .kreis{display:none}.gebiet[aria-pressed=true] .ortspunkt{background:repeating-linear-gradient(135deg,rgb(139 46 36/.6) 0 3px,transparent 3px 9px)!important}
 .verdeckt{opacity:0}
 .kartenblatt{position:absolute;right:0;top:0;bottom:0;width:23rem;background:var(--creme);padding:1.7rem 1.8rem 1rem;display:flex;flex-direction:column}
-.umschalter{display:flex;justify-content:space-between;margin-top:.5rem}.umschalter button{min-height:52px;min-width:48px;font-size:1.2rem;line-height:1.35}
-.auswahl{display:grid;grid-template-columns:repeat(4,1fr);margin:.2rem 0 .6rem}
-.auswahl a{display:flex;align-items:center;min-height:48px;font-size:1.25rem;line-height:1;white-space:nowrap;font-feature-settings:"lnum"}
+.kartenknoepfe{position:absolute;z-index:3;left:1.2rem;bottom:1.2rem;display:flex;background:var(--creme);box-shadow:.1rem .2rem .5rem rgb(43 33 24/.35);cursor:auto;touch-action:manipulation}.kartenknoepfe button{min-height:max(52px,3.2rem);min-width:max(52px,3.2rem);padding:0 .9rem;font-size:1.2rem;white-space:nowrap}.lupe,.pfeil{display:grid;place-items:center}.lupe{border-left:1px solid #D9CCB2}.lupe svg,.pfeil svg{width:1.6rem;fill:none;stroke:var(--rot);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kartenblatt .kriegswahl{display:grid;grid-template-columns:1.25fr 1fr;gap:0 .6rem;margin:.3rem 0 .6rem;font-size:1.2rem}
 .orte{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
-.orte li{margin-bottom:1rem}.orte li p{margin:0}
+.orte li{margin-bottom:1rem}.orte h2{font:italic 400 1.2rem/1.3 Vollkorn,Georgia,serif;color:var(--rot);margin-bottom:.2rem}.orte li p{margin:0}
 .orte button{display:grid;width:100%;min-height:48px}.orte .was{font-size:1.45rem;font-weight:600;line-height:1.2}.orte .datum{font-style:italic;margin:0 0 .25rem}.orte .worum{line-height:1.36;font-size:1.2rem}.orte button .von{font-size:1.125rem}
 .orte button[aria-pressed=true] .was{color:var(--rot)}.kartenblatt>.von{margin:.7rem 0 0}
 
@@ -169,7 +171,7 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
 .inschriftenseite>.flaeche{opacity:.85}.rolle{position:relative;height:100%;overflow-y:auto;scrollbar-width:none;padding:2.4rem 3.4rem 4rem}
 .rolle header p{margin:.4rem 0 0;font-size:1.3rem}
 .rolle li a{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 13rem;gap:2rem;align-items:baseline;padding:2.6rem 0 0}
-.rolle .jahr{font-size:1.9rem;font-weight:600;line-height:1;font-feature-settings:"lnum"}
+.rolle .jahr{font-size:1.3rem;font-weight:600;line-height:1.2}.rolle .jahr span{display:block;font-weight:400}
 .worte .schrift{font-size:3rem;line-height:1.16;color:#E6D3A3}.worte .s1{font-size:3.2rem}.worte .s5{font-style:italic}.worte .s6{font-size:2.9rem}
 .lesart{display:block;font-size:1.3rem;line-height:1.35;margin-top:.7rem}
 .rolle .krieg{font-size:1.125rem;line-height:1.3}.rolle .von{display:block;color:#D9CCB2;margin-top:.3rem}
@@ -181,7 +183,7 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
 .paar{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);padding:1.5rem 2.4rem .3rem;gap:.8rem 9rem}
 .paar h1{position:absolute;left:50%;top:1.9rem;transform:translateX(-50%);width:min-content;text-align:center;white-space:nowrap}.paar h1 span{display:block}.paar>div{position:relative;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.5rem}
 .paar .brett{width:auto;height:100%;border-width:.5rem}
-.jahrwahl{display:flex;justify-content:space-between}.jahrwahl button{min-width:48px;min-height:50px;font-size:1.3rem;font-feature-settings:"lnum"}.jahrwahl [aria-pressed=true]{font-weight:700}
+.paarwahl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:center}.paarwahl p{margin:0;line-height:1.2;font-size:1.15rem}.paarwahl strong{display:block;font-weight:600;font-size:1.3rem}.pfeil{min-width:52px;min-height:56px}
 .gegenueber{padding:.7rem 2.4rem 1.3rem;text-align:center}.gegenueber section{display:grid;grid-template-columns:1fr 9rem 1fr;align-items:center;margin-bottom:.9rem;line-height:1.3}
 .wert1{order:-1}.gegenueber h2{font:italic 400 1.2rem/1.4 Vollkorn,Georgia,serif;color:var(--rot)}
 .spruch>div{display:grid;align-content:center}.spruch .schrift{font-size:1.75rem;line-height:1.14}.spruch .s5{font-style:italic}.abstand>div{font-weight:600;font-size:1.45rem}
@@ -201,6 +203,10 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
 .textseite li{overflow-wrap:anywhere;margin-bottom:.4rem}
 .stationswahl{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 
+.grosseschrift .zeitseite .kriegswahl{gap:calc(.3*var(--r))}.grosseschrift .zeitseite .kriegswahl a{font-size:calc(1.24*var(--r));padding:0 calc(.35*var(--r))}
+.grosseschrift .nahbreite{min-width:calc(var(--n)*7.4rem)}.grosseschrift .ereignisse button{font-size:calc(1.45*var(--r));padding-right:.3rem;-webkit-hyphens:auto;hyphens:auto}.grosseschrift .ereignisse button span{font-size:inherit}
+.grosseschrift .kriegsspalte{font-size:calc(1.3*var(--r))}.grosseschrift .kriegsspalte strong{font-size:calc(1.24*var(--r));line-height:1.22}.grosseschrift .kartenknoepfe{left:.5rem}.grosseschrift .kartenknoepfe button{font-size:calc(1.3*var(--r));padding:0 calc(.6*var(--r))}
+.grosseschrift .rolle .jahr{font-size:calc(1.36*var(--r))}.grosseschrift .rechts{gap:0 1.4rem;flex-wrap:wrap}
 .grosseschrift .wand a{grid-template-rows:minmax(0,1fr) calc(9.6*var(--r))}.grosseschrift .einleitung{padding-top:calc(3.9*var(--r))}
 .grosseschrift .worte .schrift{font-size:calc(3.1*var(--r))}.grosseschrift .rolle li a{grid-template-columns:7rem minmax(0,1fr) 11rem;gap:1.4rem}
 
@@ -223,8 +229,8 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
  .wand{grid-template-columns:1fr 1fr;gap:1.6rem 1.4rem;padding:1.4rem 1.2rem 2rem}.wand a,.grosseschrift .wand a{height:auto;grid-template-rows:15rem auto}.brett{width:auto;height:100%;max-width:100%}
  .buehne{padding:1.2rem}.foto img{max-height:70vh}.ohnefoto{height:26rem}.lesetext,.detail{overflow:visible;padding:1.6rem 1.2rem}.weiter{display:none}.blaettern{padding:0 1.2rem 1rem}
  .zeitseite>header{padding:1.4rem 1.2rem .4rem}.zeilenbild{margin:0 1.2rem 1rem;height:44rem;overflow-x:auto}.zeilenbild ol,.raster{min-width:46rem}.nahbild{padding:0 1.2rem}.nahbreite{height:auto;grid-template-rows:9.4rem 5rem auto}
- .vergleichsseite{display:block}.paar{height:27rem;grid-template-rows:auto minmax(0,1fr);padding:1.4rem 1rem .3rem;gap:.6rem 1.2rem}.paar h1{position:relative;left:auto;top:auto;transform:none;width:auto;grid-column:1/-1}.paar h1 span{display:inline}.jahrwahl{flex-wrap:wrap;justify-content:center}.gegenueber{padding:.7rem 1.2rem 2rem}.gegenueber section{grid-template-columns:1fr 1fr;gap:0 1.2rem;align-items:start}.gegenueber h2{grid-column:1/-1}.wert1{order:0}.spruch .schrift{font-size:1.3rem}.schritte{padding:.6rem 1.2rem 1.2rem;gap:.8rem}
- .kartenrahmen{position:relative;inset:auto;height:95vw}.kartenblatt{position:static;width:auto}
+ .vergleichsseite{display:block}.paar{height:27rem;grid-template-rows:auto minmax(0,1fr);padding:1.4rem 1rem .3rem;gap:.6rem 1.2rem}.paar h1{position:relative;left:auto;top:auto;transform:none;width:auto;grid-column:1/-1}.paar h1 span{display:inline}.paarwahl p{font-size:1.125rem}.pfeil{min-width:48px}.gegenueber{padding:.7rem 1.2rem 2rem}.gegenueber section{grid-template-columns:1fr 1fr;gap:0 1.2rem;align-items:start}.gegenueber h2{grid-column:1/-1}.wert1{order:0}.spruch .schrift{font-size:1.3rem}.schritte{padding:.6rem 1.2rem 1.2rem;gap:.8rem}
+ .kartenrahmen{position:relative;inset:auto;height:110vw;touch-action:pan-y}.kartenknoepfe{left:.5rem;bottom:.5rem}.kartenknoepfe button{padding:0 .5rem;font-size:1.125rem}.zeitseite .kriegswahl{flex-wrap:nowrap;overflow-x:auto}.kartenblatt{position:static;width:auto}
  .rolle{padding:1.6rem 1.2rem 3rem}.rolle li a,.grosseschrift .rolle li a{grid-template-columns:1fr;gap:.6rem}.worte .schrift.schrift{font-size:2.1rem}
  .textseite{padding:1.6rem 1.2rem 3rem}.stationswahl{grid-template-columns:1fr}
 }

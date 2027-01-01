@@ -2,33 +2,216 @@
   "nummer": 2,
   "kurztitel": "Deutsch-Französischer Krieg 1870/71",
   "tafeljahr": "ab 1874",
-  "titel": "[FEHLT: Titel der Tafelseite]",
+  "titel": "Gedenken an den Deutsch-Französischen Krieg",
   "untertitel": "",
-  "kurztext": "[FEHLT: Kurztext]",
+  "kurztext": "Der Deutsch-Französische Krieg fand von 1870 bis 1871 statt. Preußen und die deutschen Staaten kämpften gegen Frankreich. Die Preußen wollten die deutschen Staaten vereinen. Frankreich wollte eine Übermacht der Preußen verhindern. Nach dem Sieg über Frankreich wurde am 18. Januar 1871 das Deutsche Kaiserreich gegründet. Der Krieg brachte vielen Menschen Leid. Soldaten starben, Familien gingen kaputt. Gedenktafeln wie die in Rendsburg erinnern an die gefallenen Soldaten und zeigen, wie man früher über Krieg und Tod dachte.",
   "mehrWissen": [
-    "[FEHLT: Mehr wissen]"
+    "Diese Gedenktafel erinnert an die gefallenen und vermissten Soldaten des 1. Bataillons des Holsteinischen Infanterie-Regiments Nr. 85 im Deutsch-Französischen Krieg 1870/71.",
+    "Der Krieg begann im Juli des Jahres 1870. Der Auslöser von diesem Krieg war ein diplomatischer Streit um die spanische Thronfolge zwischen Frankreich und Preußen. Die Spannungen zwischen Preußen und Frankreich nahmen immer weiter zu, weshalb der damalige preußische Ministerpräsident Otto von Bismarck die „Emser Depesche“ gezielt und stark gekürzt nutzte, um Frankreich so zu provozieren, dass es den Krieg erklärte. Bismarcks politisches Ziel dabei war, die deutschen Staaten gegen einen gemeinsamen äußeren Feind zu einen. Diese Einigung sollte unter der Führung Preußens geschehen.",
+    "Unser Schleswig-Holstein war dabei seit 1866 preußisch. Soldaten aus dem Norden (u. a. Rendsburg) kämpften deshalb unter einem preußischen Kommando, wobei wichtige Schauplätze dabei waren, wie Gravelotte-St. Privat und Metz.",
+    "Nachdem die deutschen Truppen den Sieg des Krieges einfahren konnten, wurde 1871 im Spiegelsaal von Versailles das Deutsche Kaiserreich ausgerufen. Für Frankreich hatte dies auch starke Folgen. Sie mussten sowohl Elsass-Lothringen abtreten als auch hohe Reparationszahlungen leisten. Strenge Friedensbedingungen hinterließen für Frankreich tiefe Demütigungen, wodurch die sogenannte „Erbfeindschaft“ zwischen den beiden Ländern entstand. Diese langfristigen Spannungen hielten bis zum 1. Weltkrieg an.",
+    "Die deutschen Staaten werden größtenteils zu einem Kaiserreich vereint. Deutschland gewinnt in Europa an Macht. Frankreich verliert Elsass und Teile Lothringens. Es entsteht eine langjährige Feindschaft zwischen beiden Ländern.",
+    "Gedenktafeln wie diese entstanden nach Kriegsende in Kirchen, Schulen, Kasernen und in Rathäusern, um den Gefallenen zu gedenken. Inschriften wie „Heldentod“ und „dankbar König und Vaterland“ sowie ein Eisernes Kreuz und die an den Seiten verlaufenden Lorbeergirlanden stellen dadurch nicht nur ein bloßes Leid dar, sondern sollen den Tod als ein ehrenhaftes und ruhmreiches Opfer darstellen. Die gesamte Liste zeigt insgesamt 127 Gefallene, welche nach Rang und Kompanie angeordnet sind."
   ],
-  "details": [],
-  "zeitstrahl": [],
-  "karte": [],
+  "details": [
+    {
+      "name": "Kreuz",
+      "lage": "Oben in der Mitte",
+      "erklaerung": "Das ehrende Gedenken an gefallene Soldaten, militärische Pflichterfüllung und die Ehrung des Dienstes.",
+      "x": 52.7,
+      "y": 7
+    },
+    {
+      "name": "Sträucher",
+      "lage": "An beiden Seiten",
+      "erklaerung": "Symbolisieren Ruhm, Ehre und Unsterblichkeit. Gezogen wird dies aus der Antike, da früher auch schon die höchste Anerkennung so dargestellt worden ist.",
+      "x": 11.8,
+      "y": 20
+    },
+    {
+      "name": "Kursivschrift",
+      "lage": "Über und in der Namensliste",
+      "erklaerung": "Früher war sie gängiger, dient hier aber auch der Verschönerung und Verzierung.",
+      "x": 50.5,
+      "y": 39.8
+    }
+  ],
+  "zeitstrahl": [
+    {
+      "datum": "13. Juli 1870",
+      "von": 1870.53,
+      "bis": null,
+      "titel": "Streit zwischen Preußen und Frankreich",
+      "text": "Bismarck veröffentlicht eine Nachricht, die Frankreich provoziert."
+    },
+    {
+      "datum": "19. Juli 1870",
+      "von": 1870.55,
+      "bis": null,
+      "titel": "Kriegsbeginn",
+      "text": "Frankreich erklärt Preußen den Krieg. Die süddeutschen Staaten unterstützen Preußen."
+    },
+    {
+      "datum": "1. bis 2. September 1870",
+      "von": 1870.67,
+      "bis": null,
+      "titel": "Schlacht bei Sedan",
+      "text": "Frankreich verliert die Schlacht. Kaiser Napoleon III. wird gefangen genommen."
+    },
+    {
+      "datum": "4. September 1870",
+      "von": 1870.68,
+      "bis": null,
+      "titel": "Ende des französischen Kaiserreichs",
+      "text": "Frankreich wird zu einer Republik."
+    },
+    {
+      "datum": "19. September 1870",
+      "von": 1870.72,
+      "bis": null,
+      "titel": "Belagerung von Paris",
+      "text": "Deutsche Truppen umzingeln die französische Hauptstadt."
+    },
+    {
+      "datum": "18. Januar 1871",
+      "von": 1871.05,
+      "bis": null,
+      "titel": "Gründung des Deutschen Kaiserreichs",
+      "text": "Wilhelm I. wird im Schloss Versailles zum Deutschen Kaiser ausgerufen."
+    },
+    {
+      "datum": "28. Januar 1871",
+      "von": 1871.08,
+      "bis": null,
+      "titel": "Waffenstillstand",
+      "text": "Die Kämpfe werden größtenteils eingestellt."
+    },
+    {
+      "datum": "10. Mai 1871",
+      "von": 1871.36,
+      "bis": null,
+      "titel": "Friedensvertrag",
+      "text": "Der Krieg endet offiziell. Frankreich muss Gebiete an Deutschland abgeben und fünf Milliarden Francs zahlen."
+    }
+  ],
+  "karte": [
+    {
+      "ort": "Bad Ems",
+      "schild": "Bad Ems",
+      "datum": "13. Juli 1870",
+      "breite": 50.335,
+      "laenge": 7.711,
+      "ansicht": "welt",
+      "text": "Bismarck veröffentlicht eine Nachricht, die Frankreich provoziert.",
+      "herkunft": "Text der Gruppe 2",
+      "hintergrund": {
+        "text": [
+          "In Bad Ems verlangte der französische Botschafter vom preußischen König Wilhelm I., dass auch künftig kein Hohenzoller den spanischen Thron besteigen dürfe. Der König lehnte ab und ließ Bismarck in Berlin telegrafisch davon berichten.",
+          "Bismarck kürzte den Bericht und gab ihn noch am selben Tag an die Presse. In dieser Fassung klang er für Frankreich wie eine Beleidigung. Sechs Tage später erklärte Frankreich den Krieg."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Chronik 1870."
+      }
+    },
+    {
+      "ort": "Sedan",
+      "schild": "Sedan",
+      "datum": "1. bis 2. September 1870",
+      "breite": 49.702,
+      "laenge": 4.94,
+      "ansicht": "welt",
+      "text": "Frankreich verliert die Schlacht. Kaiser Napoleon III. wird gefangen genommen.",
+      "herkunft": "Text der Gruppe 2",
+      "hintergrund": {
+        "text": [
+          "Deutsche Truppen schlossen die französische Armee bei Sedan ein. Mit der Kapitulation gerieten rund 100.000 französische Soldaten in Gefangenschaft, auch der Kaiser. Zwei Tage später wurde in Paris die Republik ausgerufen. Sie setzte den Krieg fort.",
+          "In Deutschland wurde der 2. September danach als „Sedantag“ gefeiert. Er erinnerte jedes Jahr an den Sieg, nicht an das Leid der Toten."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Chronik 1870; Helmuth von Moltke: Geschichte des deutsch-französischen Krieges von 1870–71 (englische Ausgabe, Project Gutenberg); Bundeszentrale für politische Bildung: Versailles und der Deutsch-Französische Krieg von 1870/71 (Ulrich Pfeil)."
+      }
+    },
+    {
+      "ort": "Paris",
+      "schild": "Paris",
+      "datum": "19. September 1870",
+      "breite": 48.857,
+      "laenge": 2.352,
+      "ansicht": "welt",
+      "text": "Deutsche Truppen umzingeln die französische Hauptstadt.",
+      "herkunft": "Text der Gruppe 2",
+      "hintergrund": {
+        "text": [
+          "Mehr als vier Monate lang war Paris eingeschlossen. Der Innenminister Léon Gambetta verließ die Stadt im Oktober in einem Heißluftballon, um Hilfe von außen zu organisieren.",
+          "Am 28. Januar 1871 gab Paris auf, ein Waffenstillstand begann. Im März kam es in der Stadt zum Aufstand der Pariser Kommune. Französische Regierungstruppen schlugen ihn im Mai blutig nieder."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Chronik 1870 und Chronik 1871; Bundeszentrale für politische Bildung: Versailles und der Deutsch-Französische Krieg von 1870/71 (Ulrich Pfeil)."
+      }
+    },
+    {
+      "ort": "Versailles",
+      "schild": "Versailles",
+      "datum": "18. Januar 1871",
+      "breite": 48.805,
+      "laenge": 2.12,
+      "ansicht": "welt",
+      "text": "Wilhelm I. wird im Schloss Versailles zum Deutschen Kaiser ausgerufen.",
+      "herkunft": "Text der Gruppe 2",
+      "hintergrund": {
+        "text": [
+          "Das Schloss der französischen Könige war seit Oktober 1870 Hauptquartier der deutschen Armeen. Im Spiegelsaal wurde der preußische König Wilhelm I. zum Deutschen Kaiser ausgerufen, mitten im besiegten Nachbarland.",
+          "Viele Franzosen empfanden das als Demütigung. 1919 musste Deutschland im selben Saal den Friedensvertrag nach dem Ersten Weltkrieg unterzeichnen."
+        ],
+        "quelle": "Deutsches Historisches Museum, LeMO: Chronik 1871; Bundeszentrale für politische Bildung: Versailles und der Deutsch-Französische Krieg von 1870/71 (Ulrich Pfeil)."
+      }
+    }
+  ],
   "frage": [
-    "[FEHLT: Frage an die Besucher]"
+    "Inwiefern ist diese Gedenktafel für Sie fair?"
   ],
   "wasFehlt": "",
   "bilder": [
     {
-      "datei": "",
+      "datei": "tafel-1870-bataillon-1.webp",
       "rolle": "tafel",
-      "freigabe": false,
-      "unterschrift": "[FEHLT: Foto der Tafeln]",
-      "nachweis": "[FEHLT: Bildnachweis]"
+      "freigabe": true,
+      "unterschrift": "Gedenktafel für die Gefallenen und Vermissten des 1. Bataillons des Holsteinischen Infanterie-Regiments Nr. 85 im Krieg 1870/71, Christkirche Rendsburg.",
+      "nachweis": "Eigenes Foto. Gruppe 2, Geschichtskurs der Einführungsphase, Gymnasium Kronwerk Rendsburg."
+    },
+    {
+      "datei": "tafel-1870-bataillon-2.webp",
+      "rolle": "galerie",
+      "freigabe": true,
+      "unterschrift": "Gedenktafel für die Gefallenen und Vermissten des 2. Bataillons desselben Regiments, Christkirche Rendsburg.",
+      "nachweis": "Eigenes Foto. Gruppe 2, Geschichtskurs der Einführungsphase, Gymnasium Kronwerk Rendsburg."
+    },
+    {
+      "datei": "eisernes-kreuz-2.webp",
+      "rolle": "galerie",
+      "freigabe": true,
+      "unterschrift": "Detail einer Tafel: Eisernes Kreuz.",
+      "nachweis": "Eigenes Foto. Gruppe 2, Geschichtskurs der Einführungsphase, Gymnasium Kronwerk Rendsburg."
+    },
+    {
+      "datei": "lorbeer-2.webp",
+      "rolle": "galerie",
+      "freigabe": true,
+      "unterschrift": "Detail einer Tafel: herabhängende Lorbeerzweige.",
+      "nachweis": "Eigenes Foto. Gruppe 2, Geschichtskurs der Einführungsphase, Gymnasium Kronwerk Rendsburg."
     }
   ],
   "quellen": [
-    "[FEHLT: Quellen und Literatur]"
+    "Bundeszentrale für politische Bildung: 1870–1871 Deutsch-Französischer Krieg: https://www.bpb.de/shop/zeitschriften/apuz/reichsgruendung-2021/325047/versailles-und-der-deutsch-franzoesische-krieg-von-1870-71/ (28.12.2026)",
+    "[FEHLT: genaue Angabe zum „schulischen Text“, den die Gruppe im Unterricht bekommen hat]"
   ],
   "hoerfassung": {
     "datei": "",
     "freigabe": false
-  }
+  },
+  "mehrWissenUeberschriften": [
+    "Wem die Tafel gewidmet ist",
+    "Wie es zum Krieg kam",
+    "Soldaten aus dem Norden",
+    "Nach dem Sieg",
+    "Folgen auf einen Blick",
+    "Was die Tafel ausdrückt"
+  ]
 }

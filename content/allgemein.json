@@ -138,9 +138,9 @@
     },
     {
       "tafel": 2,
-      "text": "[FEHLT: Inschrift der Tafeln von 1870/71]",
+      "text": "„Die gefallenen Helden ehrt dankbar König und Vaterland. Es starben den Heldentod 1870/71.“",
       "uebersetzung": "",
-      "herkunft": ""
+      "herkunft": "Abgelesen vom Foto der Gruppe 2"
     },
     {
       "tafel": 3,
@@ -194,9 +194,9 @@
         "herkunft": "Vom Foto der Tafel abgelesen"
       },
       "2": {
-        "namen": "[FEHLT: Wen nennen die Tafeln?]",
-        "zeichen": "[FEHLT: Zeichen auf den Tafeln]",
-        "herkunft": ""
+        "namen": "Auf der Tafel des 1. Bataillons 127 Gefallene und 3 Vermisste, mit Dienstgrad und Kompanie",
+        "zeichen": "Eisernes Kreuz und Lorbeerzweige",
+        "herkunft": "Vom Foto der Tafel abgelesen"
       },
       "3": {
         "namen": "13 Soldaten, mit Dienstgrad, Einheit und Todesdatum",
@@ -251,7 +251,15 @@
       "kurz": "Krieg 1870/71",
       "name": "Deutsch-Französischer Krieg",
       "zeit": "1870/71",
-      "tafel": "Tafeln ab 1874"
+      "tafel": "Tafeln ab 1874",
+      "hintergrund": {
+        "frage": "Was kostete dieser Krieg?",
+        "text": [
+          "Die großen Schlachten fanden in Frankreich statt. Rund 139.000 französische und etwa 50.000 deutsche Soldaten starben.",
+          "Über 500.000 Franzosen gerieten in Kriegsgefangenschaft, 18.000 von ihnen starben in deutschen Lagern. Teile Frankreichs blieben auch nach dem Frieden von deutschen Truppen besetzt, als Pfand für die Zahlungen."
+        ],
+        "quelle": "Bundeszentrale für politische Bildung: Versailles und der Deutsch-Französische Krieg von 1870/71 (Ulrich Pfeil)."
+      }
     },
     "3": {
       "kurz": "Kolonialkriege",
@@ -279,6 +287,40 @@
     }
   },
   "kartenErgaenzungen": [
+    {
+      "tafel": 2,
+      "ort": "Metz, Gravelotte und St. Privat",
+      "schild": "Metz",
+      "datum": "18. August 1870",
+      "breite": 49.119,
+      "laenge": 6.176,
+      "ansicht": "welt",
+      "text": "Hier kämpfte auch das Regiment aus Rendsburg, an das die Tafeln erinnern.",
+      "hintergrund": {
+        "text": [
+          "Am 18. August 1870 griffen deutsche Truppen westlich von Metz bei Gravelotte und St. Privat an. Sie verloren über 20.000 Mann, die Franzosen etwa 13.000. Gemeint sind Tote, Verwundete und Vermisste. Zum beteiligten IX. Armeekorps gehörte das Holsteinische Infanterie-Regiment Nr. 85.",
+          "Die französische Armee zog sich in die Festung Metz zurück und wurde eingeschlossen. Am 27. Oktober ergab sie sich, rund 173.000 Soldaten gerieten in Gefangenschaft."
+        ],
+        "quelle": "Helmuth von Moltke: Geschichte des deutsch-französischen Krieges von 1870–71 (englische Ausgabe, Project Gutenberg); Deutsches Historisches Museum, LeMO: Chronik 1870."
+      }
+    },
+    {
+      "tafel": 2,
+      "ort": "Straßburg",
+      "schild": "Straßburg",
+      "datum": "28. September 1870",
+      "breite": 48.583,
+      "laenge": 7.745,
+      "ansicht": "welt",
+      "text": "Die Stadt wurde belagert und beschossen, bis sie sich ergab.",
+      "hintergrund": {
+        "text": [
+          "Deutsche Truppen beschossen nicht nur die Festung, sondern auch die Stadt. In der Nacht des 24. August 1870 verbrannten das Kunstmuseum und die Bibliothek mit unersetzlichen Büchern und Dokumenten.",
+          "Am 28. September ergab sich Straßburg. Nach dem Krieg musste Frankreich das Elsass an das Deutsche Reich abtreten. Seit 1918 gehört Straßburg wieder zu Frankreich, unterbrochen von der deutschen Besatzung im Zweiten Weltkrieg."
+        ],
+        "quelle": "Musées de la Ville de Strasbourg: Histoire d’un réseau exceptionnel; Archives d’Alsace: La guerre de 1870, Fiche 11 (Danielle Hartmann); Deutsches Historisches Museum, LeMO: Chronik 1871."
+      }
+    },
     {
       "tafel": 4,
       "ort": "Tannenberg in Ostpreußen (heute Stębark, Polen)",

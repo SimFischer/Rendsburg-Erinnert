@@ -54,7 +54,7 @@ const kriegswahl = (pfad, aktiv) => h('nav', { class: 'kriegswahl', 'aria-label'
 /* Stimmungsbilder aus bilder/gestaltung, eingetragen in allgemein.json unter "gestaltung" */
 const flaeche = name => { const d = A.gestaltung?.[name]; return d ? h('img', { class: `flaeche f-${name}`, src: `bilder/gestaltung/${d}`, alt: '', draggable: 'false', onerror: e => e.target.remove() }) : ''; };
 
-/* Schriften der Tafeln: 1865, um 1910 und 1921 gebrochen, 1988 römische Großbuchstaben. Klassen s1 bis s6 in style.css */
+/* Schriften der Tafeln: 1865, ab 1874, um 1910 und 1921 gebrochen, 1988 römische Großbuchstaben. Klassen s1 bis s6 in style.css */
 const inschrift = n => A.inschriften.find(i => i.tafel === n)?.text || '';
 const worte = n => inschrift(n).replace(/[„“]/g, '').replace(' (Epheser 2,14)', '');
 /* „Titel – Zusatz“ steht auf zwei Zeilen, ohne Strich */
@@ -223,7 +223,7 @@ function tafel(n) {
     vorTitel: [kriegUndTafel(n), ', ', h('span', { class: 'errichtet' }, tafelVon(n))],
     titel: fehlt(g.titel) ? g.kurztitel : g.titel, untertitel: fehlt(g.titel) ? T(g.titel) : g.untertitel,
     ohneFoto: '[FEHLT: Foto der Tafel mit vollständigem Bildnachweis]',
-    frage: g.frage, frageTitel: 'Frage an dich',
+    frage: g.frage, frageTitel: g.frage.some(f => / Sie\b/.test(f)) ? 'Frage an Sie' : 'Frage an dich',
     abschnitte: [
       ['Mehr wissen', () => [ueberschriften.length === g.mehrWissen.length || galerie.length ? klappen([...(ueberschriften.length === g.mehrWissen.length ? g.mehrWissen.map((t, i) => [ueberschriften[i], absaetze([t])]) : [['Hintergrund', absaetze(g.mehrWissen)]]), ...(galerie.length ? [['Bilder', galerie.map(b => h('figure', null, h('img', { src: `bilder/${b.datei}`, alt: b.unterschrift, draggable: 'false' }), h('figcaption', null, b.unterschrift, ' ', b.nachweis)))]] : [])]) : absaetze(g.mehrWissen), h('p', { class: 'verweise' }, verweis(`#/zeitstrahl/${n}`, 'Auf dem Zeitstrahl zeigen'), verweis(`#/karte/${n}`, 'Auf der Karte zeigen'))]],
       ['Was fehlt hier?', () => [h('p', { class: 'denkanstoss' }, A.denkanstoss), klappen([['Antwort der Gruppe 7', absaetze(fremd || '[FEHLT: Text der Gruppe 7]')], ...(g.wasFehlt ? [[`Antwort der Gruppe ${n}`, absaetze(g.wasFehlt)]] : [])])]],
@@ -286,7 +286,7 @@ function zeitDetail(n) {
   const marke = m => m === letzte ? 97 : x(jahre(m) + 1);
   return h('article', { class: 'zeitseite nahansicht' },
     h('header', null, h('h1', null, krieg(n).name), h('span', { class: 'rechts' }, tafeln.map(m => verweis(`#/tafel/${m}`, `${tafelVon(m)} ansehen`))), kriegswahl('zeitstrahl', n)),
-    h('div', { class: 'nahbild' }, h('div', { class: 'nahbreite', stil: { '--n': ev.length || 1 } },
+    h('div', { class: 'nahbild' }, h('div', { class: 'nahbreite' + (ev.length > 6 ? ' viele' : ''), stil: { '--n': ev.length || 1 } },
       h('div', { class: 'nahachse' },
         kriegeVon(n).map(k => [h('span', { class: 'kriegszeit', stil: { left: pz(x(k.von)), width: pz(x(k.bis + 1) - x(k.von)) } }), h('span', { class: 'kriegsname', stil: { left: pz(x(k.von)), 'max-width': pz(Math.max(x(k.bis + 1) - x(k.von), 24)) } }, k.name, h('span', null, `${k.von}–${k.bis}`))]),
         h('span', { class: 'dazwischen', stil: { left: pz(teil), width: pz(97 - teil) } }), h('span', { class: 'spaeter', stil: { left: pz(teil), width: pz(marke(erste) - teil) } }, spaeter(erste)),

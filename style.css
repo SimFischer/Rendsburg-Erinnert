@@ -30,7 +30,7 @@ main{min-height:0;min-width:0;height:100dvh}main>*{height:100%}
 
 /* Worte der Tafeln */
 .schrift{display:block;text-wrap:balance}
-.s1{font-family:Tafel1865,Vollkorn,serif}.s3{font-family:Tafel1910,Vollkorn,serif}.s4{font-family:Tafel1921,Vollkorn,serif}
+.s1{font-family:Tafel1865,Vollkorn,serif}.s2,.s3{font-family:Tafel1910,Vollkorn,serif}.s4{font-family:Tafel1921,Vollkorn,serif}
 .s6{text-transform:uppercase;letter-spacing:.05em;font-weight:500}
 
 /* Zifferntafel links, wie die Liedertafel in der Kirche */
@@ -147,7 +147,7 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
 .zeitpunkt{top:7.85rem;width:1.1rem;height:1.1rem;margin:-.55rem 0 0 -.55rem;border-radius:50%;background:var(--creme);border:3px solid var(--sepia);animation:kommen .3s calc(.7s + var(--i)*.22s) both}
 .zeitpunkt.aktiv{background:var(--rot);border-color:var(--creme);box-shadow:0 0 0 3px var(--rot)}
 .faeden{width:100%;height:100%;overflow:visible;margin-top:-.85rem;fill:none;stroke:var(--sepia);stroke-width:1.6}.faeden path{animation:fallen .5s calc(.75s + var(--i)*.22s) both}.faeden .aktiv{stroke:var(--rot);stroke-width:4}
-.ereignisse{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));min-height:0}
+.nahbreite.viele{min-width:calc(var(--n)*9.6rem)}.ereignisse{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));min-height:0}
 .ereignisse li{min-height:0;animation:kommen .5s calc(1s + var(--i)*.22s) both}
 .ereignisse button{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;scrollbar-width:none;padding:.2rem .8rem 1rem 0;hyphens:auto;-webkit-hyphens:auto}
 .ereignisse .datum{font-size:1.45rem;line-height:1.15;font-weight:600;font-feature-settings:"lnum";margin-bottom:.3rem}.ereignisse .was{font-style:italic;font-size:1.3rem;line-height:1.22;margin-bottom:.35rem}.ereignisse .worum{font-size:1.125rem;line-height:1.36}

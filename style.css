@@ -58,8 +58,8 @@ main{min-height:0;min-width:0;height:100dvh}main>*{height:100%}
 /* Start: die Kirchenwand */
 .start{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
 .auftakt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3.4rem;align-items:end;padding:2.1rem 2.4rem 0}
-.auftakt h1{font-size:4.7rem;line-height:.92;font-weight:700;width:min-content;letter-spacing:-.01em}
-.einleitung{padding:3.4rem 0 .1rem;max-width:38rem}.einleitung p{margin:0}.einleitung .unter{font-size:1.7rem;line-height:1.2;margin-bottom:.35rem}.einleitung .unter span{display:block}
+.auftakt h1{align-self:start;margin-top:1.1rem;font-size:4.7rem;line-height:.92;font-weight:700;width:min-content;letter-spacing:-.01em}
+.einleitung{padding:3.4rem 0 .1rem;max-width:46rem}.einleitung p{margin:0}.einleitung .unter{font-size:1.7rem;line-height:1.2;margin-bottom:.35rem}.einleitung .unter span{display:block}
 .wand{position:relative;display:grid;grid-template-columns:1.8fr 1.12fr 1.18fr 1.18fr 1.04fr 1.36fr 1.02fr;gap:1.35rem;padding:0 2.2rem 1.2rem;min-height:0}
 .wand li{min-height:0;min-width:0}.wand a{height:100%;display:grid;grid-template-rows:minmax(0,1fr) 9.2rem;gap:1.1rem}
 .platz{position:relative;display:grid;place-items:end center;min-height:0}
@@ -76,7 +76,7 @@ main{min-height:0;min-width:0;height:100dvh}main>*{height:100%}
 
 /* Tafelseite */
 .tafelseite{display:grid;grid-template-columns:46fr 54fr}
-.tafelseite.quer{grid-template-columns:56fr 44fr}
+.tafelseite.quer{grid-template-columns:49fr 51fr}
 .buehne{position:relative;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:1.6rem 1.8rem 1rem}
 .foto{position:relative;min-height:0;max-height:100%;transition:transform .7s cubic-bezier(.3,.05,.2,1)}
 .foto img{max-width:100%;max-height:calc(100dvh - 8.6rem);width:auto;height:auto;filter:drop-shadow(.35rem .6rem .5rem rgb(43 33 24/.5))}
@@ -217,7 +217,7 @@ figure{margin:0 0 1.6rem}figcaption{font-size:1.125rem;font-style:italic;margin-
 .grosseschrift .nahbreite{min-width:calc(var(--n)*7.4rem)}.grosseschrift .ereignisse button{font-size:calc(1.45*var(--r));padding-right:.3rem;-webkit-hyphens:auto;hyphens:auto}.grosseschrift .ereignisse button span{font-size:inherit}
 .grosseschrift .kriegsspalte{font-size:calc(1.3*var(--r))}.grosseschrift .kriegsspalte strong{font-size:calc(1.24*var(--r));line-height:1.22}.grosseschrift .kartenknoepfe{left:.5rem}.grosseschrift .kartenknoepfe button{font-size:calc(1.3*var(--r));padding:0 calc(.6*var(--r))}
 .grosseschrift .rolle .jahr{font-size:calc(1.36*var(--r))}.grosseschrift .rechts{gap:0 1.4rem;flex-wrap:wrap}
-.grosseschrift .wand a{grid-template-rows:minmax(0,1fr) calc(9.6*var(--r))}.grosseschrift .einleitung{padding-top:calc(3.9*var(--r))}
+.grosseschrift .wand a{grid-template-rows:minmax(0,1fr) calc(9.6*var(--r))}.grosseschrift .einleitung{padding-top:calc(3.6*var(--r));max-width:none}.grosseschrift .auftakt{gap:calc(2.2*var(--r));padding-left:calc(2*var(--r));padding-right:calc(2*var(--r))}.grosseschrift .auftakt h1{font-size:calc(3.9*var(--r))}.grosseschrift .einleitung p{font-size:max(18px,calc(1.5*var(--r)));line-height:1.35}
 .grosseschrift .worte .schrift{font-size:calc(3.1*var(--r))}.grosseschrift .rolle li a{grid-template-columns:7rem minmax(0,1fr) 11rem;gap:1.4rem}
 
 /* Hochformat: Hinweis. Handys bekommen eine einfache, scrollbare Fassung */

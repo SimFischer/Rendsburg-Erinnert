@@ -18,7 +18,7 @@
       "name": "Reichswappen mit Lorbeerkranz",
       "lage": "Im oberen Feld",
       "erklaerung": "Das Wappen symbolisiert das Deutsche Kaiserreich unter Kaiser Wilhelm II. und steht für dessen Macht und Autorität. Der Lorbeerkranz ist ein Zeichen für Ehre, Anerkennung und militärischen Ruhm. Durch seine Platzierung ganz oben wird die Bedeutung des Kaiserreichs besonders hervorgehoben. Zusammen mit der Aufschrift „Für Kaiser und Reich“ zeigt es, dass die gefallenen Soldaten vor allem im Sinne des Kaiserreichs geehrt werden.",
-      "x": 50.4,
+      "x": 52,
       "y": 9.5
     }
   ],
@@ -95,16 +95,16 @@
     {
       "datei": "tafel-kolonialkriege.webp",
       "rolle": "tafel",
-      "freigabe": false,
-      "unterschrift": "[FEHLT: Bildunterschrift]",
-      "nachweis": "[FEHLT: Bildnachweis]"
+      "freigabe": true,
+      "unterschrift": "Gedenktafel für die in China und Afrika gestorbenen Soldaten der Garnison Rendsburg, um 1910, Christkirche Rendsburg.",
+      "nachweis": "Eigenes Foto. Gruppe 3, Geschichtskurs der Einführungsphase, Gymnasium Kronwerk Rendsburg."
     },
     {
       "datei": "reichswappen-3.webp",
       "rolle": "galerie",
-      "freigabe": false,
-      "unterschrift": "[FEHLT: Bildunterschrift]",
-      "nachweis": "[FEHLT: Bildnachweis]"
+      "freigabe": true,
+      "unterschrift": "Detail der Tafel: Reichswappen mit Lorbeerkranz.",
+      "nachweis": "Eigenes Foto. Gruppe 3, Geschichtskurs der Einführungsphase, Gymnasium Kronwerk Rendsburg."
     }
   ],
   "quellen": [
